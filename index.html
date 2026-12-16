@@ -50,18 +50,11 @@ button,select,input,textarea{font:inherit;color:inherit}
 .hero{color:#f4f1ea;position:relative;min-height:640px;overflow:hidden;display:flex;align-items:flex-start}
 .stage{position:absolute;inset:0;overflow:hidden;container-type:size;--px:0}
 /* the scene keeps the painting's own proportions, so the candle glows stay on the candles at any screen size */
-.scene{--w:max(100cqw,175cqh);position:absolute;bottom:0;left:calc((100cqw - var(--w))*var(--px));width:var(--w);aspect-ratio:1344/768;transform-origin:50% 100%;animation:drift 16s ease-in-out infinite alternate}
-.scene img{display:block;width:100%;height:100%}
+.scene{--w:max(100cqw,175cqh);position:absolute;bottom:0;left:calc((100cqw - var(--w))*var(--px));width:var(--w);aspect-ratio:1344/768;}
+.scene video{display:block;width:100%;height:100%;object-fit:cover}
 .glow{position:absolute;width:4.4%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,240,190,.95) 0,rgba(255,186,80,.5) 32%,rgba(255,150,40,0) 70%);animation:flicker 1.9s ease-in-out infinite}
 .glow+.glow{animation-duration:2.3s;animation-delay:-.7s}
 @keyframes flicker{0%,100%{opacity:.6;scale:1}18%{opacity:1;scale:1.3}34%{opacity:.4;scale:.8}52%{opacity:.95;scale:1.2}71%{opacity:.5;scale:.9}86%{opacity:1;scale:1.25}}
-/* the sky is alive too: stars twinkle, the sun and the window breathe */
-.star,.sun,.win{position:absolute;translate:-50% -50%;border-radius:50%;aspect-ratio:1;mix-blend-mode:screen;animation:glim 3s ease-in-out infinite}
-.star{width:.5%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,0) 70%)}
-.sun{width:22%;background:radial-gradient(circle,rgba(255,214,130,.8) 0,rgba(255,150,60,.35) 35%,rgba(255,120,40,0) 70%);animation-duration:5s}
-.win{width:11%;background:radial-gradient(circle,rgba(255,200,110,.55) 0,rgba(255,170,70,0) 70%);animation-duration:4s}
-@keyframes glim{0%,100%{opacity:.25}50%{opacity:1}}
-@keyframes drift{to{transform:scale(1.18) translateX(3%)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(26,37,64,.3) 0,rgba(26,37,64,0) 60%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-top:152px;padding-bottom:160px}
 .hero .txt{max-width:520px;display:grid;gap:20px;animation:rise .45s var(--ease) both}
@@ -144,7 +137,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .row.in .tile{animation:pop .6s var(--ease) .1s both}
 .logo:hover .ico{animation:pop .6s var(--ease)}
 /* with reduced motion nothing travels or zooms; the soft glows only fade, which is still allowed */
-@media (prefers-reduced-motion:reduce){*:not(.glow,.star,.sun,.win){animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(.glow){animation:none!important;transition:none!important}}
 
 /* sections */
 section.block{padding:64px 0 0}
@@ -230,7 +223,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 </header>
 
 <section class="hero" id="top">
-  <div class="stage"><div class="scene"><img src="hero.webp" width="1344" height="768" fetchpriority="high" alt="ציור של בית אבן בשקיעה: חלון מואר, ולידו שולחן ערוך עם נרות וחלה וכיסא ריק אחד"><i class="star" style="left:8%;top:9%;animation-delay:-0s"></i><i class="star" style="left:17%;top:5%;animation-delay:-1.1s"></i><i class="star" style="left:26%;top:14%;animation-delay:-2.2s"></i><i class="star" style="left:36%;top:7%;animation-delay:-0.6s"></i><i class="star" style="left:45%;top:12%;animation-delay:-1.7s"></i><i class="star" style="left:55%;top:6%;animation-delay:-2.6s"></i><i class="star" style="left:62%;top:16%;animation-delay:-0.3s"></i><i class="star" style="left:72%;top:8%;animation-delay:-1.4s"></i><i class="star" style="left:84%;top:12%;animation-delay:-2s"></i><i class="sun" style="left:63.6%;top:74%"></i><i class="win" style="left:27%;top:61.5%"></i><i class="glow" style="left:33%;top:64.4%"></i><i class="glow" style="left:34.95%;top:65.6%"></i></div></div>
+  <div class="stage"><div class="scene"><video autoplay muted loop playsinline poster="hero.webp" width="1344" height="768" aria-label="ציור של בית אבן בשקיעה: חלון מואר, ולידו שולחן ערוך עם נרות וחלה וכיסא ריק אחד"><source src="hero.mp4" type="video/mp4"></video><i class="glow" style="left:33%;top:64.4%"></i><i class="glow" style="left:34.95%;top:65.6%"></i></div></div>
   <div class="wrap">
     <div class="txt">
       <h1>יש לכם מקום לשבת</h1>
