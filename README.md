@@ -21,6 +21,7 @@ Live site: https://miri-gitthub.github.io/makom-lashevet/
 - Changed again on 2026-12-17 at Mimi's request: all three special-needs forms publish at once, also "להתארח עם ילד מיוחד" and "שבת יחד עם משפחות מיוחדות" (name and phone, after the consent tick). The site puts a sentence at the start of the description ("מחפשים אירוח עם ילד מיוחד" and so on) and shows it as a purple badge. No script change was needed.
 - The board has a third choice, "להתארגן ביחד", next to "לארח" and "להתארח". Each choice has its own colour and icon (`WANTS` in `index.html`) and the board can be filtered by it.
 - Paid places are allowed in the list since 2026-12-17, but only marked: a description that starts with "בתשלום." is shown with the orange badge "✱ בתשלום". This works the same in `BASE`, in the listings sheet and in the forms.
+- Changed on 2026-12-17 at Mimi's request: what people publish through the forms is for the coming Shabbat only, like the board. The script writes the date of that Shabbat in the last column "שבת" of the tab "פרסומים" and returns only rows of the coming Shabbat (a notice sent from Sunday to Friday belongs to that week's Shabbat). Mimi can keep a row longer by changing that date. The permanent directory (`BASE` and the listings sheet) does not expire.
 - A host that Mimi lists herself (the listings sheet or `BASE`) shows no phone or address; contact goes through Mimi ("לפנייה דרך מימי"). A host who fills the form shows their own phone.
 - A child without a parent is hosted only through supervised professional bodies.
 - Special-needs search is by need (quiet house, fenced yard and so on), never by diagnosis.
@@ -40,6 +41,7 @@ Mimi opens her project at script.google.com, replaces the code with `requests-sc
 
 State on 2026-12-17:
 
+- **Waiting on Mimi: deploy the script again as a new version of the existing deployment** (Manage deployments, the pencil, New version), for the weekly expiry of form listings. Until then form listings stay on the site with no end date. After the deploy, check that a test listing gets a date in the column "שבת".
 - Done on 2026-12-17: Mimi deployed the current script as a new deployment, so `SAVE_URL` was replaced. Tested against it: a listing publishes and shows under בתים פתוחים, `x` hides it, the board gender lands in its own column, the time is Israel time, and the emails for board notices and for listings arrive. The old deployment still runs the old code and can be archived.
 - Not seen yet: the email of a private request.
 - Done on 2026-12-17: all test rows were deleted from the requests sheet, the board sheet and the tab "פרסומים", at Mimi's request.

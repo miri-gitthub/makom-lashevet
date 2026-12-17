@@ -1,6 +1,6 @@
 // Backend of the site "מקום לשבת". Deployed as a web app (run as: me, access: anyone).
 // doPost saves what the site sends: a private request, or a public notice for the weekly board.
-//   or a listing (a host, a group, an initiative) that goes on the site at once.
+//   or a listing (a host, a group, an initiative) that goes on the site at once, for the coming Shabbat only.
 // doGet returns the board notices for the coming Shabbat and the published listings.
 var REQUESTS = '1lJi43gWDIeQgcV1P_2pZUfY-N3QKZTwqcH3EaMmYteI'; // private: only the owner reads it
 var BOARD = '1kzvBrnAADAuupbw-cF6-Up_maKjOKbKr4sOuUYULMb0';    // shown on the site, phone included
@@ -22,7 +22,7 @@ function comingShabbat() {
 var LIST_CATS = ['groups', 'nature', 'homes', 'orgs', 'special', 'insta'];
 function listings() {
   var ss = SpreadsheetApp.openById(BOARD), sh = ss.getSheetByName('פרסומים');
-  if (!sh) { sh = ss.insertSheet('פרסומים', ss.getSheets().length); sh.appendRow(['תאריך', 'סוג', 'שם', 'תיאור', 'אזור', 'קישור', 'טלפון', 'להסתיר']); }
+  if (!sh) { sh = ss.insertSheet('פרסומים', ss.getSheets().length); sh.appendRow(['תאריך', 'סוג', 'שם', 'תיאור', 'אזור', 'קישור', 'טלפון', 'להסתיר', 'שבת']); }
   return sh;
 }
 
@@ -52,11 +52,11 @@ function doPost(e) {
     var link = /^https:\/\/[^\s"<>]+$/.test(d.link || '') ? String(d.link).slice(0, 300) : ''; // only https links are published
     if (LIST_CATS.indexOf(d.cat) < 0 || !clean(d.title) || (host && !/^\+?\d{9,13}$/.test(tel))) return out({ok: false});
     var l = [now(), d.cat, clean(d.title).slice(0, 60), clean(d.desc).slice(0, 400), clean(d.area).slice(0, 40), link,
-      "'" + (host ? tel : String(d.phone || '').slice(0, 60)), ''];
+      "'" + (host ? tel : String(d.phone || '').slice(0, 60)), '', "'" + comingShabbat()]; // last column: the Shabbat it is shown for, as on the board
     listings().appendRow(l);
     MailApp.sendEmail(me, 'פרסום חדש באתר מקום לשבת: ' + l[2],
       ['סוג: ' + l[1], 'שם: ' + l[2], 'תיאור: ' + l[3], 'אזור: ' + l[4], 'קישור: ' + link, 'טלפון: ' + l[6].slice(1),
-        '', 'זה כבר מופיע באתר. כדי להסתיר כתבי x בעמודה "להסתיר" בלשונית "פרסומים" בגיליון ההתארגנויות.'].join('\n'));
+        '', 'זה כבר מופיע באתר, עד מוצאי שבת ' + comingShabbat() + '. כדי להסתיר כתבי x בעמודה "להסתיר" בלשונית "פרסומים" בגיליון ההתארגנויות.'].join('\n'));
     return out({ok: true, published: true});
   }
 
@@ -74,7 +74,7 @@ function doGet() {
     .filter(function (r) { return r[1] === shabbat && r[2] && !String(r[9]).trim(); })
     .map(function (r) { return {name: r[2], phone: r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: r[8], gender: r[10] || ''}; });
   var list = listings().getDataRange().getDisplayValues().slice(1)
-    .filter(function (r) { return r[2] && !String(r[7]).trim(); })
+    .filter(function (r) { return r[2] && !String(r[7]).trim() && r[8] === shabbat; })
     .map(function (r) { var host = r[1] === 'homes' || r[1] === 'special';
       return {cat: r[1], title: r[2], desc: r[3], area: r[4], link: r[5], phone: host ? r[6] : ''}; });
   return out({ok: true, shabbat: shabbat, rows: rows, listings: list});

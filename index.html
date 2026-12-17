@@ -495,7 +495,7 @@ function row(x){
   if (paid) main.append(el('p', {}, el('strong', {className:'paid'}, '✱ בתשלום')));
   if (sp) main.append(el('p', {}, el('strong', {className:'spec'}, icon('heart'), sp[0])));
   if (desc) main.append(el('p', {textContent: desc}));
-  if (x.fresh) main.append(el('p', {className:'fresh', textContent:'פורסם על ידי הגולשים, לא נבדק'}));
+  if (x.fresh) main.append(el('p', {className:'fresh', textContent:'פורסם על ידי הגולשים לשבת הקרובה, לא נבדק'}));
   return el('li', {className:'row k-' + kind}, el('span', {className:'tile'}, icon(kind)), main, el('span', {className:'area', textContent: [x.area, x.when].filter(Boolean).join(' · ')}), acts);
 }
 $('area').onchange = () => render(); $('q').oninput = () => render(true);
@@ -529,7 +529,7 @@ function openForm(kind, about){
   $('f-status').textContent = ''; $('f-status').className = 'note'; $('f-send').disabled = false; $('f-send').hidden = !SAVE_URL;
   $('f-wa').hidden = $('f-copy').hidden = !!SAVE_URL || isBoard; // with saving on, WhatsApp and copy appear only if saving fails
   if (isBoard) $('f-note').textContent = 'ההודעה מתפרסמת מיד בלוח, עם השם והטלפון, ונמחקת לבד במוצאי שבת.';
-  else if (pubCat != null) $('f-note').textContent = pubCat ? 'הפרטים מתפרסמים באתר מיד, עם השם והטלפון. להסרה פונים למימי.' : 'המיזם או הקבוצה מתפרסמים באתר מיד. הטלפון שלכם לא מתפרסם.';
+  else if (pubCat != null) $('f-note').textContent = pubCat ? 'הפרטים מתפרסמים באתר מיד, עם השם והטלפון, לשבת הקרובה בלבד, ונמחקים לבד במוצאי שבת.' : 'המיזם או הקבוצה מתפרסמים באתר מיד, לשבת הקרובה בלבד. הטלפון שלכם לא מתפרסם.';
   else if (SAVE_URL) $('f-note').textContent = 'הפנייה נשמרת אצל מימי בלבד ולא מתפרסמת באתר.';
   compose(); $('dlg').showModal();
 }
@@ -574,7 +574,7 @@ $('f-send').onclick = async () => {
     for (const id of ['f-name','f-contact','f-text','f-atitle','f-alink']) $(id).value = '';
     $('f-fit').querySelectorAll('input').forEach(i => { i.checked = false; });
     $('f-consent').checked = false; $('f-send').hidden = true;
-    st.textContent = board ? 'ההודעה פורסמה בלוח' : res.published ? 'פורסם באתר. אפשר לסגור ולראות ברשימה' : 'הפנייה התקבלה. מימי תחזור אליכם';
+    st.textContent = board ? 'ההודעה פורסמה בלוח' : res.published ? 'פורסם באתר לשבת הקרובה. אפשר לסגור ולראות ברשימה' : 'הפנייה התקבלה. מימי תחזור אליכם';
     if (board || res.published) loadBoard();
   } catch(e) {
     $('f-send').disabled = false; $('f-wa').hidden = $('f-copy').hidden = board; st.className = 'note err';
