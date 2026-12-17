@@ -287,6 +287,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
         <button class="btn b-special" data-form="special"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>להוסיף עם ילד מיוחד</button></div>
     </div>
     <div class="tools"><div class="seg" id="b-wants" role="group" aria-label="מה רוצים"></div></div>
+    <div class="tools"><div class="seg" id="b-sectors" role="group" aria-label="מגזר"></div></div>
     <div class="tools"><div class="seg" id="b-groups" role="group" aria-label="קבוצה"></div><select class="field" id="b-area" aria-label="אזור"></select></div>
     <div id="b-list" aria-live="polite"></div>
   </section>
@@ -357,6 +358,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     <label for="f-contact"><span id="f-contact-t"></span><input class="field" id="f-contact" autocomplete="tel"></label>
     <label for="f-web" hidden>לא למלא<input id="f-web" tabindex="-1" autocomplete="off"></label>
     <label for="f-area">אזור בארץ<select class="field" id="f-area"></select></label>
+    <fieldset class="checks" id="f-sector" hidden><legend>המגזר שלי</legend></fieldset>
     <fieldset class="checks" id="f-fit"><legend id="f-fit-l"></legend></fieldset>
     <div class="two" id="f-board" hidden>
       <fieldset class="checks" id="f-gender"><legend>אני</legend></fieldset>
@@ -521,7 +523,8 @@ const FORMS = {
   special:{t:'מתארגנים לשבת, עם ילד מיוחד', l:'מה הילד צריך, למשל בית שקט, חצר מגודרת או אוכל מהבית, ועוד פרטים. לא צריך לכתוב אבחנה', fit:'מה רוצים', opts:Object.keys(WANTS), board:true, pre:'עם ילד מיוחד'}
 };
 const GROUPS = {'נשים':'c-special', 'גברים':'c-orgs', 'מעורב':'c-groups'};
-for (const [id, list] of [['f-gender', ['אישה','גבר']], ['f-group', Object.keys(GROUPS)], ['f-kids', ['עם ילדים','בלי ילדים','גם וגם']]])
+const SECTORS = ['חרדי', 'דתי לאומי', 'מסורתי', 'חילוני'];
+for (const [id, list] of [['f-sector', SECTORS], ['f-gender', ['אישה','גבר']], ['f-group', Object.keys(GROUPS)], ['f-kids', ['עם ילדים','בלי ילדים','גם וגם']]])
   for (const v of list) $(id).append(el('label', {}, el('input', {type:'radio', name:id, value:v}), v));
 const picked = id => { const i = $(id).querySelector('input:checked'); return i ? i.value : ''; };
 let subject = '', isBoard = false, pubCat = null; // pubCat: null = private request, otherwise the form publishes a listing
@@ -529,7 +532,7 @@ function openForm(kind, about){
   const f = FORMS[kind]; subject = about ? f.t + ': ' + about : f.t;
   $('f-title').textContent = subject; $('f-text-l').textContent = f.l;
   $('f-fit').hidden = !f.fit; $('f-fit-l').textContent = f.fit || ''; fillFits(f.opts || FITS);
-  isBoard = !!f.board; pubCat = f.pub == null ? null : f.pub; $('f-board').hidden = !isBoard;
+  isBoard = !!f.board; pubCat = f.pub == null ? null : f.pub; $('f-board').hidden = $('f-sector').hidden = !isBoard;
   const shown = isBoard || !!pubCat; // the phone goes on the site, so it needs consent
   $('f-consent-l').hidden = !shown; $('f-add').hidden = pubCat !== '';
   $('f-name-t').textContent = pubCat ? 'שם שיופיע באתר, למשל משפחת כהן' : 'שם פרטי';
@@ -563,6 +566,7 @@ $('f-send').onclick = async () => {
     (board || pubCat != null) && !title && (pubCat === '' ? 'שם המיזם או הקבוצה' : 'שם'),
     !$('f-contact').value.trim() ? (shown ? 'טלפון' : 'טלפון או מייל') : shown && !/^\+?\d{9,13}$/.test(phone) && 'טלפון תקין',
     board && !fits.split(', ').some(w => w && w !== 'עם ילד מיוחד') && 'מה רוצים',
+    board && !picked('f-sector') && 'מגזר',
     board && !picked('f-gender') && 'אישה או גבר',
     board && !picked('f-group') && 'קבוצה: נשים, גברים או מעורב',
     pubCat === '' && link && !link.startsWith('https://') && 'קישור שמתחיל ב-https',
@@ -574,7 +578,7 @@ $('f-send').onclick = async () => {
   try {
     // text/plain keeps this a simple request, which is what an Apps Script web app accepts from a browser
     const r = await fetch(SAVE_URL, {method:'POST', signal: AbortSignal.timeout(15000), body: JSON.stringify(board
-      ? {kind:'board', key: myKey, name:$('f-name').value.trim(), phone, area:$('f-area').value, group:picked('f-group'), want: fits, kids:[picked('f-gender'), picked('f-kids')].filter(Boolean).join(' · '), text, website:$('f-web').value}
+      ? {kind:'board', key: myKey, name:$('f-name').value.trim(), phone, area:$('f-area').value, group:picked('f-group') + ' · ' + picked('f-sector') /* shortcut: sector rides in the group field (script keeps 20 chars); give it its own column if a longer sector name is ever added */, want: fits, kids:[picked('f-gender'), picked('f-kids')].filter(Boolean).join(' · '), text, website:$('f-web').value}
       // subject, name and contact ride along so a script that does not know listings yet still keeps it as a private request
       : {kind: pubCat != null ? 'listing' : '', cat: pubCat === '' ? $('f-acat').value : pubCat, title, link: pubCat === '' ? link : '', phone: pubCat ? phone : $('f-contact').value.trim(),
         desc: [fits, text].filter(Boolean).join('. '),
@@ -603,20 +607,21 @@ $('f-copy').onclick = async e => {
 const SP = w => /מיוחד/.test(w);
 // a random key kept in this browser marks the notices posted from it, so their owner can delete them
 let myKey = ''; try { myKey = localStorage.getItem('mls-key') || crypto.randomUUID(); localStorage.setItem('mls-key', myKey); } catch(e){}
-let notices = [], bGroup = 'הכול', bWant = '';
+let notices = [], bGroup = 'הכול', bWant = '', bSector = '';
 function renderBoard(){
+  $('b-sectors').replaceChildren(...['', ...SECTORS].map(x => el('button', {type:'button', ariaPressed: String(x === bSector), textContent: x || 'כל המגזרים', onclick(){ bSector = x; renderBoard(); }})));
   $('b-groups').replaceChildren(...['הכול', ...Object.keys(GROUPS)].map(g => el('button', {type:'button', className: GROUPS[g] || '', ariaPressed: String(g === bGroup),
     textContent: g, onclick(){ bGroup = g; renderBoard(); }})));
   $('b-wants').replaceChildren(...['', ...Object.keys(WANTS)].map(w => el('button', {type:'button', className: w ? WANTS[w][0] : '', ariaPressed: String(w === bWant),
     onclick(){ bWant = w; renderBoard(); }}, ...(w ? [icon(WANTS[w][1]), w] : ['כל הסוגים']))));
   const area = $('b-area').value;
-  const shown = notices.filter(n => (bGroup === 'הכול' || n.group === bGroup) && (!bWant || n.want.split(', ').includes(bWant)) && (area === 'כל הארץ' || n.area === area || n.area === 'כל הארץ'));
+  const shown = notices.filter(n => (bGroup === 'הכול' || n.group === bGroup) && (!bSector || n.sector === bSector) && (!bWant || n.want.split(', ').includes(bWant)) && (area === 'כל הארץ' || n.area === area || n.area === 'כל הארץ'));
   const by = AREAS.map(a => [a, shown.filter(n => n.area === a)]).concat([['', shown.filter(n => !AREAS.includes(n.area))]]).filter(p => p[1].length);
   $('b-list').replaceChildren(...by.flatMap(([a, list]) => [el('h3', {className:'b-area', textContent: a || 'בלי אזור'}), el('ul', {className:'cards'}, ...list.map(n => {
     const wa = n.phone.replace(/\D/g, '').replace(/^0/, '972');
     const wants = n.want.split(', ').filter(Boolean).sort((a, b) => SP(b) - SP(a));
     return el('li', {className:'card ' + (GROUPS[n.group] || '') + (wants.some(SP) ? ' special' : '')},
-      el('h4', {}, el('bdi', {textContent: n.name}), ...[n.gender, ...n.kids.split(' · '), n.group && 'קבוצה: ' + n.group].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
+      el('h4', {}, el('bdi', {textContent: n.name}), ...[n.sector, n.gender, ...n.kids.split(' · '), n.group && 'קבוצה: ' + n.group].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
       wants.length ? el('p', {className:'wants'}, ...wants.map(w => el('span', {className:(SP(w) ? 'spec ' : 'tag ') + (WANTS[w] ? WANTS[w][0] : '')}, ...(WANTS[w] ? [icon(WANTS[w][1])] : []), w))) : '', n.text ? el('p', {textContent: n.text}) : '',
       el('div', {className:'acts-cell'}, el('a', {className:'go', href:'tel:' + n.phone, dir:'ltr', textContent: n.phone}),
         el('a', {className:'go', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa')),
@@ -630,8 +635,8 @@ function renderBoard(){
   if (!shown.length) $('b-list').append(el('p', {className:'empty', textContent: notices.length ? 'אין הודעות שמתאימות לסינון הזה' : 'עוד אין הודעות לשבת הזאת. אפשר להיות הראשונים'}));
 }
 function loadBoard(focus){ // focus: the title of a listing that was just published; the page closes the form and goes to it
-  if (SAVE_URL) fetch(SAVE_URL + '?key=' + myKey, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { notices = d.rows;
-      if (focus && focus.board) { bGroup = 'הכול'; bWant = ''; $('b-area').value = 'כל הארץ'; }
+  if (SAVE_URL) fetch(SAVE_URL + '?key=' + myKey, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { notices = d.rows.map(n => { const [group, sector = ''] = String(n.group).split(' · '); return {...n, group, sector}; });
+      if (focus && focus.board) { bGroup = 'הכול'; bWant = ''; bSector = ''; $('b-area').value = 'כל הארץ'; }
       renderBoard();
       const card = focus && focus.board && [...document.querySelectorAll('#b-list .card')].reverse().find(c => c.querySelector('bdi').textContent === focus.title);
       if (card) { $('dlg').close(); card.classList.add('new'); card.scrollIntoView({block:'center', behavior:'smooth'}); } }
