@@ -87,7 +87,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 /* every section has its own colour; the icon shape still says where the link leads */
 .group{--c:var(--link);--ct:var(--raised)}
 .c-groups{--c:#1c7d44;--ct:#e1f2e7}.c-nature{--c:#0f6e7a;--ct:#dbeff1}.c-homes{--c:#8a5200;--ct:#f8ead0}
-.c-orgs{--c:#2456a6;--ct:#e2ebf8}.c-help{--c:#6b6a12;--ct:#f1f0cf}.c-special{--c:#6a3fa0;--ct:#ede4f7}.c-insta{--c:#a52b66;--ct:#f7e3ed}
+.c-orgs{--c:#2456a6;--ct:#e2ebf8}.c-help{--c:#6b6a12;--ct:#f1f0cf}.c-special{--c:#6a3fa0;--ct:#ede4f7}.c-insta{--c:#a52b66;--ct:#f7e3ed}.c-join{--c:#b3401f;--ct:#f9e4dc}
 .group h3{background:var(--ct);color:var(--c);padding-block:12px;margin-top:16px;align-items:center}
 .group h3 .hi{width:36px;height:36px;padding:8px;border-radius:10px;background:rgba(255,255,255,.7)}
 h2.hd{display:flex;gap:12px;align-items:flex-start}
@@ -144,6 +144,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 /* weekly board: people who want to get together this Shabbat */
 .bhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-bottom:16px}
 .bhead .pair{flex-wrap:nowrap;gap:8px}.bhead .btn{padding:0 12px;font-size:15px;white-space:nowrap}
+.bhead .sp-note{display:flex;gap:8px;margin-top:8px;padding:8px 12px;border-radius:10px;background:#ede4f7;color:#4a2a75;font-size:14px}.sp-note .ico{flex:none;width:18px;height:18px;margin-top:2px}
 .bhead p{color:var(--sec);max-width:34em}
 .b-area{font:500 15px/1.4 var(--ui);color:var(--muted);margin:24px 0 8px}
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
@@ -266,6 +267,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       <div>
         <h2 class="hd"><svg class="ico hi" aria-hidden="true"><use href="#i-users"/></svg><span>מתארגנים ביחד לשבת הקרובה</span></h2>
         <p>מחפשים עם מי לעשות את השבת? משאירים כאן שם וטלפון, ופונים אחד לשני ישירות. ההודעות נמחקות במוצאי שבת</p>
+        <p class="sp-note"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span><b>גם עם ילד מיוחד יש לכם מקום.</b> להתארח, לארח ולהרגיש בבית, בדיוק כמו שאתם. כותבים מה הילד צריך, כמו בית שקט, חצר מגודרת או אוכל מהבית, ולא צריך לחשוף אבחנה.</span></p>
       </div>
       <div class="pair"><button class="btn primary" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>להוסיף את עצמי</button>
         <button class="btn b-special" data-form="special"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>להוסיף עם ילד מיוחד</button></div>
@@ -441,7 +443,7 @@ const HOST_OPTS = ['סעודת ליל שבת','סעודת שבת בצהריים'
 function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f,i) => el('label', {}, el('input', {type:'checkbox', id:'fit'+i, value:f}), f))); }
 
 // what a board notice asks for: each has its own colour and icon, on the card and in the filter
-const WANTS = {'להתארגן ביחד':['c-special','users'], 'עם ילד מיוחד':['c-special','heart'], 'שבת יחד לילדים מיוחדים':['c-special','heart'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
+const WANTS = {'להתארגן ביחד':['c-join','users'], 'עם ילד מיוחד':['c-special','heart'], 'שבת יחד לילדים מיוחדים':['c-insta','users'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
 const CAT_ICON = {groups:'wa', nature:'leaf', homes:'house', orgs:'users', help:'flame', special:'heart', insta:'ig'};
 function hi(name){ const i = icon(name); i.classList.add('hi'); return i; }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.4}) : null;
