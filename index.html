@@ -86,7 +86,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 /* every section has its own colour; the icon shape still says where the link leads */
 .group{--c:var(--link);--ct:var(--raised)}
 .c-groups{--c:#1c7d44;--ct:#e1f2e7}.c-nature{--c:#0f6e7a;--ct:#dbeff1}.c-homes{--c:#8a5200;--ct:#f8ead0}
-.c-orgs{--c:#2456a6;--ct:#e2ebf8}.c-special{--c:#6a3fa0;--ct:#ede4f7}.c-insta{--c:#a52b66;--ct:#f7e3ed}
+.c-orgs{--c:#2456a6;--ct:#e2ebf8}.c-help{--c:#6b6a12;--ct:#f1f0cf}.c-special{--c:#6a3fa0;--ct:#ede4f7}.c-insta{--c:#a52b66;--ct:#f7e3ed}
 .group h3{background:var(--ct);color:var(--c);padding-block:12px;margin-top:16px;align-items:center}
 .group h3 .hi{width:36px;height:36px;padding:8px;border-radius:10px;background:rgba(255,255,255,.7)}
 h2.hd{display:flex;gap:12px;align-items:flex-start}
@@ -377,7 +377,7 @@ const SHEET = 'https://docs.google.com/spreadsheets/d/1M1Mtkcn5tZoI5kDavoAmrYl3D
 const SAVE_URL = 'https://script.google.com/macros/s/AKfycbwt5GD1P9odpmeNseDWcHBYGKkg9GiH7doY6m9mO6abwDzmpjla3W_DIIxOz0g6cH0/exec';
 const MIMI_PHONE = '972584475040'; // digits with country code, e.g. 9725XXXXXXXX. Empty = visitor picks the contact in WhatsApp.
 
-const CATS = {groups:'קבוצות וואטסאפ', nature:'שבתות בטבע', homes:'בתים פתוחים', orgs:'מיזמים ועמותות', special:'למשפחות מיוחדות', insta:'באינסטגרם'};
+const CATS = {groups:'קבוצות וואטסאפ', nature:'שבתות בטבע', homes:'בתים פתוחים', orgs:'מיזמים ועמותות', help:'עזרה ותמיכה', special:'למשפחות מיוחדות', insta:'באינסטגרם'};
 const AREAS = ['כל הארץ','צפון','חיפה והקריות','שרון','מרכז','ירושלים והסביבה','שפלה','דרום','יהודה ושומרון'];
 const FITS = ['בית שקט ומעט אורחים','חדר להירגע בו','חצר מגודרת או דלת נעולה','אפשר להביא אוכל מהבית','כניסה בלי מדרגות','יש לנו ניסיון עם ילדים שלא מדברים','מותר לקום מהשולחן, להסתובב ולהשמיע קולות','בלי בעלי חיים'];
 const g = n => 'https://www.google.com/search?q=' + encodeURIComponent(n);
@@ -402,8 +402,9 @@ const BASE = [
   {cat:'orgs', title:'קהילת מארחים ומתארחים בשבתות וחגים', desc:'קבוצת פייסבוק שמחברת בין משפחות מארחות, קהילות ובתי חב"ד למי שמחפש מקום לשבת, בלי עלות. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/hospitality.il/', go:'לקבוצה בפייסבוק'},
   {cat:'orgs', title:'טיולים בשבתות לגרושים וגרושות עם ילדים', desc:'קבוצת פייסבוק של גרושים וגרושות עם ילדים שעושים שבתות וחגים ביחד. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1715735661971841/', go:'לקבוצה בפייסבוק'},
   {cat:'orgs', title:'אלומים, שבתות לאלמנים וליתומים', desc:'שבתות נופש ומרגוע לאלמנים ולילדיהם היתומים, במירון ובטבריה, במימון תרומות', area:'צפון', link:'https://alumimisrael.com/הפעילות-שלנו/שבתות-מירון-ונופשים/', go:'לאתר'},
-  {cat:'orgs', title:'אמיצים', desc:'ארגון למשפחות של אלמנים ואלמנות צעירים וילדיהם, עם מתנדבים בבית ואירועים למשפחות. לא אירוח לשבת', area:'כל הארץ', link:'https://www.amitsim.org', go:'לאתר'},
-  {cat:'orgs', title:'ארגון אלמנות ויתומי צה"ל', desc:'ליווי, קהילה ונופשים לאלמנות, לאלמנים וליתומים של נופלי צה"ל וכוחות הביטחון', area:'כל הארץ', link:'https://www.idfwo.org', go:'לאתר'},
+  {cat:'help', title:'נחזיק חזק', desc:'עזרה וליווי לאלמנות וליתומים: חבילות לחג, תיקוני בית ומכשירי חשמל לבית', area:'כל הארץ', link:'https://chazak.org.il', go:'לאתר'},
+  {cat:'help', title:'אמיצים', desc:'ארגון למשפחות של אלמנים ואלמנות צעירים וילדיהם, עם מתנדבים בבית ואירועים למשפחות', area:'כל הארץ', link:'https://www.amitsim.org', go:'לאתר'},
+  {cat:'help', title:'ארגון אלמנות ויתומי צה"ל', desc:'ליווי, קהילה ונופשים לאלמנות, לאלמנים וליתומים של נופלי צה"ל וכוחות הביטחון', area:'כל הארץ', link:'https://www.idfwo.org', go:'לאתר'},
   {cat:'orgs', title:'מאור פנים', desc:'אירוח בלי תשלום לרווקים, גרושים ואלמנים דרך רכזים אזוריים. הפרטים עוד לא אומתו', area:'כל הארץ', link:g('מאור פנים אירוח שבת גרושים'), go:'לחיפוש המיזם'},
   {cat:'orgs', title:'Shabbat.com', desc:'פלטפורמה יהודית בינלאומית לאירוח שבת', area:'כל הארץ', link:'https://www.shabbat.com', go:'לאתר'},
   {cat:'orgs', title:'שאבעס פלייס', desc:'בתשלום. מאגר של מתחמים להשכרה לשבתות של קבוצות ולאירועים, בפנייה ישירה לבעל המקום. מתאים לקבוצה ששוכרת מקום ביחד', area:'כל הארץ', link:'https://shabbesplace.co.il', go:'לאתר'},
@@ -446,7 +447,7 @@ function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f
 
 // what a board notice asks for: each has its own colour and icon, on the card and in the filter
 const WANTS = {'להתארגן ביחד':['c-special','users'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
-const CAT_ICON = {groups:'wa', nature:'leaf', homes:'house', orgs:'users', special:'heart', insta:'ig'};
+const CAT_ICON = {groups:'wa', nature:'leaf', homes:'house', orgs:'users', help:'flame', special:'heart', insta:'ig'};
 function hi(name){ const i = icon(name); i.classList.add('hi'); return i; }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.4}) : null;
 function watch(sel){ if (io) document.querySelectorAll(sel).forEach(h => io.observe(h)); }

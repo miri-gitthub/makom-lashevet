@@ -19,7 +19,7 @@ function comingShabbat() {
 }
 
 // published listings live in a second tab of the board file; the script makes the tab on first use
-var LIST_CATS = ['groups', 'nature', 'homes', 'orgs', 'special', 'insta'];
+var LIST_CATS = ['groups', 'nature', 'homes', 'orgs', 'help', 'special', 'insta'];
 function listings() {
   var ss = SpreadsheetApp.openById(BOARD), sh = ss.getSheetByName('פרסומים');
   if (!sh) { sh = ss.insertSheet('פרסומים', ss.getSheets().length); sh.appendRow(['תאריך', 'סוג', 'שם', 'תיאור', 'אזור', 'קישור', 'טלפון', 'להסתיר', 'שבת']); }

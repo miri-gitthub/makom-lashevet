@@ -31,7 +31,7 @@ Live site: https://miri-gitthub.github.io/makom-lashevet/
 
 ## Design
 
-Light warm theme, Fredoka headings, Rubik text. Every section and filter button has its own colour and icon (`.c-groups`, `.c-nature`, `.c-homes`, `.c-orgs`, `.c-special`, `.c-insta`). The hero is a looping sunset video with two flickering candle glows on top. Mimi wants colour, icons and visible motion; she rejected a neutral, generic look.
+Light warm theme, Fredoka headings, Rubik text. Every section and filter button has its own colour and icon (`.c-groups`, `.c-nature`, `.c-homes`, `.c-orgs`, `.c-help` (עזרה ותמיכה: general help, not hosting), `.c-special`, `.c-insta`). The hero is a looping sunset video with two flickering candle glows on top. Mimi wants colour, icons and visible motion; she rejected a neutral, generic look.
 
 ## After changing the script
 
