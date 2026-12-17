@@ -59,7 +59,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-top:152px;padding-bottom:160px}
 .hero .txt{max-width:520px;display:grid;gap:20px;animation:rise .45s var(--ease) both}
 .hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.15}
-.hero p{font-size:19px;line-height:1.5;color:#dcdfe8;max-width:28em}
+.hero p{font-size:19px;line-height:1.5;color:#fff;font-weight:500;max-width:28em;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 -1px 0 #000,0 1px 0 #000,-1px 0 0 #000,1px 0 0 #000,0 0 6px rgba(0,0,0,.7)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .txt{animation:none}.btn,.nav a.link{transition:none}.in,.in .hi,.flame,.in .flame{animation:none}}
@@ -206,7 +206,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
   .hero .wrap{padding-top:24px;padding-bottom:72px}
   .stage{position:relative;inset:auto;width:100%;height:340px;--px:.08}
   .hero::after{display:none}
-  .hero{color:var(--text)}.hero p{color:var(--sec)}
+  .hero{color:var(--text)}.hero p{color:var(--sec);font-weight:400;text-shadow:none}
   .panel{margin-top:-48px}
   .panel-head,.group h3{padding-inline:16px}.rows{padding-inline:16px}
   .row{grid-template-columns:40px minmax(0,1fr);align-items:start}
@@ -398,6 +398,10 @@ const BASE = [
   {cat:'homes', title:'הבית של מימי', desc:'סעודת ליל שבת, או שבת מלאה עם לינה', area:'שרון'},
   {cat:'orgs', title:'אורחים לשבת, עמותת מלי', desc:'מיזם שחיבר מארחים ומתארחים לפי מרחק, כשרות, שמירת שבת, נגישות ושפה. באתר העמותה הוא מסומן כרגע כלא פעיל', area:'כל הארץ', link:'https://www.ma-li.org/shabbatguests', go:'לאתר'},
   {cat:'orgs', title:'אוהל אברהם, האתר', desc:'אתר שמחבר מארחים ואורחים לסעודות שבת בכל הארץ, לפי אזור, מגזר וכשרות', area:'כל הארץ', link:'https://www.ohel-avraham.com', go:'לאתר'},
+  {cat:'orgs', title:'חב"ד ישראל, איתור בית חב"ד קרוב', desc:'מאתרים את בית חב"ד הקרוב מתוך יותר מ-900 בארץ. בבתי חב"ד רבים יש סעודות שבת וחג פתוחות, וכדאי לתאם מראש עם השליח', area:'כל הארץ', link:'https://chabadisrael.co.il', go:'לאתר'},
+  {cat:'orgs', title:'סעודות שבת וחג בבתי חב"ד', desc:'עמוד באתר חב"ד בישראל שמרכז סעודות שבת וחג בבתי חב"ד. התוכן עוד לא אומת', area:'כל הארץ', link:'https://www.chabad.org.il/LocalEvents/Index.asp?CategoryID=627', go:'לעמוד'},
+  {cat:'orgs', title:'בתי חב"ד בירושלים', desc:'רשימה של עשרה בתי חב"ד בירושלים לפי שכונה, עם כתובות וטלפונים. על סעודות שבת מבררים מול כל בית', area:'ירושלים והסביבה', link:'https://tiyulkosher.com/world/jerusalem/chabad', go:'לרשימה'},
+  {cat:'orgs', title:'הגורביצ׳ים, שבתות היכרות', desc:'מיזם שידוכים של גיל וספיר גורביץ׳, חסידי חב"ד, שעורך גם שבתות היכרות לפנויים ולפנויות: גרושים, רווקים ואלמנים. שבת למבוגרים, לא אירוח עם ילדים. מחיר, מקום ותאריכים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/Sap24fit/', go:'לעמוד בפייסבוק'},
   {cat:'orgs', title:'מרכז מחדש, קהילות גרושים וגרושות', desc:'רשימה של קהילות לגרושים ולגרושות בארץ, חלקן עם מפגשים ושבתות', area:'כל הארץ', link:'https://mechadash.co.il/קהילות/', go:'לרשימה'},
   {cat:'orgs', title:'קהילת מארחים ומתארחים בשבתות וחגים', desc:'קבוצת פייסבוק שמחברת בין משפחות מארחות, קהילות ובתי חב"ד למי שמחפש מקום לשבת, בלי עלות. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/hospitality.il/', go:'לקבוצה בפייסבוק'},
   {cat:'orgs', title:'טיולים בשבתות לגרושים וגרושות עם ילדים', desc:'קבוצת פייסבוק של גרושים וגרושות עם ילדים שעושים שבתות וחגים ביחד. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1715735661971841/', go:'לקבוצה בפייסבוק'},
