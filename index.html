@@ -170,9 +170,9 @@ section.block{padding:64px 0 0}
 .split p{color:var(--sec);max-width:30em}
 .row.new{outline:3px solid var(--c);outline-offset:6px;border-radius:12px}
 .card.special{border:2.5px solid #6a3fa0}.card.new{outline:3px solid #000;outline-offset:3px}
-#b-list .del{grid-column:1/-1;justify-self:start;min-height:36px;padding:0 12px;border:1.5px solid #b3261e;border-radius:8px;background:#fff;color:#b3261e;font:500 14px/1 var(--ui);cursor:pointer}
+#b-list .del{min-height:30px;padding:0 8px;border:1.5px solid #b3261e;border-radius:8px;background:#fff;color:#b3261e;font:500 13px/1 var(--ui);cursor:pointer}
 /* board notices as tight table-like rows, so many notices need little scrolling */
-#b-list .b-area{margin:14px 0 4px}#b-list .cards{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}#b-list .card{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:8px 12px;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}#b-list .card:last-child{border-bottom:0}#b-list .card.special{border-inline-start:5px solid #6a3fa0}#b-list h4{font-size:15px;gap:2px 6px}#b-list h4 .tag{background:none;padding:0;color:var(--muted);font-size:12px}#b-list h4 .tag+.tag::before{content:'· '}#b-list h4{grid-column:1/-1}#b-list .wants{grid-column:1}#b-list .acts-cell{grid-column:2;grid-row:2;gap:10px;margin:0}#b-list .go{font-size:13px}#b-list .go:last-child{font-size:0}#b-list .go .ico{width:22px;height:22px}#b-list .card>p:not(.wants){grid-column:1/-1}#b-list .wants{gap:4px}#b-list .wants .tag,#b-list .spec{font-size:12px;padding:3px 7px;gap:4px}#b-list .wants .ico{width:13px;height:13px}#b-list .card p{font-size:13px}
+#b-list .b-area{margin:14px 0 4px}#b-list .cards{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}#b-list .card{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:8px 12px;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}#b-list .card:last-child{border-bottom:0}#b-list .card.special{border-inline-start:5px solid #6a3fa0}#b-list h4{font-size:15px;gap:2px 6px}#b-list h4 .tag{background:none;padding:0;color:var(--muted);font-size:12px}#b-list h4 .tag+.tag::before{content:'· '}#b-list h4{grid-column:1/-1}#b-list .wants{grid-column:1}#b-list .acts-cell{grid-column:2;grid-row:2;gap:10px;margin:0}#b-list .go{font-size:13px}#b-list .go[target]{font-size:0}#b-list .go .ico{width:22px;height:22px}#b-list .card>p:not(.wants){grid-column:1/-1}#b-list .wants{gap:4px}#b-list .wants .tag,#b-list .spec{font-size:12px;padding:3px 7px;gap:4px}#b-list .wants .ico{width:13px;height:13px}#b-list .card p{font-size:13px}
 .quiet{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:32px;border:1px solid var(--line);border-radius:16px}
 .quiet h2{font-size:28px;margin-bottom:4px}
 .quiet p{color:var(--sec);max-width:30em}
@@ -606,13 +606,13 @@ function renderBoard(){
       el('h4', {}, el('bdi', {textContent: n.name}), ...[n.gender, ...n.kids.split(' · '), n.group && 'קבוצה: ' + n.group].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
       wants.length ? el('p', {className:'wants'}, ...wants.map(w => el('span', {className:(SP(w) ? 'spec ' : 'tag ') + (WANTS[w] ? WANTS[w][0] : '')}, ...(WANTS[w] ? [icon(WANTS[w][1])] : []), w))) : '', n.text ? el('p', {textContent: n.text}) : '',
       el('div', {className:'acts-cell'}, el('a', {className:'go', href:'tel:' + n.phone, dir:'ltr', textContent: n.phone}),
-        el('a', {className:'go', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa'))),
-      n.mine ? el('button', {type:'button', className:'del', textContent:'מחיקת ההודעה שלי', async onclick(e){
+        el('a', {className:'go', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa')),
+      n.mine ? el('button', {type:'button', className:'del', textContent:'מחק', title:'מחיקת ההודעה שלי', async onclick(e){
         if (!confirm('למחוק את ההודעה שלך מהלוח?')) return;
         e.target.disabled = true; e.target.textContent = 'מוחק';
         try { const r = await fetch(SAVE_URL, {method:'POST', signal: AbortSignal.timeout(15000), body: JSON.stringify({kind:'boardDelete', key: myKey})});
           if (!(await r.json()).ok) throw 0; loadBoard(); }
-        catch(err){ e.target.disabled = false; e.target.textContent = 'המחיקה לא הצליחה. לנסות שוב'; } }}) : '');
+        catch(err){ e.target.disabled = false; e.target.textContent = 'לא הצליח, שוב'; } }}) : ''));
   }))]));
   if (!shown.length) $('b-list').append(el('p', {className:'empty', textContent: notices.length ? 'אין הודעות שמתאימות לסינון הזה' : 'עוד אין הודעות לשבת הזאת. אפשר להיות הראשונים'}));
 }
