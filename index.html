@@ -151,6 +151,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 #f-add:not([hidden]){display:contents}
 .tag{font:500 13px/1 var(--ui);padding:4px 8px;border-radius:6px;background:var(--ct);color:var(--c)}
 .wants{display:flex;flex-wrap:wrap;gap:6px}.wants .tag{display:inline-flex;gap:6px;align-items:center;font-size:14px;padding:6px 10px}.wants .ico{width:16px;height:16px}
+.paid{display:inline-block;font:700 14px/1.2 var(--ui);padding:6px 10px;border-radius:6px;background:#c2410c;color:#fff}
 .spec{display:inline-flex;gap:6px;align-items:center;font:600 14px/1.2 var(--ui);padding:6px 10px;border-radius:6px;background:var(--c);color:#fff}.spec .ico{width:16px;height:16px}
 .card p{color:var(--sec);font-size:15px;overflow-wrap:anywhere}
 .card .acts-cell{justify-content:flex-start}.card .go{color:var(--c)}
@@ -390,12 +391,25 @@ const BASE = [
   {cat:'groups', title:'סבלט בירושלים', desc:'', area:'ירושלים והסביבה', link:wa('DWmzAFWmjkc06O76DBWlk3')},
   {cat:'nature', title:'שבתות בטבע, בואו בשמחה', desc:'', area:'כל הארץ', link:wa('IL20PKCusSMEQRQlkdYYdN')},
   {cat:'nature', title:'שבת בטבע', desc:'', area:'כל הארץ', link:wa('BkvGdUA2I5h8I1LgRh45si')},
+  {cat:'nature', title:'חוות הדקלים, שבת משפחתית', desc:'בתשלום. חווה בנגב עם חדרי אירוח, אוהלים ממוזגים וקמפינג, פינת חי ובריכות. מתאים לקבוצה ששוכרת מקום ביחד', area:'דרום', link:'https://hadkalimfarm.co.il/event_type/שבת-משפחתית/', go:'לאתר'},
+  {cat:'nature', title:'בית ספר שדה כפר עציון, אירוח בשבתות', desc:'בתשלום. שבתות לקבוצות ולמשפחות, עם צימרים, חאן וקמפינג', area:'יהודה ושומרון', link:'https://k-etzion.co.il/אירוח-בשבתות/', go:'לאתר'},
+  {cat:'nature', title:'חוות רום', desc:'בתשלום. גלמפינג בחווה חקלאית בהר כמון בגליל. לא ברור אם יש שם מסגרת מיוחדת לשבת', area:'צפון', link:'https://havatrom.co.il', go:'לאתר'},
+  {cat:'nature', title:'מדריך חוות אירוח, campark', desc:'בתשלום. מדריך לחוות אירוח בארץ לפי אזור, עם טופס לקבלת הצעת מחיר', area:'כל הארץ', link:'https://www.campark.co.il/guest-farm/', go:'למדריך'},
   {cat:'homes', title:'הבית של מימי', desc:'סעודת ליל שבת, או שבת מלאה עם לינה', area:'שרון'},
-  {cat:'orgs', title:'אורחים לשבת', desc:'מיזם התנדבותי שמחבר מארחים ומתארחים לפי מרחק, כשרות, שמירת שבת, נגישות ושפה', area:'כל הארץ', link:g('אורחים לשבת מיזם אירוח'), go:'לחיפוש המיזם'},
+  {cat:'orgs', title:'אורחים לשבת, עמותת מלי', desc:'מיזם שחיבר מארחים ומתארחים לפי מרחק, כשרות, שמירת שבת, נגישות ושפה. באתר העמותה הוא מסומן כרגע כלא פעיל', area:'כל הארץ', link:'https://www.ma-li.org/shabbatguests', go:'לאתר'},
+  {cat:'orgs', title:'אוהל אברהם, האתר', desc:'אתר שמחבר מארחים ואורחים לסעודות שבת בכל הארץ, לפי אזור, מגזר וכשרות', area:'כל הארץ', link:'https://www.ohel-avraham.com', go:'לאתר'},
+  {cat:'orgs', title:'מרכז מחדש, קהילות גרושים וגרושות', desc:'רשימה של קהילות לגרושים ולגרושות בארץ, חלקן עם מפגשים ושבתות', area:'כל הארץ', link:'https://mechadash.co.il/קהילות/', go:'לרשימה'},
+  {cat:'orgs', title:'קהילת מארחים ומתארחים בשבתות וחגים', desc:'קבוצת פייסבוק שמחברת בין משפחות מארחות, קהילות ובתי חב"ד למי שמחפש מקום לשבת, בלי עלות. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/hospitality.il/', go:'לקבוצה בפייסבוק'},
+  {cat:'orgs', title:'טיולים בשבתות לגרושים וגרושות עם ילדים', desc:'קבוצת פייסבוק של גרושים וגרושות עם ילדים שעושים שבתות וחגים ביחד. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1715735661971841/', go:'לקבוצה בפייסבוק'},
+  {cat:'orgs', title:'אלומים, שבתות לאלמנים וליתומים', desc:'שבתות נופש ומרגוע לאלמנים ולילדיהם היתומים, במירון ובטבריה, במימון תרומות', area:'צפון', link:'https://alumimisrael.com/הפעילות-שלנו/שבתות-מירון-ונופשים/', go:'לאתר'},
+  {cat:'orgs', title:'אמיצים', desc:'ארגון למשפחות של אלמנים ואלמנות צעירים וילדיהם, עם מתנדבים בבית ואירועים למשפחות. לא אירוח לשבת', area:'כל הארץ', link:'https://www.amitsim.org', go:'לאתר'},
+  {cat:'orgs', title:'ארגון אלמנות ויתומי צה"ל', desc:'ליווי, קהילה ונופשים לאלמנות, לאלמנים וליתומים של נופלי צה"ל וכוחות הביטחון', area:'כל הארץ', link:'https://www.idfwo.org', go:'לאתר'},
   {cat:'orgs', title:'מאור פנים', desc:'אירוח בלי תשלום לרווקים, גרושים ואלמנים דרך רכזים אזוריים. הפרטים עוד לא אומתו', area:'כל הארץ', link:g('מאור פנים אירוח שבת גרושים'), go:'לחיפוש המיזם'},
   {cat:'orgs', title:'Shabbat.com', desc:'פלטפורמה יהודית בינלאומית לאירוח שבת', area:'כל הארץ', link:'https://www.shabbat.com', go:'לאתר'},
-  {cat:'orgs', title:'שאבעס פלייס', desc:'מקומות אירוח לשבתות, לקבוצות ולאירועים. הפרטים עוד לא אומתו', area:'כל הארץ', link:g('שאבעס פלייס אירוח שבת'), go:'לחיפוש המיזם'},
-  {cat:'special', title:'נופשון הקלה, עזר מציון', desc:'משפחות מארחות לילדים ולבני נוער עם מוגבלות, בני 3 עד 21, גם בשבתות ובחגים. מסגרת לילד בלי ההורה', area:'כל הארץ', link:'https://www.kolzchut.org.il/he/נופשון_הקלה_-_אירוח_לילדים_ובני_נוער_עם_צרכים_מיוחדים', go:'לפרטים בכל זכות'},
+  {cat:'orgs', title:'שאבעס פלייס', desc:'בתשלום. מאגר של מתחמים להשכרה לשבתות של קבוצות ולאירועים, בפנייה ישירה לבעל המקום. מתאים לקבוצה ששוכרת מקום ביחד', area:'כל הארץ', link:'https://shabbesplace.co.il', go:'לאתר'},
+  {cat:'special', title:'נופשון הקלה, עזר מציון', desc:'משפחות מארחות לילדים ולבני נוער עם מוגבלות, בני 3 עד 21, גם בשבתות ובחגים, בהשתתפות עצמית קטנה. מסגרת לילד בלי ההורה', area:'כל הארץ', link:'https://www.ami.org.il/services/relief-program', go:'לאתר עזר מציון'},
+  {cat:'special', title:'סבבה נופשונים, שכולו טוב', desc:'בתשלום. נופשונים עם לינה לנוער, לבוגרים ולמשפחות עם מוגבלות, בפיקוח משרד הרווחה', area:'כל הארץ', link:'https://allgood.org.il/נופשונים-לילדים-עם-צרכים-מיוחדים/', go:'לאתר'},
+  {cat:'special', title:'יד לילד המיוחד, מרכז נופשונים', desc:'סופי שבוע לילדים מיוחדים יחד עם ההורים, בשיתוף משרד הרווחה. המידע משנת 2019 ועוד לא אומת', area:'כל הארץ', link:'https://www.kesher.org.il/knowledge_item/נופשונים-יד-לילד-המיוחד/', go:'לפרטים באתר קשר'},
   {cat:'special', title:'עת לעשות', desc:'שבתות אירוח בקהילה לילדים מיוחדים. הילד מקבל סוף שבוע של חוויות וההורים מקבלים הפסקה', area:'כל הארץ', link:'https://www.etlaasot.org.il', go:'לאתר'},
   {cat:'special', title:'עזרת אחים', desc:'מועדוניות לילד המיוחד בשבתות ובחגים. מסגרת לילד בלי ההורה. האזור עוד לא אומת', area:'כל הארץ', link:'https://ezratachim.com', go:'לאתר'},
   {cat:'special', title:'עמותת יחד', desc:'שבתות קהילה בפנסיון מלא ובמחיר מסובסד, עם תעריף למשפחות', area:'כל הארץ', link:'https://www.yhd.org.il', go:'לאתר'},
@@ -475,7 +489,10 @@ function row(x){
     else { e.target.dataset.sure = 1; e.target.textContent = 'ללחוץ שוב כדי להסיר'; } }}));
   const main = el('div', {}, el('h4', {}, el('bdi', {textContent: x.title || ''})));
   // a listing from one of the special-needs forms opens with a sentence that says so; it is shown as a coloured badge
-  const sp = x.fresh && x.cat === 'special' && /^[^.]*מיוחד[^.]*/.exec(x.desc || ''), desc = sp ? x.desc.slice(sp[0].length).replace(/^\. /, '') : x.desc;
+  // a description that opens with "בתשלום" marks a place that charges money: the word becomes a badge in its own colour
+  const paid = /^בתשלום[.,:]?\s*/.exec(x.desc || ''), d0 = paid ? x.desc.slice(paid[0].length) : x.desc;
+  const sp = x.fresh && x.cat === 'special' && /^[^.]*מיוחד[^.]*/.exec(d0 || ''), desc = sp ? d0.slice(sp[0].length).replace(/^\. /, '') : d0;
+  if (paid) main.append(el('p', {}, el('strong', {className:'paid'}, '✱ בתשלום')));
   if (sp) main.append(el('p', {}, el('strong', {className:'spec'}, icon('heart'), sp[0])));
   if (desc) main.append(el('p', {textContent: desc}));
   if (x.fresh) main.append(el('p', {className:'fresh', textContent:'פורסם על ידי הגולשים, לא נבדק'}));
