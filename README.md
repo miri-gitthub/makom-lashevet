@@ -41,7 +41,7 @@ Mimi opens her project at script.google.com, replaces the code with `requests-sc
 
 State on 2026-12-17:
 
-- **Waiting on Mimi: deploy the script again as a new version of the existing deployment** (Manage deployments, the pencil, New version), for the weekly expiry of form listings. Until then form listings stay on the site with no end date. After the deploy, check that a test listing gets a date in the column "שבת".
+- Done on 2026-12-17 (second time): Mimi made another new deployment, so `SAVE_URL` was replaced again. Tested: a listing in the category `help` is accepted and gets the Shabbat date in the column "שבת". Two older deployments still run old code and can be archived. Not tested: that a listing disappears after its Shabbat.
 - Done on 2026-12-17: Mimi deployed the current script as a new deployment, so `SAVE_URL` was replaced. Tested against it: a listing publishes and shows under בתים פתוחים, `x` hides it, the board gender lands in its own column, the time is Israel time, and the emails for board notices and for listings arrive. The old deployment still runs the old code and can be archived.
 - Not seen yet: the email of a private request.
 - Done on 2026-12-17: all test rows were deleted from the requests sheet, the board sheet and the tab "פרסומים", at Mimi's request.
