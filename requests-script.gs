@@ -31,6 +31,14 @@ function doPost(e) {
   if (d.website) return out({ok: true}); // hidden field that only bots fill in
   var me = Session.getEffectiveUser().getEmail();
 
+  // a person deletes their own notice: the key is kept in their browser and is never sent back to anyone else
+  if (d.kind === 'boardDelete') {
+    var key = clean(d.key), bs = SpreadsheetApp.openById(BOARD).getSheets()[0], week = comingShabbat();
+    if (key.length < 16) return out({ok: false});
+    bs.getDataRange().getDisplayValues().forEach(function (r, i) { if (r[1] === week && r[11] === key) bs.getRange(i + 1, 10).setValue('x'); });
+    return out({ok: true});
+  }
+
   if (d.kind === 'board') {
     var phone = String(d.phone || '').replace(/[^\d+]/g, '');
     if (!clean(d.name) || !/^\+?\d{9,13}$/.test(phone)) return out({ok: false});
@@ -38,7 +46,7 @@ function doPost(e) {
     var k = clean(d.kids).slice(0, 20).split(' · '), gender = /^(אישה|גבר)$/.test(k[0]) ? k.shift() : '';
     // the leading ' keeps the date and the phone as plain text, so the 0 at the start of a phone survives
     var b = [now(), "'" + comingShabbat(), clean(d.name).slice(0, 40), "'" + phone, clean(d.area).slice(0, 40),
-      clean(d.group).slice(0, 20), clean(d.want).slice(0, 120), k.join(' · '), clean(d.text).slice(0, 300), '', gender];
+      clean(d.group).slice(0, 20), clean(d.want).slice(0, 120), k.join(' · '), clean(d.text).slice(0, 300), '', gender, clean(d.key).slice(0, 40)]; // last: the browser's own key, so only that browser can delete the notice
     // one notice per phone per Shabbat: a second one replaces the first, so nobody shows twice
     var sh = SpreadsheetApp.openById(BOARD).getSheets()[0], local = function (t) { return String(t).replace(/^\+?972/, '0'); };
     var at = sh.getDataRange().getDisplayValues().findIndex(function (r) { return r[1] === comingShabbat() && local(r[3]) === local(phone); });
@@ -71,11 +79,12 @@ function doPost(e) {
   return out({ok: true});
 }
 
-function doGet() {
+function doGet(e) {
+  var key = e && e.parameter && e.parameter.key || '';
   var shabbat = comingShabbat();
   var rows = SpreadsheetApp.openById(BOARD).getSheets()[0].getDataRange().getDisplayValues().slice(1)
     .filter(function (r) { return r[1] === shabbat && r[2] && !String(r[9]).trim(); })
-    .map(function (r) { return {name: r[2], phone: r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: r[8], gender: r[10] || ''}; });
+    .map(function (r) { return {name: r[2], phone: r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: r[8], gender: r[10] || '', mine: key.length >= 16 && r[11] === key}; });
   var list = listings().getDataRange().getDisplayValues().slice(1)
     .filter(function (r) { return r[2] && !String(r[7]).trim() && r[8] === shabbat; })
     .map(function (r) { var host = r[1] === 'homes' || r[1] === 'special';

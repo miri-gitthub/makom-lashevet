@@ -170,6 +170,7 @@ section.block{padding:64px 0 0}
 .split p{color:var(--sec);max-width:30em}
 .row.new{outline:3px solid var(--c);outline-offset:6px;border-radius:12px}
 .card.special{border:2.5px solid #6a3fa0}.card.new{outline:3px solid #000;outline-offset:3px}
+#b-list .del{grid-column:1/-1;justify-self:start;min-height:36px;padding:0 12px;border:1.5px solid #b3261e;border-radius:8px;background:#fff;color:#b3261e;font:500 14px/1 var(--ui);cursor:pointer}
 /* board notices as tight table-like rows, so many notices need little scrolling */
 #b-list .b-area{margin:14px 0 4px}#b-list .cards{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}#b-list .card{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:8px 12px;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}#b-list .card:last-child{border-bottom:0}#b-list .card.special{border-inline-start:5px solid #6a3fa0}#b-list h4{font-size:15px;gap:2px 6px}#b-list h4 .tag{background:none;padding:0;color:var(--muted);font-size:12px}#b-list h4 .tag+.tag::before{content:'· '}#b-list h4{grid-column:1/-1}#b-list .wants{grid-column:1}#b-list .acts-cell{grid-column:2;grid-row:2;gap:10px;margin:0}#b-list .go{font-size:13px}#b-list .go:last-child{font-size:0}#b-list .go .ico{width:22px;height:22px}#b-list .card>p:not(.wants){grid-column:1/-1}#b-list .wants{gap:4px}#b-list .wants .tag,#b-list .spec{font-size:12px;padding:3px 7px;gap:4px}#b-list .wants .ico{width:13px;height:13px}#b-list .card p{font-size:13px}
 .quiet{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:32px;border:1px solid var(--line);border-radius:16px}
@@ -523,7 +524,7 @@ function openForm(kind, about){
   $('f-send').textContent = isBoard ? 'פרסום בלוח' : pubCat != null ? 'פרסום באתר' : 'שמירה באתר';
   $('f-status').textContent = ''; $('f-status').className = 'note'; $('f-send').disabled = false; $('f-send').hidden = !SAVE_URL;
   $('f-wa').hidden = $('f-copy').hidden = !!SAVE_URL || isBoard; // with saving on, WhatsApp and copy appear only if saving fails
-  if (isBoard) $('f-note').textContent = 'ההודעה מתפרסמת מיד בלוח, עם השם והטלפון, ונמחקת לבד במוצאי שבת. הודעה אחת לכל טלפון: הודעה חדשה מחליפה את הקודמת.';
+  if (isBoard) $('f-note').textContent = 'ההודעה מתפרסמת מיד בלוח, עם השם והטלפון, ונמחקת לבד במוצאי שבת. הודעה אחת לכל טלפון: הודעה חדשה מחליפה את הקודמת. אפשר למחוק אותה אחר כך מאותו מכשיר.';
   else if (pubCat != null) $('f-note').textContent = pubCat ? 'הפרטים מתפרסמים באתר מיד, עם השם והטלפון, לשבת הקרובה בלבד, ונמחקים לבד במוצאי שבת.' : 'המיזם או הקבוצה מתפרסמים באתר מיד, לשבת הקרובה בלבד. הטלפון שלכם לא מתפרסם.';
   else if (SAVE_URL) $('f-note').textContent = 'הפנייה נשמרת אצל מימי בלבד ולא מתפרסמת באתר.';
   if (f.pre) $('f-fit').querySelector('[value="' + f.pre + '"]').checked = true;
@@ -560,7 +561,7 @@ $('f-send').onclick = async () => {
   try {
     // text/plain keeps this a simple request, which is what an Apps Script web app accepts from a browser
     const r = await fetch(SAVE_URL, {method:'POST', signal: AbortSignal.timeout(15000), body: JSON.stringify(board
-      ? {kind:'board', name:$('f-name').value.trim(), phone, area:$('f-area').value, group:picked('f-group'), want: fits, kids:[picked('f-gender'), picked('f-kids')].filter(Boolean).join(' · '), text, website:$('f-web').value}
+      ? {kind:'board', key: myKey, name:$('f-name').value.trim(), phone, area:$('f-area').value, group:picked('f-group'), want: fits, kids:[picked('f-gender'), picked('f-kids')].filter(Boolean).join(' · '), text, website:$('f-web').value}
       // subject, name and contact ride along so a script that does not know listings yet still keeps it as a private request
       : {kind: pubCat != null ? 'listing' : '', cat: pubCat === '' ? $('f-acat').value : pubCat, title, link: pubCat === '' ? link : '', phone: pubCat ? phone : $('f-contact').value.trim(),
         desc: [fits, text].filter(Boolean).join('. '),
@@ -587,6 +588,8 @@ $('f-copy').onclick = async e => {
 // ---- weekly board: notices come from the script, which only returns the coming Shabbat ----
 // the gender is sent at the start of the kids field ("אישה · עם ילדים"); the script stores it in its own column and returns it as gender. Rows from before that keep it inside kids
 const SP = w => /מיוחד/.test(w);
+// a random key kept in this browser marks the notices posted from it, so their owner can delete them
+let myKey = ''; try { myKey = localStorage.getItem('mls-key') || crypto.randomUUID(); localStorage.setItem('mls-key', myKey); } catch(e){}
 let notices = [], bGroup = 'הכול', bWant = '';
 function renderBoard(){
   $('b-groups').replaceChildren(...['הכול', ...Object.keys(GROUPS)].map(g => el('button', {type:'button', className: GROUPS[g] || '', ariaPressed: String(g === bGroup),
@@ -603,12 +606,18 @@ function renderBoard(){
       el('h4', {}, el('bdi', {textContent: n.name}), ...[n.gender, ...n.kids.split(' · '), n.group && 'קבוצה: ' + n.group].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
       wants.length ? el('p', {className:'wants'}, ...wants.map(w => el('span', {className:(SP(w) ? 'spec ' : 'tag ') + (WANTS[w] ? WANTS[w][0] : '')}, ...(WANTS[w] ? [icon(WANTS[w][1])] : []), w))) : '', n.text ? el('p', {textContent: n.text}) : '',
       el('div', {className:'acts-cell'}, el('a', {className:'go', href:'tel:' + n.phone, dir:'ltr', textContent: n.phone}),
-        el('a', {className:'go', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa'))));
+        el('a', {className:'go', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa'))),
+      n.mine ? el('button', {type:'button', className:'del', textContent:'מחיקת ההודעה שלי', async onclick(e){
+        if (!confirm('למחוק את ההודעה שלך מהלוח?')) return;
+        e.target.disabled = true; e.target.textContent = 'מוחק';
+        try { const r = await fetch(SAVE_URL, {method:'POST', signal: AbortSignal.timeout(15000), body: JSON.stringify({kind:'boardDelete', key: myKey})});
+          if (!(await r.json()).ok) throw 0; loadBoard(); }
+        catch(err){ e.target.disabled = false; e.target.textContent = 'המחיקה לא הצליחה. לנסות שוב'; } }}) : '');
   }))]));
   if (!shown.length) $('b-list').append(el('p', {className:'empty', textContent: notices.length ? 'אין הודעות שמתאימות לסינון הזה' : 'עוד אין הודעות לשבת הזאת. אפשר להיות הראשונים'}));
 }
 function loadBoard(focus){ // focus: the title of a listing that was just published; the page closes the form and goes to it
-  if (SAVE_URL) fetch(SAVE_URL, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { notices = d.rows;
+  if (SAVE_URL) fetch(SAVE_URL + '?key=' + myKey, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { notices = d.rows;
       if (focus && focus.board) { bGroup = 'הכול'; bWant = ''; $('b-area').value = 'כל הארץ'; }
       renderBoard();
       const card = focus && focus.board && [...document.querySelectorAll('#b-list .card')].reverse().find(c => c.querySelector('bdi').textContent === focus.title);
