@@ -121,8 +121,8 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .seg button:hover{color:var(--c);transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.1)}
 .seg button:hover .ico,.seg button:active .ico{transform:scale(1.25) rotate(-10deg)}
 .seg button:active{transform:scale(.94)}
-/* board filters stay on one row that scrolls sideways, so the notices start higher on a phone */
-#board .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;gap:6px;padding:6px}#board .seg button{flex:none;white-space:nowrap;height:32px;font-size:14px;padding:0 10px}
+#board .seg,#list .seg{gap:6px;padding:6px}#board .seg button,#list .seg button{height:32px;font-size:14px;padding:0 10px}
+#list h2.hd{font-size:26px}#list .tools .field{flex:1 1 120px}
 .seg button[aria-pressed="true"]{background:var(--c);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 /* motion on hover and on tap, so phones get it too */
 .btn{transition:background-color .15s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
@@ -171,6 +171,16 @@ section.block{padding:64px 0 0}
 .row.new{outline:3px solid var(--c);outline-offset:6px;border-radius:12px}
 .card.special{border:2.5px solid #6a3fa0}.card.new{outline:3px solid #000;outline-offset:3px}
 #b-list .del{min-height:30px;padding:0 8px;border:1.5px solid #b3261e;border-radius:8px;background:#fff;color:#b3261e;font:500 13px/1 var(--ui);cursor:pointer}
+/* directory as a tight striped table: far less scrolling. A description longer than two lines opens on tap */
+#groups .group h3{font-size:17px;padding-block:6px;margin-top:8px}#groups .group h3 .hi{width:28px;height:28px;padding:6px}
+#groups .rows{padding:0}#groups .row{grid-template-columns:28px minmax(0,1fr) 120px 150px;gap:2px 12px;padding:7px 16px;border-top:0}
+#groups .row:nth-child(even){background:color-mix(in srgb,var(--ct) 45%,transparent)}
+#groups .tile{width:28px;height:28px;border-radius:8px}#groups .tile .ico{width:15px;height:15px}
+#groups .row h4{font-size:15px;border:0;padding:0;margin:0}#groups .row p{font-size:13px;line-height:1.45}
+#groups .row p:not(.fresh):not(:has(.paid)){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}#groups .row.open p{display:block}
+#groups .paid{font-size:12px;padding:3px 7px}#groups .row .area{font-size:12px}#groups .go{font-size:13px;gap:6px}#groups .acts-cell{gap:4px 12px}
+@media (max-width:760px){#groups .row{grid-template-columns:28px minmax(0,1fr) auto;align-items:center;padding:7px 12px}
+  #groups .row .area{grid-column:2;grid-row:2}#groups .row .acts-cell{grid-column:3;grid-row:1/3;max-width:96px;justify-content:flex-end;text-align:end}}
 /* board notices as tight table-like rows, so many notices need little scrolling */
 #b-list .b-area{margin:14px 0 4px}#b-list .cards{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}#b-list .card{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:8px 12px;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}#b-list .card:last-child{border-bottom:0}#b-list .card.special{border-inline-start:5px solid #6a3fa0}#b-list h4{font-size:15px;gap:2px 6px}#b-list h4 .tag{background:none;padding:0;color:var(--muted);font-size:12px}#b-list h4 .tag+.tag::before{content:'· '}#b-list h4{grid-column:1/-1}#b-list .wants{grid-column:1}#b-list .acts-cell{grid-column:2;grid-row:2;gap:10px;margin:0}#b-list .go{font-size:13px}#b-list .go[target]{font-size:0}#b-list .go .ico{width:22px;height:22px}#b-list .card>p:not(.wants){grid-column:1/-1}#b-list .wants{gap:4px}#b-list .wants .tag,#b-list .spec{font-size:12px;padding:3px 7px;gap:4px}#b-list .wants .ico{width:13px;height:13px}#b-list .card p{font-size:13px}
 .quiet{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:32px;border:1px solid var(--line);border-radius:16px}
@@ -266,7 +276,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
   <section class="block" id="board">
     <div class="bhead">
       <div>
-        <h2 class="hd"><svg class="ico hi" aria-hidden="true"><use href="#i-users"/></svg><span>מתארגנים ביחד לשבת הקרובה</span></h2>
+        <h2 class="hd"><svg class="ico hi" aria-hidden="true"><use href="#i-users"/></svg><span>מתארגנים ביחד ל<span id="shabbat"></span></span></h2>
         <p>מחפשים עם מי לעשות את השבת? משאירים כאן שם וטלפון, ופונים אחד לשני ישירות. ההודעות נמחקות במוצאי שבת</p>
         <p class="sp-note"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span><b>גם עם ילד מיוחד יש לכם מקום.</b> להתארח, לארח ולהרגיש בבית, בדיוק כמו שאתם. כותבים מה הילד צריך, כמו בית שקט, חצר מגודרת או אוכל מהבית, ולא צריך לחשוף אבחנה.</span></p>
       </div>
@@ -280,7 +290,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 
   <section class="panel" id="list">
     <div class="panel-head">
-      <div class="when"><h2 class="hd"><svg class="ico hi flame" aria-hidden="true"><use href="#i-flame"/></svg><span id="shabbat"></span></h2><span id="count" role="status"></span></div>
+      <div class="when"><h2 class="hd"><svg class="ico hi flame" aria-hidden="true"><use href="#i-flame"/></svg><span>איפה מתארחים</span></h2><span id="count" role="status"></span></div>
       <div class="tools">
         <div class="seg" id="chips" role="group" aria-label="סוג"></div>
         <select class="field" id="area" aria-label="אזור בארץ"></select>
@@ -479,7 +489,7 @@ function row(x){
   const kind = !l.startsWith('https://') ? 'chair' : l.includes('chat.whatsapp.com') ? 'wa' : l.includes('instagram.com') ? 'ig' : l.includes('google.com/search') ? 'search' : 'site';
   const acts = el('div', {className:'acts-cell'});
   if (typeof x.link === 'string' && x.link.startsWith('https://'))
-    acts.append(el('a', {className:'go', href:x.link, target:'_blank', rel:'noopener'}, x.go || (x.link.includes('chat.whatsapp.com') ? 'להצטרפות לקבוצה' : 'לפרטים'), icon('out')));
+    acts.append(el('a', {className:'go', href:x.link, target:'_blank', rel:'noopener'}, x.go || (x.link.includes('chat.whatsapp.com') ? 'להצטרפות' : 'לפרטים'), icon('out')));
   else if (x.phone) acts.append(el('a', {className:'go', href:'tel:' + x.phone, dir:'ltr', textContent: x.phone}),
     el('a', {className:'go', href:'https://wa.me/' + x.phone.replace(/\D/g, '').replace(/^0/, '972'), target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa')));
   else acts.append(el('button', {className:'go', type:'button', onclick(){ openForm('contact', x.title); }}, 'לפנייה דרך מימי', icon('next')));
@@ -491,7 +501,7 @@ function row(x){
   const paid = /^בתשלום[.,:]?\s*/.exec(x.desc || ''), d0 = paid ? x.desc.slice(paid[0].length) : x.desc;
   const desc = d0;
   if (paid) main.append(el('p', {}, el('strong', {className:'paid'}, '✱ בתשלום')));
-  if (desc) main.append(el('p', {textContent: desc}));
+  if (desc) main.append(el('p', {textContent: desc, onclick(e){ e.target.closest('.row').classList.toggle('open'); }}));
   if (x.fresh) main.append(el('p', {className:'fresh', textContent:'פורסם על ידי הגולשים לשבת הקרובה, לא נבדק'}));
   return el('li', {className:'row k-' + kind}, el('span', {className:'tile'}, icon(kind)), main, el('span', {className:'area', textContent: [x.area, x.when].filter(Boolean).join(' · ')}), acts);
 }
