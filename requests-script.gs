@@ -39,7 +39,10 @@ function doPost(e) {
     // the leading ' keeps the date and the phone as plain text, so the 0 at the start of a phone survives
     var b = [now(), "'" + comingShabbat(), clean(d.name).slice(0, 40), "'" + phone, clean(d.area).slice(0, 40),
       clean(d.group).slice(0, 20), clean(d.want).slice(0, 120), k.join(' · '), clean(d.text).slice(0, 300), '', gender];
-    SpreadsheetApp.openById(BOARD).getSheets()[0].appendRow(b);
+    // one notice per phone per Shabbat: a second one replaces the first, so nobody shows twice
+    var sh = SpreadsheetApp.openById(BOARD).getSheets()[0], local = function (t) { return String(t).replace(/^\+?972/, '0'); };
+    var at = sh.getDataRange().getDisplayValues().findIndex(function (r) { return r[1] === comingShabbat() && local(r[3]) === local(phone); });
+    if (at > 0) sh.getRange(at + 1, 1, 1, b.length).setValues([b]); else sh.appendRow(b);
     MailApp.sendEmail(me, 'הודעה חדשה בלוח ההתארגנויות: ' + b[2],
       ['שם: ' + b[2], 'טלפון: ' + phone, 'אזור: ' + b[4], 'קבוצה: ' + b[5], 'מה רוצים: ' + b[6], 'אני: ' + gender, 'ילדים: ' + b[7], 'פרטים: ' + b[8],
         '', 'ההודעה כבר מופיעה באתר. כדי להסתיר אותה כתבי x בעמודה "להסתיר" בגיליון ההתארגנויות.'].join('\n'));
