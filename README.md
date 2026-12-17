@@ -1,6 +1,6 @@
 # מקום לשבת
 
-A single-page Hebrew (RTL) directory of every way single parents in Israel can host or be hosted on Shabbat and holidays. Part of the "סולו ביחד" brand. Owner and only admin: Mimi.
+A single-page Hebrew (RTL) directory of every way single-parent families of every status (divorced, separated, widowed, single by choice) in Israel can host or be hosted on Shabbat and holidays. Part of the "סולו ביחד" brand. Owner and only admin: Mimi.
 
 Live site: https://miri-gitthub.github.io/makom-lashevet/
 
