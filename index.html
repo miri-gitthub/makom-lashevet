@@ -177,7 +177,7 @@ section.block{padding:64px 0 0}
 /* directory as a tight striped table: far less scrolling. A description longer than two lines opens on tap */
 #groups .group h3{font-size:17px;padding-block:6px;margin-top:8px}#groups .group h3 .hi{width:28px;height:28px;padding:6px}
 #groups .rows{padding:0}#groups .row{grid-template-columns:28px minmax(0,1fr) 120px 150px;gap:2px 12px;padding:7px 16px;border-top:0}
-#groups .row:nth-child(even){background:color-mix(in srgb,var(--ct) 45%,transparent)}
+#groups .row.top{background:var(--ct);box-shadow:inset -5px 0 0 var(--c)}#groups .row.top h4{font-weight:600}#groups .row:nth-child(even):not(.top){background:color-mix(in srgb,var(--ct) 45%,transparent)}
 #groups .tile{width:28px;height:28px;border-radius:8px}#groups .tile .ico{width:15px;height:15px}
 #groups .row h4{font-size:15px;border:0;padding:0;margin:0}#groups .row p{font-size:13px;line-height:1.45}
 #groups .row p:not(.fresh):not(:has(.paid)){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}#groups .row.open p{display:block}
@@ -456,6 +456,8 @@ const BASE = [
   {cat:'orgs', title:'סופ"ש עם אמא, קבוצת הפייסבוק', desc:'קבוצת הפייסבוק של המיזם, שבה רואים את כל ההטבות לאימהות חד-הוריות', area:'כל הארץ', link:'https://www.facebook.com/share/g/1DqzgLwDXd/', go:'לפייסבוק'},
   {cat:'orgs', title:'שבת מכל הסיבות', desc:'מיזם שמקרב לשבת, כל אחד מהסיבה שלו. בטופס באתר אפשר לבקש להתארח בשבת, מנטור מלווה או חוויית שבת, ויש גם קורס ופודקאסט', area:'כל הארץ', link:'https://shabbat.world/', go:'לאתר'},
   {cat:'orgs', title:'אלומים, שבתות לאלמנים וליתומים', desc:'שבתות נופש ומרגוע לאלמנים ולילדיהם היתומים, במירון ובטבריה, במימון תרומות', area:'צפון', link:'https://alumimisrael.com/הפעילות-שלנו/שבתות-מירון-ונופשים/', go:'לאתר'},
+  {cat:'help', title:'סולו ביחד', desc:'קבוצת וואטסאפ להורים חד-הוריים ויחידניים שמגדלים לבד ילדים מיוחדים', area:'כל הארץ', link:wa('KEO9U3YAeZhKPqYIH85L2I'), top:true}, // top: Mimi asked for it first and highlighted in its category
+  {cat:'special', title:'סולו ביחד', desc:'קבוצת וואטסאפ להורים חד-הוריים ויחידניים שמגדלים לבד ילדים מיוחדים', area:'כל הארץ', link:wa('KEO9U3YAeZhKPqYIH85L2I'), top:true}, // top: Mimi asked for it first and highlighted in its category
   {cat:'help', title:'נחזיק חזק', desc:'עזרה וליווי לאלמנות וליתומים: חבילות לחג, תיקוני בית ומכשירי חשמל לבית', area:'כל הארץ', link:'https://chazak.org.il', go:'לאתר'},
   {cat:'help', title:'אמיצים', desc:'ארגון למשפחות של אלמנים ואלמנות צעירים וילדיהם, עם מתנדבים בבית ואירועים למשפחות', area:'כל הארץ', link:'https://www.amitsim.org', go:'לאתר'},
   {cat:'help', title:'ארגון אלמנות ויתומי צה"ל', desc:'ליווי, קהילה ונופשים לאלמנות, לאלמנים וליתומים של נופלי צה"ל וכוחות הביטחון', area:'כל הארץ', link:'https://www.idfwo.org', go:'לאתר'},
@@ -520,7 +522,7 @@ function render(quiet){
   $('count').textContent = shown.length + ' מתוך ' + all.length + ' אפשרויות';
   // open homes always has its place, even before the first host joined
   const noHosts = !all.some(x => x.cat === 'homes') && (cat === 'all' || cat === 'homes');
-  const groups = Object.keys(CATS).map(k => [k, shown.filter(x => x.cat === k).sort((a, b) => !!b.fresh - !!a.fresh)]).filter(p => p[1].length || (p[0] === 'homes' && noHosts));
+  const groups = Object.keys(CATS).map(k => [k, shown.filter(x => x.cat === k).sort((a, b) => !!b.top - !!a.top || !!b.fresh - !!a.fresh)]).filter(p => p[1].length || (p[0] === 'homes' && noHosts));
   $('groups').replaceChildren(...groups.map(([k, list]) => el('div', {className:'group c-' + k},
     el('h3', {}, hi(CAT_ICON[k]), CATS[k]),
     el('ul', {className:'rows'}, ...(list.length ? list.map(row) : [el('li', {className:'row k-chair'}, el('span', {className:'tile'}, icon('chair')),
@@ -549,7 +551,7 @@ function row(x){
   if (paid) main.append(el('p', {}, el('strong', {className:'paid'}, '✱ בתשלום')));
   if (desc) main.append(el('p', {textContent: desc, onclick(e){ e.target.closest('.row').classList.toggle('open'); }}));
   if (x.fresh) main.append(el('p', {className:'fresh', textContent:'פורסם על ידי הגולשים לשבת הקרובה, לא נבדק'}));
-  return el('li', {className:'row k-' + kind}, el('span', {className:'tile'}, icon(kind)), main, el('span', {className:'area', textContent: [x.area, x.when].filter(Boolean).join(' · ')}), acts);
+  return el('li', {className:'row k-' + kind + (x.top ? ' top' : '')}, el('span', {className:'tile'}, icon(kind)), main, el('span', {className:'area', textContent: [x.area, x.when].filter(Boolean).join(' · ')}), acts);
 }
 $('area').onchange = () => render(); $('q').oninput = () => render(true);
 
