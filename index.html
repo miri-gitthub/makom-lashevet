@@ -47,7 +47,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .btn.small{height:36px;padding:0 16px;font-size:15px}
 
 /* hero */
-.hero{color:#f4f1ea;position:relative;min-height:640px;overflow:hidden;display:flex;align-items:flex-start}
+.hero{color:#f4f1ea;position:relative;min-height:420px;overflow:hidden;display:flex;align-items:flex-start}
 .stage{position:absolute;inset:0;overflow:hidden;container-type:size;--px:0}
 /* the scene keeps the painting's own proportions, so the candle glows stay on the candles at any screen size */
 .scene{--w:max(100cqw,175cqh);position:absolute;bottom:0;left:calc((100cqw - var(--w))*var(--px));width:var(--w);aspect-ratio:1344/768;}
@@ -56,10 +56,10 @@ button,select,input,textarea{font:inherit;color:inherit}
 .glow+.glow{animation-duration:2.3s;animation-delay:-.7s}
 @keyframes flicker{0%,100%{opacity:.6;scale:1}18%{opacity:1;scale:1.3}34%{opacity:.4;scale:.8}52%{opacity:.95;scale:1.2}71%{opacity:.5;scale:.9}86%{opacity:1;scale:1.25}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(26,37,64,.3) 0,rgba(26,37,64,0) 60%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-top:152px;padding-bottom:160px}
-.hero .txt{max-width:520px;display:grid;gap:20px;animation:rise .45s var(--ease) both}
-.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.15}
-.hero p{font-size:19px;line-height:1.5;color:#fff;font-weight:500;max-width:28em;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 -1px 0 #000,0 1px 0 #000,-1px 0 0 #000,1px 0 0 #000,0 0 6px rgba(0,0,0,.7)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:104px;padding-bottom:48px}
+.hero .txt{max-width:520px;display:grid;gap:14px;animation:rise .45s var(--ease) both}
+.hero h1{font-size:clamp(36px,4.6vw,52px);line-height:1.15}
+.hero p{font-size:17px;line-height:1.5;color:#fff;font-weight:500;max-width:28em;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 -1px 0 #000,0 1px 0 #000,-1px 0 0 #000,1px 0 0 #000,0 0 6px rgba(0,0,0,.7)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .hero .acts .btn{border:2.5px solid #000;box-shadow:0 3px 0 #000}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
@@ -207,7 +207,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
   .nav a.link{display:none}
   .nav{position:static;background:var(--card);border-bottom:1px solid var(--line)}.nav .wrap{height:56px}.logo{color:var(--text)}.logo .ico{color:var(--link)}
   .hero{flex-direction:column;min-height:0}
-  .hero .wrap{padding-top:24px;padding-bottom:72px}
+  .hero .wrap{padding-top:24px;padding-bottom:32px}
   .stage{position:relative;inset:auto;width:100%;height:340px;--px:.08}
   .hero::after{display:none}
   .hero{color:var(--text)}.hero p{color:var(--sec);font-weight:400;text-shadow:none}
