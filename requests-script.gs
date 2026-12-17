@@ -46,7 +46,7 @@ function doPost(e) {
     var k = clean(d.kids).slice(0, 20).split(' · '), gender = /^(אישה|גבר)$/.test(k[0]) ? k.shift() : '';
     // the leading ' keeps the date and the phone as plain text, so the 0 at the start of a phone survives
     var b = [now(), "'" + comingShabbat(), clean(d.name).slice(0, 40), "'" + phone, clean(d.area).slice(0, 40),
-      clean(d.group).slice(0, 20), clean(d.want).slice(0, 120), k.join(' · '), clean(d.text).slice(0, 300), '', gender, clean(d.key).slice(0, 40)]; // last: the browser's own key, so only that browser can delete the notice
+      clean(d.group).slice(0, 40) /* the site sends "group · sector · age" here */, clean(d.want).slice(0, 120), k.join(' · '), clean(d.text).slice(0, 300), '', gender, clean(d.key).slice(0, 40)]; // last: the browser's own key, so only that browser can delete the notice
     // one notice per phone per Shabbat: a second one replaces the first, so nobody shows twice
     var sh = SpreadsheetApp.openById(BOARD).getSheets()[0], local = function (t) { return String(t).replace(/^\+?972/, '0'); };
     var at = sh.getDataRange().getDisplayValues().findIndex(function (r) { return r[1] === comingShabbat() && local(r[3]) === local(phone); });
