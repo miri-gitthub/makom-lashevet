@@ -232,7 +232,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
   <div class="wrap">
     <a class="logo" href="#top"><svg class="ico"><use href="#i-chair"/></svg>מקום לשבת</a>
     <a class="link" href="#list">איפה מתארחים</a>
-    <a class="link" href="#board">מתארגנים לשבת</a>
+    <a class="link" href="#board">מתארגנים לשבת ביחד</a>
     <a class="link" href="#special">משפחות מיוחדות</a>
   </div>
 </header>
@@ -246,7 +246,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       <div class="acts">
         <a class="btn primary" href="#list"><svg class="ico" aria-hidden="true"><use href="#i-chair"/></svg>איפה מתארחים השבת</a>
         <button class="btn b-host" data-form="host"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>רוצים לארח</button>
-        <a class="btn b-board" href="#board"><svg class="ico" aria-hidden="true"><use href="#i-flame"/></svg>מתארגנים לשבת</a>
+        <a class="btn b-board" href="#board"><svg class="ico" aria-hidden="true"><use href="#i-flame"/></svg>מתארגנים לשבת ביחד</a>
         <button class="btn b-add" data-form="add"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>להוסיף מיזם או קבוצה</button>
       </div>
     </div>
@@ -286,7 +286,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
   <section class="block" id="board">
     <div class="bhead">
       <div>
-        <h2 class="hd"><svg class="ico hi" aria-hidden="true"><use href="#i-users"/></svg><span>מתארגנים לשבת הקרובה</span></h2>
+        <h2 class="hd"><svg class="ico hi" aria-hidden="true"><use href="#i-users"/></svg><span>מתארגנים ביחד לשבת הקרובה</span></h2>
         <p>מחפשים עם מי לעשות את השבת? משאירים כאן שם וטלפון, ופונים אחד לשני ישירות. ההודעות נמחקות במוצאי שבת</p>
       </div>
       <button class="btn primary" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>להוסיף את עצמי</button>
@@ -339,7 +339,8 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     <label for="f-area">אזור בארץ<select class="field" id="f-area"></select></label>
     <fieldset class="checks" id="f-fit"><legend id="f-fit-l"></legend></fieldset>
     <div class="two" id="f-board" hidden>
-      <fieldset class="checks" id="f-group"><legend>קבוצה</legend></fieldset>
+      <fieldset class="checks" id="f-gender"><legend>אני</legend></fieldset>
+      <fieldset class="checks" id="f-group"><legend>מחפש/ת קבוצה של</legend></fieldset>
       <fieldset class="checks" id="f-kids"><legend>ילדים</legend></fieldset>
     </div>
     <label for="f-text"><span id="f-text-l"></span><textarea id="f-text"></textarea></label>
@@ -471,10 +472,10 @@ const FORMS = {
   sHost:{t:'לארח משפחה עם ילד מיוחד', l:'ספרו על הבית ועל האירוח', fit:'מה יש אצלכם'},
   sTogether:{t:'שבת יחד עם משפחות מיוחדות', l:'איפה, מתי, ומה חשוב לכם', fit:'מה חשוב לכם'},
   contact:{t:'פנייה לגבי אירוח', l:'מתי, כמה אתם, ומה חשוב שנדע'},
-  board:{t:'מתארגנים לשבת', l:'עוד פרטים בשורה: איפה, מה מביאים, מה חשוב לכם', fit:'מה רוצים', opts:['לארח','להתארח','סעודה משותפת','שבת בטבע'], board:true}
+  board:{t:'מתארגנים לשבת ביחד', l:'עוד פרטים בשורה: איפה, מה מביאים, מה חשוב לכם', fit:'מה רוצים', opts:['לארח','להתארח','סעודה משותפת','שבת בטבע'], board:true}
 };
 const GROUPS = {'נשים':'c-special', 'גברים':'c-orgs', 'מעורב':'c-groups'};
-for (const [id, list] of [['f-group', Object.keys(GROUPS)], ['f-kids', ['עם ילדים','בלי ילדים','גם וגם']]])
+for (const [id, list] of [['f-gender', ['אישה','גבר']], ['f-group', Object.keys(GROUPS)], ['f-kids', ['עם ילדים','בלי ילדים','גם וגם']]])
   for (const v of list) $(id).append(el('label', {}, el('input', {type:'radio', name:id, value:v}), v));
 const picked = id => { const i = $(id).querySelector('input:checked'); return i ? i.value : ''; };
 let subject = '', isBoard = false;
@@ -506,7 +507,7 @@ $('f-send').onclick = async () => {
   const fits = $('f-fit').hidden ? '' : [...$('f-fit').querySelectorAll('input:checked')].map(i => i.value).join(', ');
   const board = isBoard, phone = $('f-contact').value.replace(/[^\d+]/g, '');
   if (board) { // a public notice: everything it shows has to be there, and the person has to agree to it being shown
-    const miss = !$('f-name').value.trim() ? 'חסר שם פרטי' : !/^\+?\d{9,13}$/.test(phone) ? 'הטלפון לא נראה תקין' : !picked('f-group') ? 'חסרה בחירה: נשים, גברים או מעורב'
+    const miss = !$('f-name').value.trim() ? 'חסר שם פרטי' : !/^\+?\d{9,13}$/.test(phone) ? 'הטלפון לא נראה תקין' : !picked('f-gender') ? 'חסרה בחירה: אישה או גבר' : !picked('f-group') ? 'חסרה בחירה: קבוצת נשים, גברים או מעורב'
       : !$('f-consent').checked ? 'צריך לסמן הסכמה לפרסום השם והטלפון' : '';
     if (miss) { st.textContent = miss; return; }
   }
@@ -514,7 +515,7 @@ $('f-send').onclick = async () => {
   try {
     // text/plain keeps this a simple request, which is what an Apps Script web app accepts from a browser
     const r = await fetch(SAVE_URL, {method:'POST', signal: AbortSignal.timeout(15000), body: JSON.stringify(board
-      ? {kind:'board', name:$('f-name').value.trim(), phone, area:$('f-area').value, group:picked('f-group'), want:fits, kids:picked('f-kids'), text:$('f-text').value.trim(), website:$('f-web').value}
+      ? {kind:'board', name:$('f-name').value.trim(), phone, area:$('f-area').value, group:picked('f-group'), want:fits, kids:[picked('f-gender'), picked('f-kids')].filter(Boolean).join(' · '), text:$('f-text').value.trim(), website:$('f-web').value}
       : {subject, name:$('f-name').value.trim(), contact:$('f-contact').value.trim(), area:$('f-area').value, fits, text:$('f-text').value.trim(), website:$('f-web').value})});
     if (!r.ok || !(await r.json()).ok) throw 0;
     for (const id of ['f-name','f-contact','f-text']) $(id).value = '';
@@ -535,6 +536,7 @@ $('f-copy').onclick = async e => {
   setTimeout(() => { e.target.textContent = 'העתקת הפנייה'; }, 2500);
 };
 // ---- weekly board: notices come from the script, which only returns the coming Shabbat ----
+// shortcut: the gender rides in the kids field ("אישה · עם ילדים") so the deployed script needs no change; give it its own column the next time the script is redeployed
 let notices = [], bGroup = 'הכול';
 function renderBoard(){
   $('b-groups').replaceChildren(...['הכול', ...Object.keys(GROUPS)].map(g => el('button', {type:'button', className: GROUPS[g] || '', ariaPressed: String(g === bGroup),
@@ -545,7 +547,7 @@ function renderBoard(){
   $('b-list').replaceChildren(...by.flatMap(([a, list]) => [el('h3', {className:'b-area', textContent: a || 'בלי אזור'}), el('ul', {className:'cards'}, ...list.map(n => {
     const wa = n.phone.replace(/\D/g, '').replace(/^0/, '972');
     return el('li', {className:'card ' + (GROUPS[n.group] || '')},
-      el('h4', {}, el('bdi', {textContent: n.name}), el('span', {className:'tag', textContent: [n.group, n.kids].filter(Boolean).join(' · ')})),
+      el('h4', {}, el('bdi', {textContent: n.name}), ...[...n.kids.split(' · '), n.group && 'קבוצה: ' + n.group].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
       n.want ? el('p', {textContent: n.want}) : '', n.text ? el('p', {textContent: n.text}) : '',
       el('div', {className:'acts-cell'}, el('a', {className:'go', href:'tel:' + n.phone, dir:'ltr', textContent: n.phone}),
         el('a', {className:'go', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa'))));
