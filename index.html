@@ -208,7 +208,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 .checks label{position:relative;display:flex;align-items:center;min-height:32px;padding:2px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:13.5px;cursor:pointer}
 .checks label:has(input:checked){background:var(--amber);border-color:#8a5200;color:var(--amber-ink);font-weight:500}.checks label:has(input:focus-visible){outline:2px solid var(--link);outline-offset:2px}
 .checks input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo label{min-width:0}
+.checks label.sp{border-color:#6a3fa0;background:#ede4f7;color:#4a2a78;font-weight:600}.checks label.sp:has(input:checked){background:#6a3fa0;border-color:#6a3fa0;color:#fff}.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo label{min-width:0}
 .note{font-size:14px;color:var(--muted)}
 .note.err{scroll-margin-bottom:96px;font-size:16px;font-weight:600;color:#b3261e;background:#fdecea;border-radius:8px;padding:8px 12px}
 .line{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -498,8 +498,8 @@ try { cat = localStorage.getItem('mls-cat') || 'all'; } catch(e){}
 for (const s of [$('area'), $('f-area'), $('a-area'), $('b-area')]) for (const a of AREAS) s.append(el('option', {textContent: a === 'כל הארץ' && (s.id === 'area' || s.id === 'b-area') ? 'כל האזורים' : a, value: a}));
 for (const [k,v] of Object.entries(CATS)) if (k !== 'fun') for (const id of ['a-cat','f-acat']) $(id).append(el('option', {value:k, textContent:v}));
 // a regular host is asked about the hosting itself; the adaptations list is only for the special-needs forms
-const HOST_OPTS = ['סעודת ליל שבת','סעודת שבת בצהריים','שבת מלאה עם לינה','כשר','שומרי שבת','מתאים לילדים קטנים','אפשר לבוא גם בלי הילדים','יש בעלי חיים בבית'];
-function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f,i) => el('label', {}, el('input', {type:'checkbox', id:'fit'+i, value:f}), f))); }
+const HOST_OPTS = ['אפשר גם ילדים מיוחדים או מוגבלים','סעודת ליל שבת','סעודת שבת בצהריים','שבת מלאה עם לינה','כשר','שומרי שבת','מתאים לילדים קטנים','אפשר לבוא גם בלי הילדים','יש בעלי חיים בבית'];
+function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f,i) => el('label', {className: /מיוחד/.test(f) ? 'sp' : ''}, el('input', {type:'checkbox', id:'fit'+i, value:f}), f))); }
 
 // what a board notice asks for: each has its own colour and icon, on the card and in the filter
 const WANTS = {'להתארגן ביחד':['c-join','users'], 'עם ילד מיוחד':['c-special','heart'], 'שבת יחד לילדים מיוחדים':['c-insta','users'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
