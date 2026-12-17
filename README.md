@@ -17,7 +17,7 @@ Live site: https://miri-gitthub.github.io/makom-lashevet/
 
 ## Rules that were decided with Mimi
 
-- Only Mimi approves what enters the listings. A request from the site never publishes itself.
+- Changed on 2026-12-17 at Mimi's request: the forms "רוצים לארח", "להוסיף מיזם או קבוצה" and "לארח משפחה עם ילד מיוחד" publish at once, unreviewed, marked "לא נבדק". Hosts show name and phone after a consent tick. They are stored in the tab "פרסומים" of the board spreadsheet (the script creates it); `x` in "להסתיר" hides a row. The other forms stay private requests.
 - A private host's phone and address are never shown. Contact goes through Mimi ("לפנייה דרך מימי").
 - A child without a parent is hosted only through supervised professional bodies.
 - Special-needs search is by need (quiet house, fenced yard and so on), never by diagnosis.

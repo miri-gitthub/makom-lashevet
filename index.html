@@ -147,6 +147,8 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .cards{--c:var(--link);--ct:var(--raised)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
 .card h4{font:500 17px/1.4 var(--ui);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fresh{font-size:13px;opacity:.75}
+#f-add:not([hidden]){display:contents}
 .tag{font:500 13px/1 var(--ui);padding:4px 8px;border-radius:6px;background:var(--ct);color:var(--c)}
 .card p{color:var(--sec);font-size:15px;overflow-wrap:anywhere}
 .card .acts-cell{justify-content:flex-start}.card .go{color:var(--c)}
@@ -325,6 +327,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       <p>המידע באתר נמסר כפי שהתקבל. מפעילת האתר אינה בודקת את המארחים, את המתארחים, את מנהלי הקבוצות או את הגופים המופיעים בו, ואינה מתחייבת שהמידע מדויק, מלא או מעודכן.</p>
       <p>מפעילת האתר אינה אחראית לכל מה שקורה בשבתות, בחגים ובמפגשים עצמם, ובכלל זה לנזק, לאי נעימות, להוצאה או לביטול. האחריות לבדוק את המקום ואת האנשים, ולשמור על הילדים, היא של ההורה.</p>
       <p>קישור לאתר, לקבוצה או לעמוד חיצוני אינו המלצה. מה שמתפרסם שם הוא באחריות בעליו.</p>
+      <p>מארחים, מיזמים וקבוצות שנוספים דרך הטפסים באתר מתפרסמים מיד, כפי שנשלחו, בלי בדיקה ובלי אישור מראש. מי שמפרסם שם וטלפון עושה זאת מרצונו. לפני שמתארחים אצל מישהו, כדאי לדבר איתו ולברר פרטים.</p>
       <p>לוח "מתארגנים לשבת" הוא לוח מודעות פתוח. ההודעות מתפרסמות כפי שנשלחו, בלי בדיקה ובלי אישור מראש. מי שמפרסם בו שם וטלפון עושה זאת מרצונו, ויודע שהם גלויים לכל מי שנכנס לאתר. ההתארגנות נעשית בין המשתתפים בלבד ובאחריותם. להסרת הודעה כתבו למימי.</p>
       <p>השימוש באתר מהווה הסכמה לתנאים האלה. מצאתם פרט שגוי או משהו שמדאיג אתכם? כתבו למימי ונתקן או נסיר.</p>
     </details></footer>
@@ -333,7 +336,12 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 <dialog id="dlg" aria-labelledby="f-title">
   <form class="sheet" id="form">
     <h2 id="f-title"></h2>
-    <label for="f-name">שם פרטי<input class="field" id="f-name" autocomplete="given-name"></label>
+    <div id="f-add" hidden>
+      <label for="f-atitle">שם המיזם או הקבוצה<input class="field" id="f-atitle"></label>
+      <label for="f-alink">קישור, לא חובה<input class="field" id="f-alink" dir="ltr" inputmode="url" placeholder="https://"></label>
+      <label for="f-acat">סוג<select class="field" id="f-acat"></select></label>
+    </div>
+    <label for="f-name"><span id="f-name-t">שם פרטי</span><input class="field" id="f-name" autocomplete="given-name"></label>
     <label for="f-contact"><span id="f-contact-t"></span><input class="field" id="f-contact" autocomplete="tel"></label>
     <label for="f-web" hidden>לא למלא<input id="f-web" tabindex="-1" autocomplete="off"></label>
     <label for="f-area">אזור בארץ<select class="field" id="f-area"></select></label>
@@ -345,7 +353,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     </div>
     <label for="f-text"><span id="f-text-l"></span><textarea id="f-text"></textarea></label>
     <label class="consent" id="f-consent-l" hidden><input type="checkbox" id="f-consent">אני מסכים/ה שהשם והטלפון שלי יופיעו באתר לכל מי שנכנס</label>
-    <p class="note" id="f-note">הפנייה נשלחת בוואטסאפ למימי בלבד. שום דבר לא מתפרסם באתר בלי אישור.</p>
+    <p class="note" id="f-note">הפנייה נשלחת בוואטסאפ למימי בלבד.</p>
     <p class="note" id="f-status" role="status"></p>
     <div class="line">
       <button type="button" class="btn primary" id="f-send" hidden>שמירה באתר</button>
@@ -409,11 +417,11 @@ function comingShabbat(now){
 }
 $('shabbat').textContent = comingShabbat(new Date());
 
-let base = BASE, extra = [], cat = 'all', db = null, owner = false;
+let base = BASE, extra = [], pub = [], cat = 'all', db = null, owner = false;
 try { cat = localStorage.getItem('mls-cat') || 'all'; } catch(e){}
 
 for (const s of [$('area'), $('f-area'), $('a-area'), $('b-area')]) for (const a of AREAS) s.append(el('option', {textContent: a === 'כל הארץ' && (s.id === 'area' || s.id === 'b-area') ? 'כל האזורים' : a, value: a}));
-for (const [k,v] of Object.entries(CATS)) $('a-cat').append(el('option', {value:k, textContent:v}));
+for (const [k,v] of Object.entries(CATS)) for (const id of ['a-cat','f-acat']) $(id).append(el('option', {value:k, textContent:v}));
 // a regular host is asked about the hosting itself; the adaptations list is only for the special-needs forms
 const HOST_OPTS = ['סעודת ליל שבת','סעודת שבת בצהריים','שבת מלאה עם לינה','כשר','שומרי שבת','מתאים לילדים קטנים','אפשר לבוא גם בלי הילדים','יש בעלי חיים בבית'];
 function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f,i) => el('label', {}, el('input', {type:'checkbox', id:'fit'+i, value:f}), f))); }
@@ -423,7 +431,7 @@ function hi(name){ const i = icon(name); i.classList.add('hi'); return i; }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.4}) : null;
 function watch(sel){ if (io) document.querySelectorAll(sel).forEach(h => io.observe(h)); }
 watch('h2.hd');
-function items(){ const t = iso(new Date()); return base.concat(extra).filter(x => !x.until || x.until >= t); }
+function items(){ const t = iso(new Date()); return base.concat(extra, pub).filter(x => !x.until || x.until >= t); }
 
 function render(quiet){
   const all = items(), area = $('area').value, q = $('q').value.trim();
@@ -441,7 +449,7 @@ function render(quiet){
   $('groups').replaceChildren(...groups.map(([k, list]) => el('div', {className:'group c-' + k},
     el('h3', {}, hi(CAT_ICON[k]), CATS[k]),
     el('ul', {className:'rows'}, ...(list.length ? list.map(row) : [el('li', {className:'row k-chair'}, el('span', {className:'tile'}, icon('chair')),
-      el('div', {}, el('h4', {textContent:'עוד אין כאן מארחים'}), el('p', {textContent:'משפחות שפותחות את הבית לשבת יופיעו כאן, בלי טלפון ובלי כתובת. הפנייה אליהן עוברת דרך מימי'})),
+      el('div', {}, el('h4', {textContent:'עוד אין כאן מארחים'}), el('p', {textContent:'משפחות שפותחות את הבית לשבת יופיעו כאן מיד אחרי שימלאו את הטופס, עם שם וטלפון'})),
       el('span', {className:'area'}), el('div', {className:'acts-cell'}, el('button', {className:'go', type:'button', onclick(){ openForm('host'); }}, 'רוצים לארח', icon('next'))))])))));
   watch('#groups h3'); if (!quiet) watch('#groups .row'); // typing in search must not replay the row animation
   if (!shown.length && !noHosts) $('groups').append(el('p', {className:'empty', textContent:'אין כרגע משהו שמתאים לסינון הזה. אפשר לנקות את הסינון או לשלוח פנייה דיסקרטית למטה'}));
@@ -453,23 +461,26 @@ function row(x){
   const acts = el('div', {className:'acts-cell'});
   if (typeof x.link === 'string' && x.link.startsWith('https://'))
     acts.append(el('a', {className:'go', href:x.link, target:'_blank', rel:'noopener'}, x.go || (x.link.includes('chat.whatsapp.com') ? 'להצטרפות לקבוצה' : 'לפרטים'), icon('out')));
+  else if (x.phone) acts.append(el('a', {className:'go', href:'tel:' + x.phone, dir:'ltr', textContent: x.phone}),
+    el('a', {className:'go', href:'https://wa.me/' + x.phone.replace(/\D/g, '').replace(/^0/, '972'), target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa')));
   else acts.append(el('button', {className:'go', type:'button', onclick(){ openForm('contact', x.title); }}, 'לפנייה דרך מימי', icon('next')));
   if (x.id && owner) acts.append(el('button', {className:'go del', type:'button', textContent:'הסרה', onclick(e){
     if (e.target.dataset.sure) db.doc('listings/' + x.id).delete().catch(() => { e.target.textContent = 'ההסרה נכשלה'; });
     else { e.target.dataset.sure = 1; e.target.textContent = 'ללחוץ שוב כדי להסיר'; } }}));
   const main = el('div', {}, el('h4', {}, el('bdi', {textContent: x.title || ''})));
   if (x.desc) main.append(el('p', {textContent: x.desc}));
+  if (x.fresh) main.append(el('p', {className:'fresh', textContent:'פורסם על ידי הגולשים, לא נבדק'}));
   return el('li', {className:'row k-' + kind}, el('span', {className:'tile'}, icon(kind)), main, el('span', {className:'area', textContent: [x.area, x.when].filter(Boolean).join(' · ')}), acts);
 }
 $('area').onchange = () => render(); $('q').oninput = () => render(true);
 
 // ---- request form: composes a WhatsApp message, nothing is stored ----
 const FORMS = {
-  host:{t:'רוצים לארח', l:'ספרו עוד: באיזה יישוב, כמה אורחים, ומה חשוב לכם', fit:'מה אתם מציעים', opts:HOST_OPTS},
-  add:{t:'מיזם או קבוצה להוספה', l:'שם המיזם או הקבוצה, קישור, ולמי זה מתאים'},
+  host:{t:'רוצים לארח', l:'ספרו עוד: באיזה יישוב, כמה אורחים, ומה חשוב לכם', fit:'מה אתם מציעים', opts:HOST_OPTS, pub:'homes'},
+  add:{t:'מיזם או קבוצה להוספה', l:'למי זה מתאים ומה קורה שם', pub:''},
   help:{t:'פנייה דיסקרטית', l:'מה אתם מחפשים: מתי, עם ילדים או בלי, אופי השבת'},
   sGuest:{t:'להתארח עם ילד מיוחד', l:'מתי, כמה אתם, ומה עוד חשוב שנדע', fit:'מה הילד צריך'},
-  sHost:{t:'לארח משפחה עם ילד מיוחד', l:'ספרו על הבית ועל האירוח', fit:'מה יש אצלכם'},
+  sHost:{t:'לארח משפחה עם ילד מיוחד', l:'ספרו על הבית ועל האירוח', fit:'מה יש אצלכם', pub:'special'},
   sTogether:{t:'שבת יחד עם משפחות מיוחדות', l:'איפה, מתי, ומה חשוב לכם', fit:'מה חשוב לכם'},
   contact:{t:'פנייה לגבי אירוח', l:'מתי, כמה אתם, ומה חשוב שנדע'},
   board:{t:'מתארגנים לשבת ביחד', l:'עוד פרטים בשורה: איפה, מה מביאים, מה חשוב לכם', fit:'מה רוצים', opts:['לארח','להתארח','סעודה משותפת','שבת בטבע'], board:true}
@@ -478,18 +489,22 @@ const GROUPS = {'נשים':'c-special', 'גברים':'c-orgs', 'מעורב':'c-g
 for (const [id, list] of [['f-gender', ['אישה','גבר']], ['f-group', Object.keys(GROUPS)], ['f-kids', ['עם ילדים','בלי ילדים','גם וגם']]])
   for (const v of list) $(id).append(el('label', {}, el('input', {type:'radio', name:id, value:v}), v));
 const picked = id => { const i = $(id).querySelector('input:checked'); return i ? i.value : ''; };
-let subject = '', isBoard = false;
+let subject = '', isBoard = false, pubCat = null; // pubCat: null = private request, otherwise the form publishes a listing
 function openForm(kind, about){
   const f = FORMS[kind]; subject = about ? f.t + ': ' + about : f.t;
   $('f-title').textContent = subject; $('f-text-l').textContent = f.l;
   $('f-fit').hidden = !f.fit; $('f-fit-l').textContent = f.fit || ''; fillFits(f.opts || FITS);
-  isBoard = !!f.board; $('f-board').hidden = $('f-consent-l').hidden = !isBoard;
-  $('f-contact-t').textContent = isBoard ? 'טלפון, יופיע באתר' : 'טלפון או דרך אחרת לחזור אליכם';
-  $('f-send').textContent = isBoard ? 'פרסום בלוח' : 'שמירה באתר';
+  isBoard = !!f.board; pubCat = f.pub == null ? null : f.pub; $('f-board').hidden = !isBoard;
+  const shown = isBoard || !!pubCat; // the phone goes on the site, so it needs consent
+  $('f-consent-l').hidden = !shown; $('f-add').hidden = pubCat !== '';
+  $('f-name-t').textContent = pubCat ? 'שם שיופיע באתר, למשל משפחת כהן' : 'שם פרטי';
+  $('f-contact-t').textContent = shown ? 'טלפון, יופיע באתר' : pubCat === '' ? 'טלפון שלכם, לא יתפרסם' : 'טלפון או דרך אחרת לחזור אליכם';
+  $('f-send').textContent = isBoard ? 'פרסום בלוח' : pubCat != null ? 'פרסום באתר' : 'שמירה באתר';
   $('f-status').textContent = ''; $('f-send').disabled = false; $('f-send').hidden = !SAVE_URL;
   $('f-wa').hidden = $('f-copy').hidden = !!SAVE_URL || isBoard; // with saving on, WhatsApp and copy appear only if saving fails
   if (isBoard) $('f-note').textContent = 'ההודעה מתפרסמת מיד בלוח, עם השם והטלפון, ונמחקת לבד במוצאי שבת.';
-  else if (SAVE_URL) $('f-note').textContent = 'הפנייה נשמרת אצל מימי בלבד. שום דבר לא מתפרסם באתר בלי אישור.';
+  else if (pubCat != null) $('f-note').textContent = pubCat ? 'הפרטים מתפרסמים באתר מיד, עם השם והטלפון. להסרה פונים למימי.' : 'המיזם או הקבוצה מתפרסמים באתר מיד. הטלפון שלכם לא מתפרסם.';
+  else if (SAVE_URL) $('f-note').textContent = 'הפנייה נשמרת אצל מימי בלבד ולא מתפרסמת באתר.';
   compose(); $('dlg').showModal();
 }
 function message(){
@@ -511,18 +526,30 @@ $('f-send').onclick = async () => {
       : !$('f-consent').checked ? 'צריך לסמן הסכמה לפרסום השם והטלפון' : '';
     if (miss) { st.textContent = miss; return; }
   }
+  const title = pubCat === '' ? $('f-atitle').value.trim() : $('f-name').value.trim();
+  let link = $('f-alink').value.trim(); if (link && !/^https?:\/\//.test(link)) link = 'https://' + link;
+  if (pubCat != null) {
+    const miss = !title ? (pubCat ? 'חסר שם' : 'חסר שם המיזם או הקבוצה') : pubCat && !/^\+?\d{9,13}$/.test(phone) ? 'הטלפון לא נראה תקין'
+      : pubCat && !$('f-consent').checked ? 'צריך לסמן הסכמה לפרסום השם והטלפון' : pubCat === '' && link && !link.startsWith('https://') ? 'הקישור צריך להתחיל ב-https' : '';
+    if (miss) { st.textContent = miss; return; }
+  }
+  const text = $('f-text').value.trim();
   $('f-send').disabled = true; st.textContent = 'שולח';
   try {
     // text/plain keeps this a simple request, which is what an Apps Script web app accepts from a browser
     const r = await fetch(SAVE_URL, {method:'POST', signal: AbortSignal.timeout(15000), body: JSON.stringify(board
       ? {kind:'board', name:$('f-name').value.trim(), phone, area:$('f-area').value, group:picked('f-group'), want:fits, kids:[picked('f-gender'), picked('f-kids')].filter(Boolean).join(' · '), text:$('f-text').value.trim(), website:$('f-web').value}
-      : {subject, name:$('f-name').value.trim(), contact:$('f-contact').value.trim(), area:$('f-area').value, fits, text:$('f-text').value.trim(), website:$('f-web').value})});
-    if (!r.ok || !(await r.json()).ok) throw 0;
-    for (const id of ['f-name','f-contact','f-text']) $(id).value = '';
+      // subject, name and contact ride along so a script that does not know listings yet still keeps it as a private request
+      : {kind: pubCat != null ? 'listing' : '', cat: pubCat === '' ? $('f-acat').value : pubCat, title, link: pubCat === '' ? link : '', phone: pubCat ? phone : $('f-contact').value.trim(),
+        desc: [pubCat === 'special' ? 'מארחים משפחות עם ילד מיוחד' : '', fits, text].filter(Boolean).join('. '),
+        subject, name:$('f-name').value.trim() || title, contact:$('f-contact').value.trim(), area:$('f-area').value, fits, text, website:$('f-web').value})});
+    const res = r.ok ? await r.json() : {};
+    if (!res.ok) throw 0;
+    for (const id of ['f-name','f-contact','f-text','f-atitle','f-alink']) $(id).value = '';
     $('f-fit').querySelectorAll('input').forEach(i => { i.checked = false; });
     $('f-consent').checked = false; $('f-send').hidden = true;
-    st.textContent = board ? 'ההודעה פורסמה בלוח' : 'הפנייה התקבלה. מימי תחזור אליכם';
-    if (board) loadBoard();
+    st.textContent = board ? 'ההודעה פורסמה בלוח' : res.published ? 'פורסם באתר. אפשר לסגור ולראות ברשימה' : 'הפנייה התקבלה. מימי תחזור אליכם';
+    if (board || res.published) loadBoard();
   } catch(e) {
     $('f-send').disabled = false; $('f-wa').hidden = $('f-copy').hidden = board;
     // inside Claude's viewer the browser blocks requests to other sites, so saving can only work on the real site
@@ -555,7 +582,8 @@ function renderBoard(){
   if (!shown.length) $('b-list').append(el('p', {className:'empty', textContent: notices.length ? 'אין הודעות שמתאימות לסינון הזה' : 'עוד אין הודעות לשבת הזאת. אפשר להיות הראשונים'}));
 }
 function loadBoard(){
-  if (SAVE_URL) fetch(SAVE_URL, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { notices = d.rows; renderBoard(); } }).catch(() => {});
+  if (SAVE_URL) fetch(SAVE_URL, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { notices = d.rows; renderBoard(); }
+    if (d.ok && Array.isArray(d.listings)) { pub = d.listings.filter(x => CATS[x.cat]).map(x => ({...x, fresh: true})); render(true); } }).catch(() => {});
 }
 $('b-area').onchange = renderBoard; renderBoard(); loadBoard();
 
