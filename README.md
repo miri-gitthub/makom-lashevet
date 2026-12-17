@@ -39,7 +39,7 @@ State on 2026-12-17:
 
 - Done on 2026-12-17: Mimi deployed the current script as a new deployment, so `SAVE_URL` was replaced. Tested against it: a listing publishes and shows under בתים פתוחים, `x` hides it, the board gender lands in its own column, the time is Israel time, and the emails for board notices and for listings arrive. The old deployment still runs the old code and can be archived.
 - Not seen yet: the email of a private request.
-- Test rows are still in the requests sheet (3 rows), the board sheet (4 rows, two of them visible on the site until Shabbat 2026-12-19, with Mimi's phone) and the tab "פרסומים" (1 hidden row). Delete only after Mimi says so.
+- Done on 2026-12-17: all test rows were deleted from the requests sheet, the board sheet and the tab "פרסומים", at Mimi's request.
 - Mimi's WhatsApp on the site: 058-4475040. Hebrew guide for her with all the links: Google Doc "מקום לשבת - מדריך ניהול וכל הקישורים".
 - The artifact preview inside Claude is out of date. Do not republish it without Mimi asking.
 
