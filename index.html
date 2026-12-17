@@ -431,7 +431,7 @@ const HOST_OPTS = ['סעודת ליל שבת','סעודת שבת בצהריים'
 function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f,i) => el('label', {}, el('input', {type:'checkbox', id:'fit'+i, value:f}), f))); }
 
 // what a board notice asks for: each has its own colour and icon, on the card and in the filter
-const WANTS = {'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'להתארגן ביחד':['c-special','users'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
+const WANTS = {'להתארגן ביחד':['c-special','users'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
 const CAT_ICON = {groups:'wa', nature:'leaf', homes:'house', orgs:'users', special:'heart', insta:'ig'};
 function hi(name){ const i = icon(name); i.classList.add('hi'); return i; }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.4}) : null;
@@ -577,7 +577,7 @@ let notices = [], bGroup = 'הכול', bWant = '';
 function renderBoard(){
   $('b-groups').replaceChildren(...['הכול', ...Object.keys(GROUPS)].map(g => el('button', {type:'button', className: GROUPS[g] || '', ariaPressed: String(g === bGroup),
     textContent: g, onclick(){ bGroup = g; renderBoard(); }})));
-  $('b-wants').replaceChildren(...['', ...Object.keys(WANTS).filter(w => w !== 'להתארגן ביחד'), 'להתארגן ביחד'].map(w => el('button', {type:'button', className: w ? WANTS[w][0] : '', ariaPressed: String(w === bWant),
+  $('b-wants').replaceChildren(...['', ...Object.keys(WANTS)].map(w => el('button', {type:'button', className: w ? WANTS[w][0] : '', ariaPressed: String(w === bWant),
     onclick(){ bWant = w; renderBoard(); }}, ...(w ? [icon(WANTS[w][1]), w] : ['כל הסוגים']))));
   const area = $('b-area').value;
   const shown = notices.filter(n => (bGroup === 'הכול' || n.group === bGroup) && (!bWant || n.want.split(', ').includes(bWant)) && (area === 'כל הארץ' || n.area === area || n.area === 'כל הארץ'));
