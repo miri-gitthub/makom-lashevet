@@ -170,6 +170,7 @@ section.block{padding:64px 0 0}
 .choices button .ico:last-child{margin-inline-start:auto}
 .choices button:hover{transform:translateY(-2px);box-shadow:0 5px 0 #000}
 .row.new{outline:3px solid var(--c);outline-offset:6px;border-radius:12px}
+.card.special{border:2.5px solid #6a3fa0}.card.new{outline:3px solid #000;outline-offset:3px}
 .quiet{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:32px;border:1px solid var(--line);border-radius:16px}
 .quiet h2{font-size:28px;margin-bottom:4px}
 .quiet p{color:var(--sec);max-width:30em}
@@ -261,6 +262,19 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 </section>
 
 <main class="wrap">
+  <section class="block" id="board">
+    <div class="bhead">
+      <div>
+        <h2 class="hd"><svg class="ico hi" aria-hidden="true"><use href="#i-users"/></svg><span>מתארגנים ביחד לשבת הקרובה</span></h2>
+        <p>מחפשים עם מי לעשות את השבת? משאירים כאן שם וטלפון, ופונים אחד לשני ישירות. ההודעות נמחקות במוצאי שבת</p>
+      </div>
+      <button class="btn primary" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>להוסיף את עצמי</button>
+    </div>
+    <div class="tools"><div class="seg" id="b-wants" role="group" aria-label="מה רוצים"></div></div>
+    <div class="tools"><div class="seg" id="b-groups" role="group" aria-label="קבוצה"></div><select class="field" id="b-area" aria-label="אזור"></select></div>
+    <div id="b-list" aria-live="polite"></div>
+  </section>
+
   <section class="panel" id="list">
     <div class="panel-head">
       <div class="when"><h2 class="hd"><svg class="ico hi flame" aria-hidden="true"><use href="#i-flame"/></svg><span id="shabbat"></span></h2><span id="count" role="status"></span></div>
@@ -290,18 +304,6 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     <div class="line"><button class="btn primary" id="a-save">פרסום</button></div>
   </section>
 
-  <section class="block" id="board">
-    <div class="bhead">
-      <div>
-        <h2 class="hd"><svg class="ico hi" aria-hidden="true"><use href="#i-users"/></svg><span>מתארגנים ביחד לשבת הקרובה</span></h2>
-        <p>מחפשים עם מי לעשות את השבת? משאירים כאן שם וטלפון, ופונים אחד לשני ישירות. ההודעות נמחקות במוצאי שבת</p>
-      </div>
-      <button class="btn primary" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>להוסיף את עצמי</button>
-    </div>
-    <div class="tools"><div class="seg" id="b-wants" role="group" aria-label="מה רוצים"></div></div>
-    <div class="tools"><div class="seg" id="b-groups" role="group" aria-label="קבוצה"></div><select class="field" id="b-area" aria-label="אזור"></select></div>
-    <div id="b-list" aria-live="polite"></div>
-  </section>
 
   <section class="block split" id="special">
     <div>
@@ -311,7 +313,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     <ul class="choices">
       <li><button class="c-groups" data-form="sGuest"><svg class="ico" aria-hidden="true"><use href="#i-chair"/></svg>להתארח עם ילד מיוחד<svg class="ico"><use href="#i-next"/></svg></button></li>
       <li><button class="c-homes" data-form="sHost"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>לארח משפחה עם ילד מיוחד<svg class="ico"><use href="#i-next"/></svg></button></li>
-      <li><button class="c-special" data-form="sTogether"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>שבת יחד עם משפחות מיוחדות<svg class="ico"><use href="#i-next"/></svg></button></li>
+      <li><button class="c-special" data-form="sTogether"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>שבת יחד לילדים מיוחדים<svg class="ico"><use href="#i-next"/></svg></button></li>
     </ul>
   </section>
 
@@ -451,7 +453,7 @@ const HOST_OPTS = ['סעודת ליל שבת','סעודת שבת בצהריים'
 function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f,i) => el('label', {}, el('input', {type:'checkbox', id:'fit'+i, value:f}), f))); }
 
 // what a board notice asks for: each has its own colour and icon, on the card and in the filter
-const WANTS = {'להתארגן ביחד':['c-special','users'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
+const WANTS = {'להתארגן ביחד':['c-special','users'], 'שבת יחד לילדים מיוחדים':['c-special','heart'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf'], 'עם ילד מיוחד':['c-special','heart']};
 const CAT_ICON = {groups:'wa', nature:'leaf', homes:'house', orgs:'users', help:'flame', special:'heart', insta:'ig'};
 function hi(name){ const i = icon(name); i.classList.add('hi'); return i; }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.4}) : null;
@@ -494,12 +496,10 @@ function row(x){
     if (e.target.dataset.sure) db.doc('listings/' + x.id).delete().catch(() => { e.target.textContent = 'ההסרה נכשלה'; });
     else { e.target.dataset.sure = 1; e.target.textContent = 'ללחוץ שוב כדי להסיר'; } }}));
   const main = el('div', {}, el('h4', {}, el('bdi', {textContent: x.title || ''})));
-  // a listing from one of the special-needs forms opens with a sentence that says so; it is shown as a coloured badge
   // a description that opens with "בתשלום" marks a place that charges money: the word becomes a badge in its own colour
   const paid = /^בתשלום[.,:]?\s*/.exec(x.desc || ''), d0 = paid ? x.desc.slice(paid[0].length) : x.desc;
-  const sp = x.fresh && x.cat === 'special' && /^[^.]*מיוחד[^.]*/.exec(d0 || ''), desc = sp ? d0.slice(sp[0].length).replace(/^\. /, '') : d0;
+  const desc = d0;
   if (paid) main.append(el('p', {}, el('strong', {className:'paid'}, '✱ בתשלום')));
-  if (sp) main.append(el('p', {}, el('strong', {className:'spec'}, icon('heart'), sp[0])));
   if (desc) main.append(el('p', {textContent: desc}));
   if (x.fresh) main.append(el('p', {className:'fresh', textContent:'פורסם על ידי הגולשים לשבת הקרובה, לא נבדק'}));
   return el('li', {className:'row k-' + kind}, el('span', {className:'tile'}, icon(kind)), main, el('span', {className:'area', textContent: [x.area, x.when].filter(Boolean).join(' · ')}), acts);
@@ -511,9 +511,10 @@ const FORMS = {
   host:{t:'רוצים לארח', l:'ספרו עוד: באיזה יישוב, כמה אורחים, ומה חשוב לכם', fit:'מה אתם מציעים', opts:HOST_OPTS, pub:'homes'},
   add:{t:'מיזם או קבוצה להוספה', l:'למי זה מתאים ומה קורה שם', pub:''},
   help:{t:'פנייה דיסקרטית', l:'מה אתם מחפשים: מתי, עם ילדים או בלי, אופי השבת'},
-  sGuest:{t:'להתארח עם ילד מיוחד', l:'מתי, כמה אתם, ומה עוד חשוב שנדע', fit:'מה הילד צריך', pub:'special', lead:'מחפשים אירוח עם ילד מיוחד'},
-  sHost:{t:'לארח משפחה עם ילד מיוחד', l:'ספרו על הבית ועל האירוח', fit:'מה יש אצלכם', pub:'special', lead:'מארחים משפחות עם ילד מיוחד'},
-  sTogether:{t:'שבת יחד עם משפחות מיוחדות', l:'איפה, מתי, ומה חשוב לכם', fit:'מה חשוב לכם', pub:'special', lead:'מחפשים שבת יחד עם משפחות מיוחדות'},
+  // the special-needs forms publish on the weekly board under the same choices as everyone, plus the marker "עם ילד מיוחד"
+  sGuest:{t:'להתארח עם ילד מיוחד', l:'מתי, כמה אתם, ומה עוד חשוב שנדע', fit:'מה הילד צריך', board:true, want:'להתארח, עם ילד מיוחד'},
+  sHost:{t:'לארח משפחה עם ילד מיוחד', l:'ספרו על הבית ועל האירוח', fit:'מה יש אצלכם', board:true, want:'לארח, עם ילד מיוחד'},
+  sTogether:{t:'שבת יחד לילדים מיוחדים', l:'איפה, מתי, ומה חשוב לכם', fit:'מה חשוב לכם', board:true, want:'שבת יחד לילדים מיוחדים'},
   contact:{t:'פנייה לגבי אירוח', l:'מתי, כמה אתם, ומה חשוב שנדע'},
   board:{t:'מתארגנים לשבת ביחד', l:'עוד פרטים בשורה: איפה, מה מביאים, מה חשוב לכם', fit:'מה רוצים', opts:Object.keys(WANTS), board:true}
 };
@@ -521,12 +522,12 @@ const GROUPS = {'נשים':'c-special', 'גברים':'c-orgs', 'מעורב':'c-g
 for (const [id, list] of [['f-gender', ['אישה','גבר']], ['f-group', Object.keys(GROUPS)], ['f-kids', ['עם ילדים','בלי ילדים','גם וגם']]])
   for (const v of list) $(id).append(el('label', {}, el('input', {type:'radio', name:id, value:v}), v));
 const picked = id => { const i = $(id).querySelector('input:checked'); return i ? i.value : ''; };
-let subject = '', lead = '', isBoard = false, pubCat = null; // pubCat: null = private request, otherwise the form publishes a listing
+let subject = '', fixedWant = '', isBoard = false, pubCat = null; // fixedWant: a board form that already says what the person wants // pubCat: null = private request, otherwise the form publishes a listing
 function openForm(kind, about){
   const f = FORMS[kind]; subject = about ? f.t + ': ' + about : f.t;
   $('f-title').textContent = subject; $('f-text-l').textContent = f.l;
   $('f-fit').hidden = !f.fit; $('f-fit-l').textContent = f.fit || ''; fillFits(f.opts || FITS);
-  isBoard = !!f.board; lead = f.lead || ''; pubCat = f.pub == null ? null : f.pub; $('f-board').hidden = !isBoard;
+  isBoard = !!f.board; fixedWant = f.want || ''; pubCat = f.pub == null ? null : f.pub; $('f-board').hidden = !isBoard;
   const shown = isBoard || !!pubCat; // the phone goes on the site, so it needs consent
   $('f-consent-l').hidden = !shown; $('f-add').hidden = pubCat !== '';
   $('f-name-t').textContent = pubCat ? 'שם שיופיע באתר, למשל משפחת כהן' : 'שם פרטי';
@@ -558,7 +559,7 @@ $('f-send').onclick = async () => {
   const miss = [
     (board || pubCat != null) && !title && (pubCat === '' ? 'שם המיזם או הקבוצה' : 'שם'),
     !$('f-contact').value.trim() ? (shown ? 'טלפון' : 'טלפון או מייל') : shown && !/^\+?\d{9,13}$/.test(phone) && 'טלפון תקין',
-    board && !fits && 'מה רוצים',
+    board && !fixedWant && !fits && 'מה רוצים',
     board && !picked('f-gender') && 'אישה או גבר',
     board && !picked('f-group') && 'קבוצה: נשים, גברים או מעורב',
     pubCat === '' && link && !link.startsWith('https://') && 'קישור שמתחיל ב-https',
@@ -570,10 +571,10 @@ $('f-send').onclick = async () => {
   try {
     // text/plain keeps this a simple request, which is what an Apps Script web app accepts from a browser
     const r = await fetch(SAVE_URL, {method:'POST', signal: AbortSignal.timeout(15000), body: JSON.stringify(board
-      ? {kind:'board', name:$('f-name').value.trim(), phone, area:$('f-area').value, group:picked('f-group'), want:fits, kids:[picked('f-gender'), picked('f-kids')].filter(Boolean).join(' · '), text:$('f-text').value.trim(), website:$('f-web').value}
+      ? {kind:'board', name:$('f-name').value.trim(), phone, area:$('f-area').value, group:picked('f-group'), want: fixedWant || fits, kids:[picked('f-gender'), picked('f-kids')].filter(Boolean).join(' · '), text: (fixedWant ? [fits, text] : [text]).filter(Boolean).join('. '), website:$('f-web').value}
       // subject, name and contact ride along so a script that does not know listings yet still keeps it as a private request
       : {kind: pubCat != null ? 'listing' : '', cat: pubCat === '' ? $('f-acat').value : pubCat, title, link: pubCat === '' ? link : '', phone: pubCat ? phone : $('f-contact').value.trim(),
-        desc: [lead, fits, text].filter(Boolean).join('. '),
+        desc: [fits, text].filter(Boolean).join('. '),
         subject, name:$('f-name').value.trim() || title, contact:$('f-contact').value.trim(), area:$('f-area').value, fits, text, website:$('f-web').value})});
     const res = r.ok ? await r.json() : {};
     if (!res.ok) throw 0;
@@ -581,7 +582,7 @@ $('f-send').onclick = async () => {
     $('f-fit').querySelectorAll('input').forEach(i => { i.checked = false; });
     $('f-consent').checked = false; $('f-send').hidden = true;
     st.textContent = board ? 'ההודעה פורסמה בלוח' : res.published ? 'פורסם באתר לשבת הקרובה. אפשר לסגור ולראות ברשימה' : 'הפנייה התקבלה. מימי תחזור אליכם';
-    if (board || res.published) loadBoard(res.published && title);
+    if (board || res.published) loadBoard({board, title});
   } catch(e) {
     $('f-send').disabled = false; $('f-wa').hidden = $('f-copy').hidden = board; st.className = 'note err';
     // inside Claude's viewer the browser blocks requests to other sites, so saving can only work on the real site
@@ -596,6 +597,7 @@ $('f-copy').onclick = async e => {
 };
 // ---- weekly board: notices come from the script, which only returns the coming Shabbat ----
 // the gender is sent at the start of the kids field ("אישה · עם ילדים"); the script stores it in its own column and returns it as gender. Rows from before that keep it inside kids
+const SP = w => /מיוחד/.test(w);
 let notices = [], bGroup = 'הכול', bWant = '';
 function renderBoard(){
   $('b-groups').replaceChildren(...['הכול', ...Object.keys(GROUPS)].map(g => el('button', {type:'button', className: GROUPS[g] || '', ariaPressed: String(g === bGroup),
@@ -607,20 +609,25 @@ function renderBoard(){
   const by = AREAS.map(a => [a, shown.filter(n => n.area === a)]).concat([['', shown.filter(n => !AREAS.includes(n.area))]]).filter(p => p[1].length);
   $('b-list').replaceChildren(...by.flatMap(([a, list]) => [el('h3', {className:'b-area', textContent: a || 'בלי אזור'}), el('ul', {className:'cards'}, ...list.map(n => {
     const wa = n.phone.replace(/\D/g, '').replace(/^0/, '972');
-    return el('li', {className:'card ' + (GROUPS[n.group] || '')},
+    const wants = n.want.split(', ').filter(Boolean).sort((a, b) => SP(b) - SP(a));
+    return el('li', {className:'card ' + (GROUPS[n.group] || '') + (wants.some(SP) ? ' special' : '')},
       el('h4', {}, el('bdi', {textContent: n.name}), ...[n.gender, ...n.kids.split(' · '), n.group && 'קבוצה: ' + n.group].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
-      n.want ? el('p', {className:'wants'}, ...n.want.split(', ').map(w => el('span', {className:'tag ' + (WANTS[w] ? WANTS[w][0] : '')}, ...(WANTS[w] ? [icon(WANTS[w][1])] : []), w))) : '', n.text ? el('p', {textContent: n.text}) : '',
+      wants.length ? el('p', {className:'wants'}, ...wants.map(w => el('span', {className:(SP(w) ? 'spec ' : 'tag ') + (WANTS[w] ? WANTS[w][0] : '')}, ...(WANTS[w] ? [icon(WANTS[w][1])] : []), w))) : '', n.text ? el('p', {textContent: n.text}) : '',
       el('div', {className:'acts-cell'}, el('a', {className:'go', href:'tel:' + n.phone, dir:'ltr', textContent: n.phone}),
         el('a', {className:'go', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa'))));
   }))]));
   if (!shown.length) $('b-list').append(el('p', {className:'empty', textContent: notices.length ? 'אין הודעות שמתאימות לסינון הזה' : 'עוד אין הודעות לשבת הזאת. אפשר להיות הראשונים'}));
 }
 function loadBoard(focus){ // focus: the title of a listing that was just published; the page closes the form and goes to it
-  if (SAVE_URL) fetch(SAVE_URL, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { notices = d.rows; renderBoard(); }
+  if (SAVE_URL) fetch(SAVE_URL, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { notices = d.rows;
+      if (focus && focus.board) { bGroup = 'הכול'; bWant = ''; $('b-area').value = 'כל הארץ'; }
+      renderBoard();
+      const card = focus && focus.board && [...document.querySelectorAll('#b-list .card')].reverse().find(c => c.querySelector('bdi').textContent === focus.title);
+      if (card) { $('dlg').close(); card.classList.add('new'); card.scrollIntoView({block:'center', behavior:'smooth'}); } }
     if (d.ok && Array.isArray(d.listings)) { pub = d.listings.filter(x => CATS[x.cat]).map(x => ({...x, fresh: true}));
-      if (focus) { cat = 'all'; $('area').value = 'כל הארץ'; $('q').value = ''; }
+      if (focus && !focus.board) { cat = 'all'; $('area').value = 'כל הארץ'; $('q').value = ''; }
       render(true);
-      const mine = focus && [...document.querySelectorAll('#groups .row')].find(r => r.querySelector('bdi').textContent === focus);
+      const mine = focus && !focus.board && [...document.querySelectorAll('#groups .row')].find(r => r.querySelector('bdi').textContent === focus.title);
       if (mine) { $('dlg').close(); mine.classList.add('in', 'new'); mine.scrollIntoView({block:'center', behavior:'smooth'}); } } }).catch(() => {});
 }
 $('b-area').onchange = renderBoard; renderBoard(); loadBoard();
