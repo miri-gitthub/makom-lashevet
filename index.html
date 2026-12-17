@@ -97,7 +97,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 /* headings rise in and their icon pops when they scroll into view; they are fully visible without it */
 .in{animation:rise .5s var(--ease) both}
 .in .hi{animation:pop .6s var(--ease) .12s both}
-@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-20deg)}60%{transform:scale(1.12) rotate(4deg)}}
 .flame{transform-origin:50% 90%;animation:flick 2.4s ease-in-out infinite}
 .in .flame{animation:pop .6s var(--ease) .12s both,flick 2.4s ease-in-out .8s infinite}
 @keyframes flick{0%,100%{transform:scale(1) rotate(0)}35%{transform:scale(1.06,.96) rotate(-3deg)}70%{transform:scale(.97,1.05) rotate(2deg)}}
@@ -118,7 +118,8 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .seg{gap:8px;padding:8px;--c:var(--text);--ct:var(--raised)}
 .seg button{display:inline-flex;align-items:center;gap:6px;height:36px;background:var(--ct);color:var(--c);font-weight:500;transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
 .seg button .ico{width:16px;height:16px;transition:transform .3s var(--ease)}
-.seg button:hover{color:var(--c);filter:brightness(.96)}
+.seg button:hover{color:var(--c);transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.1)}
+.seg button:hover .ico,.seg button:active .ico{transform:scale(1.25) rotate(-10deg)}
 .seg button:active{transform:scale(.94)}
 #board .seg,#list .seg{gap:6px;padding:6px}#board .seg button,#list .seg button{height:32px;font-size:14px;padding:0 10px}
 #list h2.hd{font-size:26px}#list .tools .field{flex:1 1 120px}
@@ -134,6 +135,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .pair{display:flex;flex-wrap:wrap;gap:12px}
 .tile,.go .ico{transition:transform .3s var(--ease)}
 .go:hover .ico,.go:active .ico{transform:translateX(-4px)}
+.row:hover .tile,.row:active .tile{transform:scale(1.12) rotate(-6deg)}
 .row.in .tile{animation:pop .6s var(--ease) .1s both}
 .logo:hover .ico{animation:pop .6s var(--ease)}
 /* with reduced motion nothing travels or zooms; the soft glows only fade, which is still allowed */
