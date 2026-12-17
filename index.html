@@ -122,7 +122,9 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .seg button:hover .ico,.seg button:active .ico{transform:scale(1.25) rotate(-10deg)}
 .seg button:active{transform:scale(.94)}
 #board .seg,#list .seg{gap:6px;padding:6px}#board .seg button,#list .seg button{height:32px;font-size:14px;padding:0 10px}
-.bhead h2.hd{font-size:26px;margin-bottom:8px}@media (max-width:760px){.bhead h2.hd{font-size:22px}}
+.bhead h2.hd{font-size:30px;font-weight:600;margin-bottom:8px}@media (max-width:760px){.bhead h2.hd{font-size:25px}}
+/* the date is the point of the board, so it sits on an amber marker */
+#shabbat{background:linear-gradient(transparent 55%,var(--amber) 55%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #list h2.hd{font-size:26px}#list .tools .field{flex:1 1 120px}
 .seg button[aria-pressed="true"]{background:var(--c);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 /* motion on hover and on tap, so phones get it too */
