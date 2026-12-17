@@ -97,7 +97,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 /* headings rise in and their icon pops when they scroll into view; they are fully visible without it */
 .in{animation:rise .5s var(--ease) both}
 .in .hi{animation:pop .6s var(--ease) .12s both}
-@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-20deg)}60%{transform:scale(1.12) rotate(4deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
 .flame{transform-origin:50% 90%;animation:flick 2.4s ease-in-out infinite}
 .in .flame{animation:pop .6s var(--ease) .12s both,flick 2.4s ease-in-out .8s infinite}
 @keyframes flick{0%,100%{transform:scale(1) rotate(0)}35%{transform:scale(1.06,.96) rotate(-3deg)}70%{transform:scale(.97,1.05) rotate(2deg)}}
@@ -118,8 +118,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .seg{gap:8px;padding:8px;--c:var(--text);--ct:var(--raised)}
 .seg button{display:inline-flex;align-items:center;gap:6px;height:36px;background:var(--ct);color:var(--c);font-weight:500;transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
 .seg button .ico{width:16px;height:16px;transition:transform .3s var(--ease)}
-.seg button:hover{color:var(--c);transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.1)}
-.seg button:hover .ico,.seg button:active .ico{transform:scale(1.25) rotate(-10deg)}
+.seg button:hover{color:var(--c);filter:brightness(.96)}
 .seg button:active{transform:scale(.94)}
 #board .seg,#list .seg{gap:6px;padding:6px}#board .seg button,#list .seg button{height:32px;font-size:14px;padding:0 10px}
 #list h2.hd{font-size:26px}#list .tools .field{flex:1 1 120px}
@@ -134,7 +133,6 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .btn .ico{width:18px;height:18px}
 .pair{display:flex;flex-wrap:wrap;gap:12px}
 .tile,.go .ico{transition:transform .3s var(--ease)}
-.row:hover .tile,.row:active .tile{transform:scale(1.12) rotate(-6deg)}
 .go:hover .ico,.go:active .ico{transform:translateX(-4px)}
 .row.in .tile{animation:pop .6s var(--ease) .1s both}
 .logo:hover .ico{animation:pop .6s var(--ease)}
@@ -142,9 +140,9 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 @media (prefers-reduced-motion:reduce){*:not(.glow){animation:none!important;transition:none!important}}
 
 /* weekly board: people who want to get together this Shabbat */
-.bhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
 .bhead .pair{flex-wrap:nowrap;gap:8px}.bhead .btn{padding:0 12px;font-size:15px;white-space:nowrap}
-.bhead .sp-note{display:flex;gap:8px;margin-top:8px;padding:8px 12px;border-radius:10px;background:#ede4f7;color:#4a2a75;font-size:14px}.sp-note .ico{flex:none;width:18px;height:18px;margin-top:2px}
+.bhead .sp-note{display:flex;gap:8px;margin-top:8px;padding:8px 12px;border-radius:10px;background:#ede4f7;color:#4a2a75;font-size:14px}.sp-note b{font-weight:600}.sp-note .ico{flex:none;width:18px;height:18px;margin-top:2px}
 .bhead p{color:var(--sec);max-width:34em}
 .b-area{font:500 15px/1.4 var(--ui);color:var(--muted);margin:24px 0 8px}
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
@@ -155,7 +153,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 #f-add:not([hidden]){display:contents}
 .tag{font:500 13px/1 var(--ui);padding:4px 8px;border-radius:6px;background:var(--ct);color:var(--c)}
 .wants{display:flex;flex-wrap:wrap;gap:6px}.wants .tag{display:inline-flex;gap:6px;align-items:center;font-size:14px;padding:6px 10px}.wants .ico{width:16px;height:16px}
-.paid{display:inline-block;font:700 14px/1.2 var(--ui);padding:6px 10px;border-radius:6px;background:#c2410c;color:#fff}
+.paid{display:inline-block;font:600 14px/1.2 var(--ui);padding:6px 10px;border-radius:6px;background:#c2410c;color:#fff}
 .spec{display:inline-flex;gap:6px;align-items:center;font:600 14px/1.2 var(--ui);padding:6px 10px;border-radius:6px;background:var(--c);color:#fff}.spec .ico{width:16px;height:16px}
 .card p{color:var(--sec);font-size:15px;overflow-wrap:anywhere}
 .card .acts-cell{justify-content:flex-start}.card .go{color:var(--c)}
@@ -228,7 +226,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
   .go,.acts-cell{justify-self:start;justify-content:flex-start}
   .split{grid-template-columns:1fr;gap:24px}
   .quiet{padding:24px}
-  section.block{padding-top:48px}
+  section.block{padding-top:48px}#board{padding-top:16px}
 }
 </style>
 </head>
