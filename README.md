@@ -18,7 +18,7 @@ Live site: https://miri-gitthub.github.io/makom-lashevet/
 ## Rules that were decided with Mimi
 
 - Changed on 2026-12-17 at Mimi's request: the forms "רוצים לארח", "להוסיף מיזם או קבוצה" and "לארח משפחה עם ילד מיוחד" publish at once, unreviewed, marked "לא נבדק". Hosts show name and phone after a consent tick. They are stored in the tab "פרסומים" of the board spreadsheet (the script creates it); `x` in "להסתיר" hides a row. The other forms stay private requests.
-- A private host's phone and address are never shown. Contact goes through Mimi ("לפנייה דרך מימי").
+- A host that Mimi lists herself (the listings sheet or `BASE`) shows no phone or address; contact goes through Mimi ("לפנייה דרך מימי"). A host who fills the form shows their own phone.
 - A child without a parent is hosted only through supervised professional bodies.
 - Special-needs search is by need (quiet house, fenced yard and so on), never by diagnosis.
 - The weekly board ("מתארגנים לשבת") is the one exception to the phone rule: notices publish at once, with first name and phone, after the person ticks a consent box, and disappear after that Shabbat. Mimi hides a notice by writing `x` in the "להסתיר" column.
@@ -34,6 +34,15 @@ Light warm theme, Fredoka headings, Rubik text. Every section and filter button 
 Mimi opens her project at script.google.com, replaces the code with `requests-script.gs`, then Deploy, Manage deployments, the pencil, Version: New version, Deploy. That keeps the same address. A brand-new deployment gets a new address, which then has to replace `SAVE_URL`.
 
 ## Open items
+
+State on 2026-12-17:
+
+- **Waiting on Mimi: paste the current `requests-script.gs` and deploy a new version.** The site already sends listings; until the new script is deployed the three publishing forms are saved as private requests only. After she confirms, test on the live site: fill "רוצים לארח", see the row under בתים פתוחים, then write `x` in "להסתיר" (tab "פרסומים") to hide the test row. Easy copy source for her phone: https://raw.githubusercontent.com/miri-gitthub/makom-lashevet/main/requests-script.gs
+- Never checked: that the notification emails arrive. The script project's timezone is a US one, so the dates in the sheets are 10 hours off.
+- Test rows of mine are still in the requests and board sheets and can be deleted.
+- Board: the gender is stored inside the "ילדים" column ("אישה · עם ילדים"). Give it its own column when the script is next changed.
+- Mimi's WhatsApp on the site: 058-4475040. Hebrew guide for her with all the links: Google Doc "מקום לשבת - מדריך ניהול וכל הקישורים".
+- The artifact preview inside Claude is out of date. Do not republish it without Mimi asking.
 
 - Share the listings sheet as "anyone with the link: viewer" so edits in the sheet reach the site.
 - The terms text in the footer was not reviewed by a lawyer.
