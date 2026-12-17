@@ -87,7 +87,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 /* every section has its own colour; the icon shape still says where the link leads */
 .group{--c:var(--link);--ct:var(--raised)}
 .c-groups{--c:#1c7d44;--ct:#e1f2e7}.c-nature{--c:#0f6e7a;--ct:#dbeff1}.c-homes{--c:#8a5200;--ct:#f8ead0}
-.c-orgs{--c:#2456a6;--ct:#e2ebf8}.c-help{--c:#6b6a12;--ct:#f1f0cf}.c-special{--c:#6a3fa0;--ct:#ede4f7}.c-insta{--c:#a52b66;--ct:#f7e3ed}.c-join{--c:#b3401f;--ct:#f9e4dc}
+.c-orgs{--c:#2456a6;--ct:#e2ebf8}.c-help{--c:#6b6a12;--ct:#f1f0cf}.c-special{--c:#6a3fa0;--ct:#ede4f7}.c-insta{--c:#a52b66;--ct:#f7e3ed}.c-fun{--c:#5b5f97;--ct:#e6e7f5}.c-join{--c:#b3401f;--ct:#f9e4dc}
 .group h3{background:var(--ct);color:var(--c);padding-block:12px;margin-top:16px;align-items:center}
 .group h3 .hi{width:36px;height:36px;padding:8px;border-radius:10px;background:rgba(255,255,255,.7)}
 h2.hd{display:flex;gap:12px;align-items:flex-start}
@@ -391,7 +391,7 @@ const SHEET = 'https://docs.google.com/spreadsheets/d/1M1Mtkcn5tZoI5kDavoAmrYl3D
 const SAVE_URL = 'https://script.google.com/macros/s/AKfycbz_loOtzZP2DQ-xiuFYPshjOuthI4R9RPM3GA196pRRCm8d7Ec2fnPNwJ4Py2dJlA8/exec';
 const MIMI_PHONE = '972584475040'; // digits with country code, e.g. 9725XXXXXXXX. Empty = visitor picks the contact in WhatsApp.
 
-const CATS = {groups:'קבוצות וואטסאפ', nature:'שבתות בטבע', homes:'בתים פתוחים', orgs:'מיזמים ועמותות', help:'עזרה ותמיכה', special:'למשפחות מיוחדות', insta:'באינסטגרם'};
+const CATS = {groups:'קבוצות וואטסאפ', nature:'שבתות בטבע', homes:'בתים פתוחים', orgs:'מיזמים ועמותות', help:'עזרה ותמיכה', special:'למשפחות מיוחדות', insta:'באינסטגרם', fun:'בילויים בשבת'}; // fun: Mimi may hide it later; delete the key here and its rows drop out
 const AREAS = ['כל הארץ','צפון','חיפה והקריות','שרון','מרכז','ירושלים והסביבה','שפלה','דרום','יהודה ושומרון'];
 const FITS = ['בית שקט ומעט אורחים','חדר להירגע בו','חצר מגודרת או דלת נעולה','אפשר להביא אוכל מהבית','כניסה בלי מדרגות','יש לנו ניסיון עם ילדים שלא מדברים','מותר לקום מהשולחן, להסתובב ולהשמיע קולות','בלי בעלי חיים'];
 const g = n => 'https://www.google.com/search?q=' + encodeURIComponent(n);
@@ -407,6 +407,36 @@ const BASE = [
   {cat:'nature', title:'שבת בטבע', desc:'', area:'כל הארץ', link:wa('BkvGdUA2I5h8I1LgRh45si')},
   {cat:'nature', title:'קמפינג לשומרי מסורת, שבתות בטבע', desc:'קבוצת פייסבוק של מטיילים שומרי מסורת ודתיים, עם טיולים וקמפינג בסופי שבוע ששומרים בהם שבת ביחד. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/301247313633555/', go:'לפייסבוק'},
   {cat:'nature', title:'נריה קמפינג שומרי מסורת, שבתות בטבע', desc:'קבוצת פייסבוק לקמפינג בשבת, עם רב, ספר תורה, תפילות ושירים. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/2416616925275460/', go:'לפייסבוק'},
+  {cat:'orgs', title:'החברים של "שבת מכל הסיבות"', desc:'קבוצת פייסבוק בנושא אירוח לשבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1257248203245118/', go:'לפייסבוק'},
+  {cat:'orgs', title:'השבת אצל יניב', desc:'קבוצת פייסבוק בנושא אירוח לשבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1102524543192622/', go:'לפייסבוק'},
+  {cat:'orgs', title:'שבתון', desc:'קבוצת פייסבוק בנושא אירוח לשבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1767944726861643/', go:'לפייסבוק'},
+  {cat:'orgs', title:'אירוח מהלב', desc:'קבוצת פייסבוק בנושא אירוח לשבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/126444109700595/', go:'לפייסבוק'},
+  {cat:'orgs', title:'אירוח כשר, שיעורים וסדנאות ברוח היהדות', desc:'קבוצת פייסבוק בנושא אירוח לשבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/544114479607466/', go:'לפייסבוק'},
+  {cat:'nature', title:'צימרים ונופש לציבור הדתי, אירוח שומרי שבת', desc:'בתשלום. קבוצת פייסבוק עם הצעות נופש, וילות וצימרים לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/133483576762727/', go:'לפייסבוק'},
+  {cat:'nature', title:'נופש למשפחות דתיות בארץ, וילות, צימרים ומלונות לשבתות וחגים', desc:'בתשלום. קבוצת פייסבוק עם הצעות נופש, וילות וצימרים לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/meetyvila/', go:'לפייסבוק'},
+  {cat:'nature', title:'נופש לציבור הדתי בישראל', desc:'בתשלום. קבוצת פייסבוק עם הצעות נופש, וילות וצימרים לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/isnofesh/', go:'לפייסבוק'},
+  {cat:'nature', title:'נופש כשר למהדרין', desc:'בתשלום. קבוצת פייסבוק עם הצעות נופש, וילות וצימרים לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/216615436943161/', go:'לפייסבוק'},
+  {cat:'nature', title:'דוסים נוסעים, מרכז מידע לחופשות', desc:'בתשלום. קבוצת פייסבוק עם הצעות נופש, וילות וצימרים לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/199098696918242/', go:'לפייסבוק'},
+  {cat:'nature', title:'"פתוח ביום חול", תיירות שומרת שבת', desc:'בתשלום. קבוצת פייסבוק עם הצעות נופש, וילות וצימרים לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/487473268308205/', go:'לפייסבוק'},
+  {cat:'nature', title:'וילות אירוח למשפחות', desc:'בתשלום. קבוצת פייסבוק עם הצעות נופש, וילות וצימרים לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/2903132226634587/', go:'לפייסבוק'},
+  {cat:'nature', title:'וילות צימרים למשפחות', desc:'בתשלום. קבוצת פייסבוק עם הצעות נופש, וילות וצימרים לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/351358739629958/', go:'לפייסבוק'},
+  {cat:'fun', title:'טיול לשבת', desc:'קבוצת פייסבוק על טיולים ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/760159141554164/', go:'לפייסבוק'},
+  {cat:'fun', title:'טיולים בשבת', desc:'קבוצת פייסבוק על טיולים ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/428133880881424/', go:'לפייסבוק'},
+  {cat:'fun', title:'טיולי שבת לכולם', desc:'קבוצת פייסבוק על טיולים ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1026269137438478/', go:'לפייסבוק'},
+  {cat:'fun', title:'טיולים קצרים בשבת בבוקר', desc:'קבוצת פייסבוק על טיולים ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/745736182176148/', go:'לפייסבוק'},
+  {cat:'fun', title:'טיולים של שבת בבוקר, מסלולים למשפחות', desc:'קבוצת פייסבוק על טיולים ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/6434210036680816/', go:'לפייסבוק'},
+  {cat:'nature', title:'שותפים לטיול, שומרי שבת ומסורת', desc:'קבוצת פייסבוק של שומרי שבת ומסורת שמחפשים שותפים לטיול. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/250309028705687/', go:'לפייסבוק'},
+  {cat:'fun', title:'שבת בבוקר', desc:'קבוצת פייסבוק על טיולים ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/339647322750323/', go:'לפייסבוק'},
+  {cat:'fun', title:'משפחטיול, מטיילים עם ילדים', desc:'קבוצת פייסבוק על טיולים ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/231395561399784/', go:'לפייסבוק'},
+  {cat:'fun', title:'מה עושים בשבת, אורית בלוך', desc:'קבוצת פייסבוק על בילויים ופעילויות ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1379319685722009/', go:'לפייסבוק'},
+  {cat:'fun', title:'פתוח בשבת, החופש לבחור', desc:'קבוצת פייסבוק על בילויים ופעילויות ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1633796500570985/', go:'לפייסבוק'},
+  {cat:'fun', title:'פתוח בשבת, בילוי, מסעדות ומופעים', desc:'קבוצת פייסבוק על בילויים ופעילויות ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/667213302345844/', go:'לפייסבוק'},
+  {cat:'fun', title:'מה עושים עם הילדים בשבתות וחופשים', desc:'קבוצת פייסבוק על בילויים ופעילויות ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/332030478993692/', go:'לפייסבוק'},
+  {cat:'fun', title:'מה עושים עם הילדים בשבת?', desc:'קבוצת פייסבוק על בילויים ופעילויות ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/350838858420561/', go:'לפייסבוק'},
+  {cat:'fun', title:'מה לעשות בשבת עם הילדים', desc:'קבוצת פייסבוק על בילויים ופעילויות ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/315315049193130/', go:'לפייסבוק'},
+  {cat:'fun', title:'פעילויות לילדים ולמשפחה, אטרקציות וטיולים', desc:'קבוצת פייסבוק על בילויים ופעילויות ביום שבת, לא בהכרח לשומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/3871184776328924/', go:'לפייסבוק'},
+  {cat:'orgs', title:'שבתות פופ, פנויים ופנויות שומרי שבת', desc:'קבוצת פייסבוק של שבתות לפנויים ולפנויות שומרי שבת. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/405300641821429/', go:'לפייסבוק'},
+  {cat:'orgs', title:'שומרות שבת ומתחזקות', desc:'קבוצת פייסבוק של נשים, על הכנות לשבת וחיזוק. פרסום רק בתיאום עם המנהלות. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/848195259341855/', go:'לפייסבוק'},
   {cat:'nature', title:'חוות הדקלים, שבת משפחתית', desc:'בתשלום. חווה בנגב עם חדרי אירוח, אוהלים ממוזגים וקמפינג, פינת חי ובריכות. מתאים לקבוצה ששוכרת מקום ביחד', area:'דרום', link:'https://hadkalimfarm.co.il/event_type/שבת-משפחתית/', go:'לאתר'},
   {cat:'nature', title:'בית ספר שדה כפר עציון, אירוח בשבתות', desc:'בתשלום. שבתות לקבוצות ולמשפחות, עם צימרים, חאן וקמפינג', area:'יהודה ושומרון', link:'https://k-etzion.co.il/אירוח-בשבתות/', go:'לאתר'},
   {cat:'nature', title:'חוות רום', desc:'בתשלום. גלמפינג בחווה חקלאית בהר כמון בגליל. לא ברור אם יש שם מסגרת מיוחדת לשבת', area:'צפון', link:'https://havatrom.co.il', go:'לאתר'},
@@ -419,8 +449,8 @@ const BASE = [
   {cat:'orgs', title:'בתי חב"ד בירושלים', desc:'רשימה של עשרה בתי חב"ד בירושלים לפי שכונה, עם כתובות וטלפונים. על סעודות שבת מבררים מול כל בית', area:'ירושלים והסביבה', link:'https://tiyulkosher.com/world/jerusalem/chabad', go:'לרשימה'},
   {cat:'orgs', title:'הגורביצ׳ים, שבתות היכרות', desc:'מיזם שידוכים של גיל וספיר גורביץ׳, חסידי חב"ד, שעורך גם שבתות היכרות לפנויים ולפנויות: גרושים, רווקים ואלמנים. שבת למבוגרים, לא אירוח עם ילדים. מחיר, מקום ותאריכים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/Sap24fit/', go:'לעמוד בפייסבוק'},
   {cat:'orgs', title:'מרכז מחדש, קהילות גרושים וגרושות', desc:'רשימה של קהילות לגרושים ולגרושות בארץ, חלקן עם מפגשים ושבתות', area:'כל הארץ', link:'https://mechadash.co.il/קהילות/', go:'לרשימה'},
-  {cat:'orgs', title:'קהילת מארחים ומתארחים בשבתות וחגים', desc:'קבוצת פייסבוק שמחברת בין משפחות מארחות, קהילות ובתי חב"ד למי שמחפש מקום לשבת, בלי עלות. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/hospitality.il/', go:'לקבוצה בפייסבוק'},
-  {cat:'orgs', title:'טיולים בשבתות לגרושים וגרושות עם ילדים', desc:'קבוצת פייסבוק של גרושים וגרושות עם ילדים שעושים שבתות וחגים ביחד. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1715735661971841/', go:'לקבוצה בפייסבוק'},
+  {cat:'orgs', title:'קהילת מארחים ומתארחים בשבתות וחגים', desc:'קבוצת פייסבוק שמחברת בין משפחות מארחות, קהילות ובתי חב"ד למי שמחפש מקום לשבת, בלי עלות. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/hospitality.il/', go:'לפייסבוק'},
+  {cat:'orgs', title:'טיולים בשבתות לגרושים וגרושות עם ילדים', desc:'קבוצת פייסבוק של גרושים וגרושות עם ילדים שעושים שבתות וחגים ביחד. הפרטים עוד לא אומתו', area:'כל הארץ', link:'https://www.facebook.com/groups/1715735661971841/', go:'לפייסבוק'},
   {cat:'orgs', title:'סופ"ש עם אמא', desc:'מיזם חברתי-צרכני של אלדר בן ארי לאימהות חד-הוריות: גרושות, יחידניות ואלמנות. קהילה שמשיגה הטבות ודילים ממלונות, עסקים ורשתות', area:'כל הארץ', link:wa('IleFjxFSie1G6wU5mKEv6X')},
   {cat:'orgs', title:'סופ"ש עם אמא, קבוצת הפייסבוק', desc:'קבוצת הפייסבוק של המיזם, שבה רואים את כל ההטבות לאימהות חד-הוריות', area:'כל הארץ', link:'https://www.facebook.com/share/g/1DqzgLwDXd/', go:'לפייסבוק'},
   {cat:'orgs', title:'שבת מכל הסיבות', desc:'מיזם שמקרב לשבת, כל אחד מהסיבה שלו. בטופס באתר אפשר לבקש להתארח בשבת, מנטור מלווה או חוויית שבת, ויש גם קורס ופודקאסט', area:'כל הארץ', link:'https://shabbat.world/', go:'לאתר'},
@@ -463,14 +493,14 @@ let base = BASE, extra = [], pub = [], cat = 'all', db = null, owner = false;
 try { cat = localStorage.getItem('mls-cat') || 'all'; } catch(e){}
 
 for (const s of [$('area'), $('f-area'), $('a-area'), $('b-area')]) for (const a of AREAS) s.append(el('option', {textContent: a === 'כל הארץ' && (s.id === 'area' || s.id === 'b-area') ? 'כל האזורים' : a, value: a}));
-for (const [k,v] of Object.entries(CATS)) for (const id of ['a-cat','f-acat']) $(id).append(el('option', {value:k, textContent:v}));
+for (const [k,v] of Object.entries(CATS)) if (k !== 'fun') for (const id of ['a-cat','f-acat']) $(id).append(el('option', {value:k, textContent:v}));
 // a regular host is asked about the hosting itself; the adaptations list is only for the special-needs forms
 const HOST_OPTS = ['סעודת ליל שבת','סעודת שבת בצהריים','שבת מלאה עם לינה','כשר','שומרי שבת','מתאים לילדים קטנים','אפשר לבוא גם בלי הילדים','יש בעלי חיים בבית'];
 function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f,i) => el('label', {}, el('input', {type:'checkbox', id:'fit'+i, value:f}), f))); }
 
 // what a board notice asks for: each has its own colour and icon, on the card and in the filter
 const WANTS = {'להתארגן ביחד':['c-join','users'], 'עם ילד מיוחד':['c-special','heart'], 'שבת יחד לילדים מיוחדים':['c-insta','users'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
-const CAT_ICON = {groups:'wa', nature:'leaf', homes:'house', orgs:'users', help:'flame', special:'heart', insta:'ig'};
+const CAT_ICON = {groups:'wa', nature:'leaf', homes:'house', orgs:'users', help:'flame', special:'heart', insta:'ig', fun:'users'};
 function hi(name){ const i = icon(name); i.classList.add('hi'); return i; }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.4}) : null;
 function watch(sel){ if (io) document.querySelectorAll(sel).forEach(h => io.observe(h)); }
