@@ -7,6 +7,8 @@ var BOARD = '1kzvBrnAADAuupbw-cF6-Up_maKjOKbKr4sOuUYULMb0';    // shown on the s
 
 // cut very long text, and stop a value from running as a spreadsheet formula
 function clean(v) { v = String(v == null ? '' : v).slice(0, 2000); return /^[=+\-@]/.test(v) ? "'" + v : v; }
+// the time in Israel as plain text, so it does not depend on the timezone of the script project or of the sheet
+function now() { return "'" + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'); }
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 // date of the coming Saturday in Israel, as yyyy-MM-dd; on a Saturday it is that same day
@@ -32,12 +34,14 @@ function doPost(e) {
   if (d.kind === 'board') {
     var phone = String(d.phone || '').replace(/[^\d+]/g, '');
     if (!clean(d.name) || !/^\+?\d{9,13}$/.test(phone)) return out({ok: false});
+    // the site sends the gender at the start of kids ("אישה · עם ילדים"); it gets its own column, last, so older rows stay valid
+    var k = clean(d.kids).slice(0, 20).split(' · '), gender = /^(אישה|גבר)$/.test(k[0]) ? k.shift() : '';
     // the leading ' keeps the date and the phone as plain text, so the 0 at the start of a phone survives
-    var b = [new Date(), "'" + comingShabbat(), clean(d.name).slice(0, 40), "'" + phone, clean(d.area).slice(0, 40),
-      clean(d.group).slice(0, 20), clean(d.want).slice(0, 120), clean(d.kids).slice(0, 20), clean(d.text).slice(0, 300), ''];
+    var b = [now(), "'" + comingShabbat(), clean(d.name).slice(0, 40), "'" + phone, clean(d.area).slice(0, 40),
+      clean(d.group).slice(0, 20), clean(d.want).slice(0, 120), k.join(' · '), clean(d.text).slice(0, 300), '', gender];
     SpreadsheetApp.openById(BOARD).getSheets()[0].appendRow(b);
     MailApp.sendEmail(me, 'הודעה חדשה בלוח ההתארגנויות: ' + b[2],
-      ['שם: ' + b[2], 'טלפון: ' + phone, 'אזור: ' + b[4], 'קבוצה: ' + b[5], 'מה רוצים: ' + b[6], 'ילדים: ' + b[7], 'פרטים: ' + b[8],
+      ['שם: ' + b[2], 'טלפון: ' + phone, 'אזור: ' + b[4], 'קבוצה: ' + b[5], 'מה רוצים: ' + b[6], 'אני: ' + gender, 'ילדים: ' + b[7], 'פרטים: ' + b[8],
         '', 'ההודעה כבר מופיעה באתר. כדי להסתיר אותה כתבי x בעמודה "להסתיר" בגיליון ההתארגנויות.'].join('\n'));
     return out({ok: true});
   }
@@ -47,7 +51,7 @@ function doPost(e) {
     var tel = String(d.phone || '').replace(/[^\d+]/g, '');
     var link = /^https:\/\/[^\s"<>]+$/.test(d.link || '') ? String(d.link).slice(0, 300) : ''; // only https links are published
     if (LIST_CATS.indexOf(d.cat) < 0 || !clean(d.title) || (host && !/^\+?\d{9,13}$/.test(tel))) return out({ok: false});
-    var l = [new Date(), d.cat, clean(d.title).slice(0, 60), clean(d.desc).slice(0, 400), clean(d.area).slice(0, 40), link,
+    var l = [now(), d.cat, clean(d.title).slice(0, 60), clean(d.desc).slice(0, 400), clean(d.area).slice(0, 40), link,
       "'" + (host ? tel : String(d.phone || '').slice(0, 60)), ''];
     listings().appendRow(l);
     MailApp.sendEmail(me, 'פרסום חדש באתר מקום לשבת: ' + l[2],
@@ -56,7 +60,7 @@ function doPost(e) {
     return out({ok: true, published: true});
   }
 
-  var row = [new Date(), clean(d.subject), clean(d.name), clean(d.contact), clean(d.area), clean(d.fits), clean(d.text)];
+  var row = [now(), clean(d.subject), clean(d.name), clean(d.contact), clean(d.area), clean(d.fits), clean(d.text)];
   if (!row[1] || !row[3]) return out({ok: false});
   SpreadsheetApp.openById(REQUESTS).getSheets()[0].appendRow(row);
   MailApp.sendEmail(me, 'פנייה חדשה במקום לשבת: ' + row[1],
@@ -68,7 +72,7 @@ function doGet() {
   var shabbat = comingShabbat();
   var rows = SpreadsheetApp.openById(BOARD).getSheets()[0].getDataRange().getDisplayValues().slice(1)
     .filter(function (r) { return r[1] === shabbat && r[2] && !String(r[9]).trim(); })
-    .map(function (r) { return {name: r[2], phone: r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: r[8]}; });
+    .map(function (r) { return {name: r[2], phone: r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: r[8], gender: r[10] || ''}; });
   var list = listings().getDataRange().getDisplayValues().slice(1)
     .filter(function (r) { return r[2] && !String(r[7]).trim(); })
     .map(function (r) { var host = r[1] === 'homes' || r[1] === 'special';

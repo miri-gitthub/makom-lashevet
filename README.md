@@ -38,9 +38,9 @@ Mimi opens her project at script.google.com, replaces the code with `requests-sc
 State on 2026-12-17:
 
 - **Waiting on Mimi: paste the current `requests-script.gs` and deploy a new version.** The site already sends listings; until the new script is deployed the three publishing forms are saved as private requests only. After she confirms, test on the live site: fill "רוצים לארח", see the row under בתים פתוחים, then write `x` in "להסתיר" (tab "פרסומים") to hide the test row. Easy copy source for her phone: https://raw.githubusercontent.com/miri-gitthub/makom-lashevet/main/requests-script.gs
-- Never checked: that the notification emails arrive. The script project's timezone is a US one, so the dates in the sheets are 10 hours off.
-- Test rows of mine are still in the requests and board sheets and can be deleted.
-- Board: the gender is stored inside the "ילדים" column ("אישה · עם ילדים"). Give it its own column when the script is next changed.
+- The script waiting to be deployed also holds two more changes: the time is written as Israel time in plain text (it was 10 hours off), and the board gender gets its own last column "אני (אישה/גבר)" (the site still sends it inside kids; the script splits it). After the deploy, check both on a new board notice.
+- Checked on 2026-12-17: the board notification emails arrive in Mimi's Gmail. The emails of private requests and of listings were not seen yet.
+- Test rows are still in the requests sheet (3 rows) and the board sheet (3 rows, two of them visible on the site until Shabbat 2026-12-19, with Mimi's phone). Delete only after Mimi says so.
 - Mimi's WhatsApp on the site: 058-4475040. Hebrew guide for her with all the links: Google Doc "מקום לשבת - מדריך ניהול וכל הקישורים".
 - The artifact preview inside Claude is out of date. Do not republish it without Mimi asking.
 

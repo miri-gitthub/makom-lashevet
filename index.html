@@ -563,7 +563,7 @@ $('f-copy').onclick = async e => {
   setTimeout(() => { e.target.textContent = 'העתקת הפנייה'; }, 2500);
 };
 // ---- weekly board: notices come from the script, which only returns the coming Shabbat ----
-// shortcut: the gender rides in the kids field ("אישה · עם ילדים") so the deployed script needs no change; give it its own column the next time the script is redeployed
+// the gender is sent at the start of the kids field ("אישה · עם ילדים"); the script stores it in its own column and returns it as gender. Rows from before that keep it inside kids
 let notices = [], bGroup = 'הכול';
 function renderBoard(){
   $('b-groups').replaceChildren(...['הכול', ...Object.keys(GROUPS)].map(g => el('button', {type:'button', className: GROUPS[g] || '', ariaPressed: String(g === bGroup),
@@ -574,7 +574,7 @@ function renderBoard(){
   $('b-list').replaceChildren(...by.flatMap(([a, list]) => [el('h3', {className:'b-area', textContent: a || 'בלי אזור'}), el('ul', {className:'cards'}, ...list.map(n => {
     const wa = n.phone.replace(/\D/g, '').replace(/^0/, '972');
     return el('li', {className:'card ' + (GROUPS[n.group] || '')},
-      el('h4', {}, el('bdi', {textContent: n.name}), ...[...n.kids.split(' · '), n.group && 'קבוצה: ' + n.group].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
+      el('h4', {}, el('bdi', {textContent: n.name}), ...[n.gender, ...n.kids.split(' · '), n.group && 'קבוצה: ' + n.group].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
       n.want ? el('p', {textContent: n.want}) : '', n.text ? el('p', {textContent: n.text}) : '',
       el('div', {className:'acts-cell'}, el('a', {className:'go', href:'tel:' + n.phone, dir:'ltr', textContent: n.phone}),
         el('a', {className:'go', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa'))));
