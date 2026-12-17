@@ -601,8 +601,8 @@ $('f-send').onclick = async () => {
     for (const id of ['f-name','f-contact','f-text','f-atitle','f-alink']) $(id).value = '';
     $('f-fit').querySelectorAll('input').forEach(i => { i.checked = false; });
     $('f-consent').checked = false; $('f-send').hidden = true;
-    st.textContent = board ? 'ההודעה פורסמה בלוח' : res.published ? 'פורסם באתר לשבת הקרובה. אפשר לסגור ולראות ברשימה' : 'הפנייה התקבלה. מימי תחזור אליכם';
-    if (board || res.published) loadBoard({board, title});
+    st.textContent = board ? 'ההודעה פורסמה בלוח' : res.published ? 'פורסם באתר לשבת הקרובה' : 'הפנייה התקבלה. מימי תחזור אליכם';
+    if (board || res.published) { $('dlg').close(); loadBoard({board, title}); } // closes at once; the page then scrolls to the new notice when the board reloads
   } catch(e) {
     $('f-send').disabled = false; $('f-wa').hidden = $('f-copy').hidden = board; st.className = 'note err';
     // inside Claude's viewer the browser blocks requests to other sites, so saving can only work on the real site
