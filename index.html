@@ -190,6 +190,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 .checks label{display:flex;gap:8px;align-items:flex-start;color:var(--text);font-size:15px}
 .checks input{margin-top:4px;accent-color:var(--amber)}
 .note{font-size:14px;color:var(--muted)}
+.note.err{scroll-margin-bottom:96px;font-size:16px;font-weight:600;color:#b3261e;background:#fdecea;border-radius:8px;padding:8px 12px}
 .line{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .x{background:none;border:0;cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 #admin{margin-top:32px;padding:24px;border:1px solid var(--amber);border-radius:16px;display:grid;gap:16px}
@@ -508,7 +509,7 @@ function openForm(kind, about){
   $('f-name-t').textContent = pubCat ? 'שם שיופיע באתר, למשל משפחת כהן' : 'שם פרטי';
   $('f-contact-t').textContent = shown ? 'טלפון, יופיע באתר' : pubCat === '' ? 'טלפון שלכם, לא יתפרסם' : 'טלפון או דרך אחרת לחזור אליכם';
   $('f-send').textContent = isBoard ? 'פרסום בלוח' : pubCat != null ? 'פרסום באתר' : 'שמירה באתר';
-  $('f-status').textContent = ''; $('f-send').disabled = false; $('f-send').hidden = !SAVE_URL;
+  $('f-status').textContent = ''; $('f-status').className = 'note'; $('f-send').disabled = false; $('f-send').hidden = !SAVE_URL;
   $('f-wa').hidden = $('f-copy').hidden = !!SAVE_URL || isBoard; // with saving on, WhatsApp and copy appear only if saving fails
   if (isBoard) $('f-note').textContent = 'ההודעה מתפרסמת מיד בלוח, עם השם והטלפון, ונמחקת לבד במוצאי שבת.';
   else if (pubCat != null) $('f-note').textContent = pubCat ? 'הפרטים מתפרסמים באתר מיד, עם השם והטלפון. להסרה פונים למימי.' : 'המיזם או הקבוצה מתפרסמים באתר מיד. הטלפון שלכם לא מתפרסם.';
@@ -526,21 +527,21 @@ $('form').onsubmit = e => e.preventDefault();
 $('f-close').onclick = () => $('dlg').close();
 $('f-send').onclick = async () => {
   const st = $('f-status');
-  if (!$('f-contact').value.trim()) { st.textContent = isBoard ? 'חסר טלפון' : 'חסרה דרך לחזור אליכם: טלפון או מייל'; $('f-contact').focus(); return; }
   const fits = $('f-fit').hidden ? '' : [...$('f-fit').querySelectorAll('input:checked')].map(i => i.value).join(', ');
-  const board = isBoard, phone = $('f-contact').value.replace(/[^\d+]/g, '');
-  if (board) { // a public notice: everything it shows has to be there, and the person has to agree to it being shown
-    const miss = !$('f-name').value.trim() ? 'חסר שם פרטי' : !/^\+?\d{9,13}$/.test(phone) ? 'הטלפון לא נראה תקין' : !picked('f-gender') ? 'חסרה בחירה: אישה או גבר' : !picked('f-group') ? 'חסרה בחירה: קבוצת נשים, גברים או מעורב'
-      : !$('f-consent').checked ? 'צריך לסמן הסכמה לפרסום השם והטלפון' : '';
-    if (miss) { st.textContent = miss; return; }
-  }
+  const board = isBoard, shown = board || !!pubCat, phone = $('f-contact').value.replace(/[^\d+]/g, '');
   const title = pubCat === '' ? $('f-atitle').value.trim() : $('f-name').value.trim();
   let link = $('f-alink').value.trim(); if (link && !/^https?:\/\//.test(link)) link = 'https://' + link;
-  if (pubCat != null) {
-    const miss = !title ? (pubCat ? 'חסר שם' : 'חסר שם המיזם או הקבוצה') : pubCat && !/^\+?\d{9,13}$/.test(phone) ? 'הטלפון לא נראה תקין'
-      : pubCat && !$('f-consent').checked ? 'צריך לסמן הסכמה לפרסום השם והטלפון' : pubCat === '' && link && !link.startsWith('https://') ? 'הקישור צריך להתחיל ב-https' : '';
-    if (miss) { st.textContent = miss; return; }
-  }
+  // everything that is missing is named at once, so the person does not have to guess
+  const miss = [
+    (board || pubCat != null) && !title && (pubCat === '' ? 'שם המיזם או הקבוצה' : 'שם'),
+    !$('f-contact').value.trim() ? (shown ? 'טלפון' : 'טלפון או מייל') : shown && !/^\+?\d{9,13}$/.test(phone) && 'טלפון תקין',
+    board && !fits && 'מה רוצים',
+    board && !picked('f-gender') && 'אישה או גבר',
+    board && !picked('f-group') && 'קבוצה: נשים, גברים או מעורב',
+    pubCat === '' && link && !link.startsWith('https://') && 'קישור שמתחיל ב-https',
+    shown && !$('f-consent').checked && 'סימון ההסכמה לפרסום'].filter(Boolean);
+  st.className = 'note' + (miss.length ? ' err' : '');
+  if (miss.length) { st.textContent = 'יש למלא את כל הפרטים (חסר: ' + miss.join(', ') + ')'; st.scrollIntoView({block:'nearest'}); return; }
   const text = $('f-text').value.trim();
   $('f-send').disabled = true; st.textContent = 'שולח';
   try {
@@ -559,7 +560,7 @@ $('f-send').onclick = async () => {
     st.textContent = board ? 'ההודעה פורסמה בלוח' : res.published ? 'פורסם באתר. אפשר לסגור ולראות ברשימה' : 'הפנייה התקבלה. מימי תחזור אליכם';
     if (board || res.published) loadBoard();
   } catch(e) {
-    $('f-send').disabled = false; $('f-wa').hidden = $('f-copy').hidden = board;
+    $('f-send').disabled = false; $('f-wa').hidden = $('f-copy').hidden = board; st.className = 'note err';
     // inside Claude's viewer the browser blocks requests to other sites, so saving can only work on the real site
     st.textContent = window.claude ? 'בתצוגה בתוך Claude אי אפשר לשמור, זו מגבלה של התצוגה. באתר האמיתי השמירה עובדת. בינתיים אפשר לשלוח בוואטסאפ'
       : board ? 'הפרסום לא הצליח. אפשר לנסות שוב' : 'השמירה לא הצליחה, והפנייה לא נשמרה. אפשר לנסות שוב או לשלוח אותה בוואטסאפ';
@@ -576,7 +577,7 @@ let notices = [], bGroup = 'הכול', bWant = '';
 function renderBoard(){
   $('b-groups').replaceChildren(...['הכול', ...Object.keys(GROUPS)].map(g => el('button', {type:'button', className: GROUPS[g] || '', ariaPressed: String(g === bGroup),
     textContent: g, onclick(){ bGroup = g; renderBoard(); }})));
-  $('b-wants').replaceChildren(...['', ...Object.keys(WANTS)].map(w => el('button', {type:'button', className: w ? WANTS[w][0] : '', ariaPressed: String(w === bWant),
+  $('b-wants').replaceChildren(...['', ...Object.keys(WANTS).filter(w => w !== 'להתארגן ביחד'), 'להתארגן ביחד'].map(w => el('button', {type:'button', className: w ? WANTS[w][0] : '', ariaPressed: String(w === bWant),
     onclick(){ bWant = w; renderBoard(); }}, ...(w ? [icon(WANTS[w][1]), w] : ['כל הסוגים']))));
   const area = $('b-area').value;
   const shown = notices.filter(n => (bGroup === 'הכול' || n.group === bGroup) && (!bWant || n.want.split(', ').includes(bWant)) && (area === 'כל הארץ' || n.area === area || n.area === 'כל הארץ'));
