@@ -356,7 +356,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       <label for="f-acat">סוג<select class="field" id="f-acat"></select></label>
     </div>
     <div class="duo">
-      <label for="f-name"><span id="f-name-t">שם פרטי</span><input class="field" id="f-name" autocomplete="given-name"></label>
+      <label for="f-name"><span id="f-name-t">שם מלא: פרטי ומשפחה</span><input class="field" id="f-name" autocomplete="name"></label>
       <label for="f-contact"><span id="f-contact-t"></span><input class="field" id="f-contact" autocomplete="tel"></label>
     </div>
     <fieldset class="checks" id="f-age" hidden><legend>הגיל שלי</legend></fieldset>
@@ -579,7 +579,7 @@ function openForm(kind, about){
   isBoard = !!f.board; pubCat = f.pub == null ? null : f.pub; $('f-board').hidden = $('f-sector').hidden = $('f-age').hidden = $('f-marital').hidden = !isBoard;
   const shown = isBoard || !!pubCat; // the phone goes on the site, so it needs consent
   $('f-consent-l').hidden = !shown; $('f-add').hidden = pubCat !== '';
-  $('f-name-t').textContent = pubCat ? 'שם שיופיע באתר, למשל משפחת כהן' : 'שם פרטי';
+  $('f-name-t').textContent = pubCat ? 'שם מלא שיופיע באתר, למשל משפחת כהן' : 'שם מלא: פרטי ומשפחה';
   $('f-contact-t').textContent = shown ? 'טלפון, יופיע באתר' : pubCat === '' ? 'טלפון שלכם, לא יתפרסם' : 'טלפון או דרך אחרת לחזור אליכם';
   $('f-send').textContent = isBoard ? 'פרסום בלוח' : pubCat != null ? 'פרסום באתר' : 'שמירה באתר';
   $('f-status').textContent = ''; $('f-status').className = 'note'; $('f-send').disabled = false; $('f-send').hidden = !SAVE_URL;
@@ -603,11 +603,15 @@ $('f-send').onclick = async () => {
   const st = $('f-status');
   const fits = $('f-fit').hidden ? '' : [...$('f-fit').querySelectorAll('input:checked')].map(i => i.value).join(', ');
   const board = isBoard, shown = board || !!pubCat, phone = $('f-contact').value.replace(/[^\d+]/g, '');
-  const title = pubCat === '' ? $('f-atitle').value.trim() : $('f-name').value.trim();
+  const nm = $('f-name').value.trim(), full = v => /^\S{2,}(\s+\S{2,})+$/.test(v);
+  const title = pubCat === '' ? $('f-atitle').value.trim() : nm;
   let link = $('f-alink').value.trim(); if (link && !/^https?:\/\//.test(link)) link = 'https://' + link;
   // everything that is missing is named at once, so the person does not have to guess
   const miss = [
-    (board || pubCat != null) && !title && (pubCat === '' ? 'שם המיזם או הקבוצה' : 'שם'),
+    // the board asks for a full name: at least two words of two letters or more, so two people with the same first name can be told apart
+    pubCat === '' && !title && 'שם המיזם או הקבוצה',
+    // every form asks for a full name: at least two words of two letters or more. Required on the board and for a host, checked elsewhere only when a name was typed
+    ((board || pubCat) ? !full(nm) : nm && !full(nm)) && 'שם מלא, שם פרטי ושם משפחה עם רווח ביניהם',
     !$('f-contact').value.trim() ? (shown ? 'טלפון' : 'טלפון או מייל') : shown && !/^\+?\d{9,13}$/.test(phone) && 'טלפון תקין',
     board && !fits.split(', ').some(w => w && w !== 'עם ילד מיוחד') && 'מה רוצים',
     board && !picked('f-age') && 'גיל',
