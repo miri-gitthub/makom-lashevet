@@ -209,7 +209,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 .checks label:has(input:checked){background:var(--amber);border-color:#8a5200;color:var(--amber-ink);font-weight:500}.checks label:has(input:focus-visible){outline:2px solid var(--link);outline-offset:2px}
 .checks input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .checks label.sp{border-color:#6a3fa0;background:#ede4f7;color:#4a2a78;font-weight:600}.checks label.sp:has(input:checked){background:#6a3fa0;border-color:#6a3fa0;color:#fff}.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo label{min-width:0}
-.note{font-size:14px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}.only{margin:10px 0;padding:10px 14px;border:2px solid var(--amber);border-radius:10px;background:#fff8e8;color:var(--text);font-size:15px;font-weight:700}.only span{display:block;margin-top:4px;font-weight:400}
 .note.err{scroll-margin-bottom:96px;font-size:16px;font-weight:600;color:#b3261e;background:#fdecea;border-radius:8px;padding:8px 12px}
 .line{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .x{background:none;border:0;cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
@@ -290,7 +290,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     </div>
     <div class="tools"><div class="seg" id="b-wants" role="group" aria-label="מה רוצים"></div></div>
     <div class="tools"><div class="seg" id="b-groups" role="group" aria-label="קבוצה"></div><select class="field" id="b-sector" aria-label="מגזר"></select><select class="field" id="b-age" aria-label="גיל"></select><select class="field" id="b-status" aria-label="סטטוס"></select><select class="field" id="b-area" aria-label="אזור"></select></div>
-    <p class="note">האתר הוא לוח מידע בלבד. ההתארגנות והאירוח נעשים ישירות ביניכם ובאחריותכם.</p>
+    <p class="only">האתר הוא לוח מידע בלבד. ההתארגנות והאירוח נעשים ישירות ביניכם ובאחריותכם. <span>מקום לשבת נועד לשבת של ביחד, מתוך כבוד הדדי לאורח החיים ולגבולות של כל אחד. בבית שומר שבת מכבדים את השבת. המיזם הוא לאירוח ולחברות. היכרויות יכולות לצמוח באופן טבעי, אך אינן מטרתו.</span></p>
     <div id="b-list" aria-live="polite"></div>
   </section>
 
@@ -338,6 +338,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 
   <footer><p>מקום לשבת, מבית סולו ביחד, מרכז מידע ומחבר בין אנשים. אנחנו לא בודקים את המארחים ואת הקבוצות, ולכן הפעילו שיקול דעת, במיוחד כשמגיעים עם ילדים. אירוח של ילד בלי ההורה נעשה רק דרך גופים מקצועיים ומפוקחים.</p>
     <details class="terms"><summary>תקנון ותנאי שימוש</summary>
+      <p>"מקום לשבת" נועד לאפשר לכל אחת ואחד לחוות שבת של ביחד, בדרך שמתאימה להם, מתוך כבוד הדדי לאורח החיים, לאמונות ולגבולות האישיים של כל המשתתפים. בבית שומר שבת מכבדים את השבת. המיזם מיועד לאירוח, לחברות ולחיבורים חברתיים. היכרויות זוגיות יכולות לצמוח באופן טבעי, אך אינן מטרת המיזם.</p>
       <p>האתר "מקום לשבת" הוא לוח מידע בלבד. הוא מרכז במקום אחד קבוצות, מיזמים, עמותות ובתים פתוחים שאפשר לפנות אליהם, ואינו מארגן, מפעיל או מלווה אף אחד מהם.</p>
       <p>כל קשר, תיאום, אירוח או מפגש נעשה ישירות בין המשתמשים לבין עצמם, או מול הקבוצה או הגוף שאליו פנו, ובאחריותם בלבד. מפעילת האתר אינה צד לקשר הזה ואינה נוכחת בו.</p>
       <p>המידע באתר נמסר כפי שהתקבל. מפעילת האתר אינה בודקת את המארחים, את המתארחים, את מנהלי הקבוצות או את הגופים המופיעים בו, ואינה מתחייבת שהמידע מדויק, מלא או מעודכן.</p>
