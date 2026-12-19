@@ -486,9 +486,10 @@ function icon(name){ const s = document.createElementNS('http://www.w3.org/2000/
   const u = document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#i-' + name); s.append(u); return s; }
 const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0,10);
 
-// the coming Shabbat: this Friday and Saturday (on Saturday itself, still this one)
+// the coming Shabbat: this Friday and Saturday; from Saturday 21:00 it is the next one
+// shortcut: fixed 21:00, not the real end of Shabbat (17:20 in winter), use sunset times if that matters
 function comingShabbat(now){
-  const fri = new Date(now); fri.setDate(now.getDate() + (now.getDay() === 6 ? -1 : (5 - now.getDay() + 7) % 7));
+  const fri = new Date(now); fri.setDate(now.getDate() + (now.getDay() === 6 && now.getHours() < 21 ? -1 : (5 - now.getDay() + 7) % 7));
   const sat = new Date(fri); sat.setDate(fri.getDate() + 1);
   const f = new Intl.DateTimeFormat('he-IL', {day:'numeric', month:'long'});
   return 'שבת הקרובה, ' + (fri.getMonth() === sat.getMonth() ? fri.getDate() : f.format(fri)) + ' עד ' + f.format(sat);

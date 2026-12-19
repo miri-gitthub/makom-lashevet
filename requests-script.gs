@@ -11,9 +11,9 @@ function clean(v) { v = String(v == null ? '' : v).slice(0, 2000); return /^[=+\
 function now() { return "'" + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'); }
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
-// date of the coming Saturday in Israel, as yyyy-MM-dd; on a Saturday it is that same day
+// date of the coming Saturday in Israel, as yyyy-MM-dd; from Saturday 21:00 it is the next one (the clock is moved 3 hours ahead)
 function comingShabbat() {
-  var d = new Date(Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyy-MM-dd') + 'T12:00:00Z');
+  var d = new Date(Utilities.formatDate(new Date(Date.now() + 3 * 3600e3), 'Asia/Jerusalem', 'yyyy-MM-dd') + 'T12:00:00Z');
   d.setUTCDate(d.getUTCDate() + (6 - d.getUTCDay()));
   return d.toISOString().slice(0, 10);
 }
