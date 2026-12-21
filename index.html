@@ -147,7 +147,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 
 /* weekly board: people who want to get together this Shabbat */
 .bhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
-.bhead .pair{flex-wrap:nowrap;gap:8px}.bhead .btn{padding:0 12px;font-size:15px;white-space:nowrap;border:2.5px solid #000;box-shadow:0 3px 0 #000}.c-kids{--c:#8a5a00;--ct:#fbeecb}.c-nokids{--c:#0f6e7a;--ct:#d8eef0}.bhead .pair .btn{border-color:#000}@media(max-width:600px){.bhead .pair .btn{font-size:13px;padding:0 4px;gap:4px}#board #b-groups button{padding:0 6px;white-space:nowrap}}@media(max-width:600px){.bhead .pair{gap:6px}.bhead .btn{padding:0 6px;font-size:13.5px;gap:5px;flex:1 1 0;min-width:0}}@media(max-width:360px){.bhead .btn{white-space:normal;height:auto;min-height:44px;line-height:1.2}}
+.bhead .pair{flex-wrap:nowrap;gap:8px}.bhead .btn{padding:0 12px;font-size:15px;white-space:nowrap;border:2.5px solid #000;box-shadow:0 3px 0 #000}.c-kids{--c:#8a5a00;--ct:#fbeecb}.q,.checks legend.q,#f-fit:has(+ #f-step3) legend{font-size:15px;font-weight:600;color:var(--text);margin:0 0 4px}#f-who label{flex:1;justify-content:center;min-height:42px;font-size:15px;font-weight:600}#f-which{padding:8px;border:1.5px dashed #8a5a00;border-radius:10px}#b-which{border:1.5px dashed #8a5a00}details.more{margin-top:8px}details.more summary{cursor:pointer;color:var(--sec);font-size:14px;padding:6px 2px}.c-nokids{--c:#0f6e7a;--ct:#d8eef0}.bhead .pair .btn{border-color:#000}@media(max-width:600px){.bhead .pair .btn{font-size:13px;padding:0 4px;gap:4px}#board #b-groups button{padding:0 6px;white-space:nowrap}}@media(max-width:600px){.bhead .pair{gap:6px}.bhead .btn{padding:0 6px;font-size:13.5px;gap:5px;flex:1 1 0;min-width:0}}@media(max-width:360px){.bhead .btn{white-space:normal;height:auto;min-height:44px;line-height:1.2}}
 .bhead .sp-note{display:flex;gap:8px;margin-top:8px;padding:8px 12px;border-radius:10px;background:#ede4f7;color:#4a2a75;font-size:14px}.sp-note b{font-weight:600}.sp-note .ico{flex:none;width:18px;height:18px;margin-top:2px}
 .bhead p{color:var(--sec);max-width:34em}
 .b-area{font:500 15px/1.4 var(--ui);color:var(--muted);margin:24px 0 8px}
@@ -289,11 +289,13 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
         <p>מחפשים עם מי לעשות את השבת? משאירים כאן שם וטלפון, ופונים אחד לשני ישירות. ההודעות נמחקות במוצאי שבת</p>
         <p class="sp-note"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span><b>גם עם ילד מיוחד יש לכם מקום.</b> להתארח, לארח ולהרגיש בבית, בדיוק כמו שאתם. כותבים מה הילד צריך, כמו בית שקט, חצר מגודרת או אוכל מהבית, ולא צריך לחשוף אבחנה.</span></p>
       </div>
-      <div class="pair"><button class="btn primary" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>להוסיף את עצמי לשבת</button>
-        <button class="btn b-special" data-form="special"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>להוסיף עם ילד מיוחד</button></div>
+      <div class="pair"><button class="btn primary" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>להוסיף את עצמי לשבת</button></div>
     </div>
+    <div class="tools"><div class="seg" id="b-who" role="group" aria-label="מי מגיע"></div></div>
+    <div class="tools" id="b-which-t" hidden><div class="seg" id="b-which" role="group" aria-label="אילו ילדים"></div></div>
     <div class="tools"><div class="seg" id="b-wants" role="group" aria-label="מה רוצים"></div></div>
-    <div class="tools"><div class="seg" id="b-groups" role="group" aria-label="קבוצה"></div><select class="field" id="b-sector" aria-label="מגזר"></select><select class="field" id="b-age" aria-label="גיל"></select><select class="field" id="b-status" aria-label="סטטוס"></select><select class="field" id="b-area" aria-label="אזור"></select></div>
+    <details class="more"><summary>עוד סינון: נשים או גברים, גיל, סטטוס, מגזר, אזור</summary>
+    <div class="tools"><div class="seg" id="b-groups" role="group" aria-label="קבוצה"></div><select class="field" id="b-sector" aria-label="מגזר"></select><select class="field" id="b-age" aria-label="גיל"></select><select class="field" id="b-status" aria-label="סטטוס"></select><select class="field" id="b-area" aria-label="אזור"></select></div></details>
     <div class="only">האתר הוא לוח מידע בלבד. ההתארגנות והאירוח נעשים ישירות ביניכם ובאחריותכם.<details><summary>על רוח המקום</summary>מקום לשבת נועד לשבת של ביחד, מתוך כבוד הדדי לאורח החיים ולגבולות של כל אחד. בבית שומר שבת מכבדים את השבת. המיזם הוא לאירוח ולחברות. היכרויות יכולות לצמוח באופן טבעי, אך אינן מטרתו.</details></div>
     <div id="b-list" aria-live="polite"></div>
   </section>
@@ -362,6 +364,9 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       <label for="f-alink">קישור, לא חובה<input class="field" id="f-alink" dir="ltr" inputmode="url" placeholder="https://"></label>
       <label for="f-acat">סוג<select class="field" id="f-acat"></select></label>
     </div>
+    <fieldset class="checks" id="f-who" hidden><legend class="q">1. מי מגיע?</legend></fieldset>
+    <fieldset class="checks" id="f-which" hidden><legend class="q">אילו ילדים?</legend></fieldset>
+    <p class="q" id="f-step3" hidden>3. פרטים</p>
     <div class="duo">
       <label for="f-name"><span id="f-name-t">שם מלא: פרטי ומשפחה</span><input class="field" id="f-name" autocomplete="name"></label>
       <label for="f-contact"><span id="f-contact-t"></span><input class="field" id="f-contact" autocomplete="tel"></label>
@@ -375,7 +380,6 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     <div class="two" id="f-board" hidden>
       <fieldset class="checks" id="f-gender"><legend>אני</legend></fieldset>
       <fieldset class="checks" id="f-group"><legend>מחפש/ת קבוצה של</legend></fieldset>
-      <fieldset class="checks" id="f-kids"><legend>ילדים</legend></fieldset>
     </div>
     <label for="f-text"><span id="f-text-l"></span><textarea id="f-text"></textarea></label>
     <label class="consent" id="f-consent-l" hidden><input type="checkbox" id="f-consent">אני מסכים/ה שהשם והטלפון שלי יופיעו באתר לכל מי שנכנס. ידוע לי שהאתר רק מחבר, והאחריות על המפגש היא שלי</label>
@@ -513,6 +517,7 @@ const HOST_OPTS = ['אפשר גם ילדים מיוחדים או מוגבלים'
 function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f,i) => el('label', {className: /מיוחד/.test(f) ? 'sp' : ''}, el('input', {type:'checkbox', id:'fit'+i, value:f}), f))); }
 
 // what a board notice asks for: each has its own colour and icon, on the card and in the filter
+const BOARD_WANTS = ['להתארח', 'לארח', 'סעודה משותפת', 'שבת בטבע']; // what the board form offers; WANTS below also names older values so old notices still show
 const WANTS = {'להתארגן ביחד':['c-join','users'], 'עם ילד מיוחד':['c-special','heart'], 'שבת יחד לילדים מיוחדים':['c-insta','users'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
 const CAT_ICON = {groups:'wa', nature:'leaf', homes:'house', orgs:'users', help:'flame', special:'heart', insta:'ig', fun:'users'};
 function hi(name){ const i = icon(name); i.classList.add('hi'); return i; }
@@ -572,22 +577,35 @@ const FORMS = {
   add:{t:'מיזם או קבוצה להוספה', l:'למי זה מתאים ומה קורה שם', pub:''},
   help:{t:'פנייה דיסקרטית', l:'מה אתם מחפשים: מתי, עם ילדים או בלי, אופי השבת'},
   contact:{t:'פנייה לגבי אירוח', l:'מתי, כמה אתם, ומה חשוב שנדע'},
-  board:{t:'מתארגנים לשבת ביחד', l:'עוד פרטים בשורה: איפה, מה מביאים, מה חשוב לכם', fit:'מה רוצים', opts:Object.keys(WANTS), board:true},
-  // same board form, with the marker ticked. Asks what the child needs, never a diagnosis
-  special:{t:'מתארגנים לשבת, עם ילד מיוחד', l:'מה הילד צריך, למשל בית שקט, חצר מגודרת או אוכל מהבית, ועוד פרטים. לא צריך לכתוב אבחנה', fit:'מה רוצים', opts:Object.keys(WANTS), board:true, pre:'עם ילד מיוחד'}
+  // the board form asks in order: who comes (alone or with children, and then which children), what they want, details
+  board:{t:'להוסיף את עצמי לשבת', l:'עוד פרטים בשורה: איפה, מה מביאים, מה חשוב לכם', fit:'2. מה רוצים? אפשר כמה', opts:BOARD_WANTS, board:true}
 };
+const SP_TEXT = 'מה הילד צריך, למשל בית שקט, חצר מגודרת או אוכל מהבית, ועוד פרטים. לא צריך לכתוב אבחנה'; // asks what the child needs, never a diagnosis
+// who comes, as one of: alone, kids, special, both. Stored without a new column: the kids field says with or without children, and the old marker in "want" says there is a special child
+const whoOf = n => { const sp = /מיוחד/.test(n.want + n.kids), reg = /עם ילדים|גם וגם/.test(n.kids); return sp ? (reg ? 'both' : 'special') : reg ? 'kids' : 'alone'; };
+const formWho = () => picked('f-who') !== 'עם ילדים' ? (picked('f-who') ? 'alone' : '') : ({'ילדים':'kids', 'ילד מיוחד':'special', 'ילדים וגם ילד מיוחד':'both'})[picked('f-which')] || '';
+function whoChanged(){ // the second question shows only with children; a special child adds its own option and changes what the text box asks
+  const kids = picked('f-who') === 'עם ילדים', sp = /special|both/.test(formWho());
+  $('f-which').hidden = !isBoard || !kids;
+  const on = [...$('f-fit').querySelectorAll('input:checked')].map(i => i.value);
+  fillFits(sp ? [...BOARD_WANTS, 'שבת יחד לילדים מיוחדים'] : BOARD_WANTS);
+  $('f-fit').querySelectorAll('input').forEach(i => { i.checked = on.includes(i.value); });
+  $('f-text-l').textContent = sp ? SP_TEXT : FORMS.board.l;
+}
 const GROUPS = {'נשים':'c-special', 'גברים':'c-orgs', 'מעורב':'c-groups'};
 const SECTORS = ['חרדי', 'דתי לאומי', 'מסורתי', 'חילוני'], AGES = ['20 עד 30', '30 עד 40', '40 עד 50', '50 ומעלה'], STATUSES = ['רווק/ה', 'גרוש/ה'];
 for (const [id, all, list] of [['b-sector', 'כל המגזרים', SECTORS], ['b-age', 'כל הגילאים', AGES], ['b-status', 'כל הסטטוסים', STATUSES]]) $(id).append(el('option', {value:'', textContent: all}), ...list.map(v => el('option', {value: v, textContent: v})));
-for (const [id, list] of [['f-sector', SECTORS], ['f-age', AGES], ['f-marital', STATUSES], ['f-gender', ['אישה','גבר']], ['f-group', Object.keys(GROUPS)], ['f-kids', ['עם ילדים','בלי ילדים','גם וגם']]])
+for (const [id, list] of [['f-sector', SECTORS], ['f-age', AGES], ['f-marital', STATUSES], ['f-gender', ['אישה','גבר']], ['f-group', Object.keys(GROUPS)], ['f-who', ['לבד','עם ילדים']], ['f-which', ['ילדים','ילד מיוחד','ילדים וגם ילד מיוחד']]])
   for (const v of list) $(id).append(el('label', {}, el('input', {type:'radio', name:id, value:v}), v));
 const picked = id => { const i = $(id).querySelector('input:checked'); return i ? i.value : ''; };
+$('f-who').onchange = $('f-which').onchange = () => whoChanged();
 let subject = '', isBoard = false, pubCat = null; // pubCat: null = private request, otherwise the form publishes a listing
 function openForm(kind, about){
   const f = FORMS[kind]; subject = about ? f.t + ': ' + about : f.t;
   $('f-title').textContent = subject; $('f-text-l').textContent = f.l;
   $('f-fit').hidden = !f.fit; $('f-fit-l').textContent = f.fit || ''; fillFits(f.opts || FITS);
-  isBoard = !!f.board; pubCat = f.pub == null ? null : f.pub; $('f-board').hidden = $('f-sector').hidden = $('f-age').hidden = $('f-marital').hidden = !isBoard;
+  isBoard = !!f.board; pubCat = f.pub == null ? null : f.pub; $('f-board').hidden = $('f-sector').hidden = $('f-age').hidden = $('f-marital').hidden = $('f-who').hidden = $('f-step3').hidden = !isBoard;
+  if (isBoard) { $('f-step3').before($('f-fit')); whoChanged(); } else { $('f-area').parentElement.after($('f-fit')); $('f-which').hidden = true; } // on the board the wants come second, before the details
   const shown = isBoard || !!pubCat; // the phone goes on the site, so it needs consent
   $('f-consent-l').hidden = !shown; $('f-add').hidden = pubCat !== '';
   $('f-name-t').textContent = pubCat ? 'שם מלא שיופיע באתר, למשל משפחת כהן' : 'שם מלא: פרטי ומשפחה';
@@ -598,7 +616,6 @@ function openForm(kind, about){
   if (isBoard) $('f-note').textContent = 'ההודעה מתפרסמת מיד בלוח, עם השם והטלפון, ונמחקת לבד במוצאי שבת. הודעה אחת לכל טלפון: הודעה חדשה מחליפה את הקודמת. אפשר למחוק אותה אחר כך מאותו מכשיר.';
   else if (pubCat != null) $('f-note').textContent = pubCat ? 'הפרטים מתפרסמים באתר מיד, עם השם והטלפון, לשבת הקרובה בלבד, ונמחקים לבד במוצאי שבת.' : 'המיזם או הקבוצה מתפרסמים באתר מיד, לשבת הקרובה בלבד. הטלפון שלכם לא מתפרסם.';
   else if (SAVE_URL) $('f-note').textContent = 'הפנייה נשמרת אצל מימי בלבד ולא מתפרסמת באתר.';
-  if (f.pre) $('f-fit').querySelector('[value="' + f.pre + '"]').checked = true;
   compose(); $('dlg').showModal();
 }
 function message(){
@@ -624,7 +641,9 @@ $('f-send').onclick = async () => {
     // every form asks for a full name: at least two words of two letters or more. Required on the board and for a host, checked elsewhere only when a name was typed
     ((board || pubCat) ? !full(nm) : nm && !full(nm)) && 'שם מלא, שם פרטי ושם משפחה עם רווח ביניהם',
     !$('f-contact').value.trim() ? (shown ? 'טלפון' : 'טלפון או מייל') : shown && !/^\+?\d{9,13}$/.test(phone) && 'טלפון תקין',
-    board && !fits.split(', ').some(w => w && w !== 'עם ילד מיוחד') && 'מה רוצים',
+    board && !picked('f-who') && 'מי מגיע',
+    board && picked('f-who') === 'עם ילדים' && !picked('f-which') && 'אילו ילדים',
+    board && !fits && 'מה רוצים',
     board && !picked('f-age') && 'גיל',
     board && !picked('f-marital') && 'סטטוס',
     board && !picked('f-sector') && 'מגזר',
@@ -639,7 +658,7 @@ $('f-send').onclick = async () => {
   try {
     // text/plain keeps this a simple request, which is what an Apps Script web app accepts from a browser
     const r = await fetch(SAVE_URL, {method:'POST', signal: AbortSignal.timeout(15000), body: JSON.stringify(board
-      ? {kind:'board', key: myKey, name:$('f-name').value.trim(), phone, area:$('f-area').value, group:[picked('f-group'), picked('f-sector'), picked('f-age'), picked('f-marital')].join(' · ') /* shortcut: sector, age and status ride in the group field (script keeps 60 chars), so the sheet needs no new columns; split them out if the sheet is ever used for sorting */, want: fits, kids:[picked('f-gender'), picked('f-kids')].filter(Boolean).join(' · '), text, website:$('f-web').value}
+      ? {kind:'board', key: myKey, name:$('f-name').value.trim(), phone, area:$('f-area').value, group:[picked('f-group'), picked('f-sector'), picked('f-age'), picked('f-marital')].join(' · ') /* shortcut: sector, age and status ride in the group field (script keeps 60 chars), so the sheet needs no new columns; split them out if the sheet is ever used for sorting */, want: (/special|both/.test(formWho()) ? 'עם ילד מיוחד, ' : '') + fits, kids:[picked('f-gender'), ({alone:'בלי ילדים', kids:'עם ילדים', special:'עם ילד מיוחד', both:'עם ילדים'})[formWho()]].filter(Boolean).join(' · '), text, website:$('f-web').value}
       // subject, name and contact ride along so a script that does not know listings yet still keeps it as a private request
       : {kind: pubCat != null ? 'listing' : '', cat: pubCat === '' ? $('f-acat').value : pubCat, title, link: pubCat === '' ? link : '', phone: pubCat ? phone : $('f-contact').value.trim(),
         desc: [fits, text].filter(Boolean).join('. '),
@@ -647,7 +666,7 @@ $('f-send').onclick = async () => {
     const res = r.ok ? await r.json() : {};
     if (!res.ok) throw 0;
     for (const id of ['f-name','f-contact','f-text','f-atitle','f-alink']) $(id).value = '';
-    $('f-fit').querySelectorAll('input').forEach(i => { i.checked = false; });
+    $('f-fit').querySelectorAll('input').forEach(i => { i.checked = false; }); $('f-who').querySelectorAll('input').forEach(i => { i.checked = false; }); $('f-which').querySelectorAll('input').forEach(i => { i.checked = false; });
     $('f-consent').checked = false; $('f-send').hidden = true;
     st.textContent = board ? 'ההודעה פורסמה בלוח' : res.published ? 'פורסם באתר לשבת הקרובה' : 'הפנייה התקבלה. מימי תחזור אליכם';
     if (board || res.published) { $('dlg').close(); loadBoard({board, title}); } // closes at once; the page then scrolls to the new notice when the board reloads
@@ -668,21 +687,26 @@ $('f-copy').onclick = async e => {
 const SP = w => /מיוחד/.test(w);
 // a random key kept in this browser marks the notices posted from it, so their owner can delete them
 let myKey = ''; try { myKey = localStorage.getItem('mls-key') || crypto.randomUUID(); localStorage.setItem('mls-key', myKey); } catch(e){}
-let notices = [], bGroup = 'הכול', bWant = '', bKids = '';
+let notices = [], bGroup = 'הכול', bWant = '', bWho = '', bWhich = ''; // bWho: '' | alone | kids; bWhich (only with kids): '' | reg | sp
 function renderBoard(){
   $('b-groups').replaceChildren(...['הכול', ...Object.keys(GROUPS)].map(g => el('button', {type:'button', className: GROUPS[g] || '', ariaPressed: String(g === bGroup),
-    textContent: g, onclick(){ bGroup = g; renderBoard(); }})),
-    ...['עם ילדים', 'בלי ילדים'].map(k => el('button', {type:'button', className: k === 'עם ילדים' ? 'c-kids' : 'c-nokids', ariaPressed: String(k === bKids), textContent: k, onclick(){ bKids = bKids === k ? '' : k; renderBoard(); }})));
-  $('b-wants').replaceChildren(...['', ...Object.keys(WANTS)].map(w => el('button', {type:'button', className: w ? WANTS[w][0] : '', ariaPressed: String(w === bWant),
-    onclick(){ bWant = w; renderBoard(); }}, ...(w ? [icon(WANTS[w][1]), w] : ['כל הסוגים']))));
+    textContent: g, onclick(){ bGroup = g; renderBoard(); }})));
+  const chips = (id, list, cur, set) => $(id).replaceChildren(...list.map(([v, t, c]) => el('button', {type:'button', className: c || '', ariaPressed: String(v === cur), textContent: t, onclick(){ set(v); renderBoard(); }})));
+  chips('b-who', [['', 'כולם'], ['alone', 'לבד', 'c-nokids'], ['kids', 'עם ילדים', 'c-kids']], bWho, v => { bWho = v; bWhich = ''; });
+  $('b-which-t').hidden = bWho !== 'kids'; // the second row opens only under "with children"
+  chips('b-which', [['', 'כל הילדים'], ['reg', 'ילדים', 'c-kids'], ['sp', 'ילד מיוחד', 'c-special']], bWhich, v => { bWhich = v; });
+  const wantList = bWhich === 'sp' ? [...BOARD_WANTS, 'שבת יחד לילדים מיוחדים'] : BOARD_WANTS; if (!wantList.includes(bWant)) bWant = '';
+  $('b-wants').replaceChildren(...['', ...wantList].map(w => el('button', {type:'button', className: w ? WANTS[w][0] : '', ariaPressed: String(w === bWant),
+    onclick(){ bWant = w; renderBoard(); }}, ...(w ? [icon(WANTS[w][1]), w] : ['הכול']))));
+  const whoOk = n => !bWho || (bWho === 'alone' ? n.who === 'alone' || /גם וגם/.test(n.kids) : n.who !== 'alone' && (!bWhich || n.who === 'both' || n.who === (bWhich === 'sp' ? 'special' : 'kids')));
   const area = $('b-area').value;
-  const shown = notices.filter(n => (bGroup === 'הכול' || n.group === bGroup) && (!$('b-sector').value || n.sector === $('b-sector').value) && (!$('b-age').value || n.age === $('b-age').value) && (!$('b-status').value || n.status === $('b-status').value) && (!bKids || n.kids.includes(bKids) || n.kids.includes('גם וגם')) && (!bWant || n.want.split(', ').includes(bWant)) && (area === 'כל הארץ' || n.area === area || n.area === 'כל הארץ'));
+  const shown = notices.filter(n => (bGroup === 'הכול' || n.group === bGroup) && (!$('b-sector').value || n.sector === $('b-sector').value) && (!$('b-age').value || n.age === $('b-age').value) && (!$('b-status').value || n.status === $('b-status').value) && whoOk(n) && (!bWant || n.want.split(', ').includes(bWant)) && (area === 'כל הארץ' || n.area === area || n.area === 'כל הארץ'));
   const by = AREAS.map(a => [a, shown.filter(n => n.area === a)]).concat([['', shown.filter(n => !AREAS.includes(n.area))]]).filter(p => p[1].length);
   $('b-list').replaceChildren(...by.flatMap(([a, list]) => [el('h3', {className:'b-area', textContent: a || 'בלי אזור'}), el('ul', {className:'cards'}, ...list.map(n => {
     const wa = n.phone.replace(/\D/g, '').replace(/^0/, '972');
     const wants = n.want.split(', ').filter(Boolean).sort((a, b) => SP(b) - SP(a));
     return el('li', {className:'card ' + (GROUPS[n.group] || '') + (wants.some(SP) ? ' special' : '')},
-      el('h4', {}, el('bdi', {textContent: n.name}), ...[n.sector, n.age && 'גיל ' + n.age, n.status, n.gender, ...n.kids.split(' · '), n.group && 'קבוצה: ' + n.group].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
+      el('h4', {}, el('bdi', {textContent: n.name}), ...[n.sector, n.age && 'גיל ' + n.age, n.status, n.gender, ({alone:'לבד', kids:'עם ילדים', both:'עם ילדים'})[n.who], n.group && 'קבוצה: ' + n.group].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
       wants.length ? el('p', {className:'wants'}, ...wants.map(w => el('span', {className:(SP(w) ? 'spec ' : 'tag ') + (WANTS[w] ? WANTS[w][0] : '')}, ...(WANTS[w] ? [icon(WANTS[w][1])] : []), w))) : '', n.text ? el('p', {textContent: n.text}) : '',
       el('div', {className:'acts-cell'}, el('a', {className:'go', href:'tel:' + n.phone, dir:'ltr', textContent: n.phone}),
         el('a', {className:'go', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa')),
@@ -696,8 +720,8 @@ function renderBoard(){
   if (!shown.length) $('b-list').append(el('p', {className:'empty', textContent: notices.length ? 'אין הודעות שמתאימות לסינון הזה' : 'עוד אין הודעות לשבת הזאת. אפשר להיות הראשונים'}));
 }
 function loadBoard(focus){ // focus: the title of a listing that was just published; the page closes the form and goes to it
-  if (SAVE_URL) fetch(SAVE_URL + '?key=' + myKey, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { notices = d.rows.map(n => { const [group, sector = '', age = '', status = ''] = String(n.group).split(' · '); return {...n, group, sector, age, status}; });
-      if (focus && focus.board) { bGroup = 'הכול'; bWant = bKids = ''; $('b-sector').value = $('b-age').value = $('b-status').value = ''; $('b-area').value = 'כל הארץ'; }
+  if (SAVE_URL) fetch(SAVE_URL + '?key=' + myKey, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { notices = d.rows.map(n => { const [group, sector = '', age = '', status = ''] = String(n.group).split(' · '); return {...n, group, sector, age, status, who: whoOf(n)}; });
+      if (focus && focus.board) { bGroup = 'הכול'; bWant = bWho = bWhich = ''; $('b-sector').value = $('b-age').value = $('b-status').value = ''; $('b-area').value = 'כל הארץ'; }
       renderBoard();
       const card = focus && focus.board && [...document.querySelectorAll('#b-list .card')].reverse().find(c => c.querySelector('bdi').textContent === focus.title);
       if (card) { $('dlg').close(); card.classList.add('new'); card.scrollIntoView({block:'center', behavior:'smooth'}); } }
