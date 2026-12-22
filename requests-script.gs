@@ -1,7 +1,7 @@
 // Backend of the site "מקום לשבת". Deployed as a web app (run as: me, access: anyone).
 // doPost saves what the site sends: a private request, or a public notice for the weekly board.
 //   or a listing (a host, a group, an initiative) that goes on the site at once, for the coming Shabbat only.
-// doGet returns the board notices for the coming Shabbat and the published listings.
+// doGet returns the board notices from today on, each with the Shabbat or holiday it is for, and the published listings.
 var REQUESTS = '1lJi43gWDIeQgcV1P_2pZUfY-N3QKZTwqcH3EaMmYteI'; // private: only the owner reads it
 var BOARD = '1kzvBrnAADAuupbw-cF6-Up_maKjOKbKr4sOuUYULMb0';    // shown on the site, phone included
 
@@ -11,11 +11,19 @@ function clean(v) { v = String(v == null ? '' : v).slice(0, 2000); return /^[=+\
 function now() { return "'" + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'); }
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
-// date of the coming Saturday in Israel, as yyyy-MM-dd; from Saturday 21:00 it is the next one (the clock is moved 3 hours ahead)
+// today in Israel as yyyy-MM-dd, with the clock moved 3 hours ahead: a Shabbat or a holiday counts as today until 21:00 of its own day
+function today() { return Utilities.formatDate(new Date(Date.now() + 3 * 3600e3), 'Asia/Jerusalem', 'yyyy-MM-dd'); }
+// date of the coming Saturday in Israel; from Saturday 21:00 it is the next one
 function comingShabbat() {
-  var d = new Date(Utilities.formatDate(new Date(Date.now() + 3 * 3600e3), 'Asia/Jerusalem', 'yyyy-MM-dd') + 'T12:00:00Z');
+  var d = new Date(today() + 'T12:00:00Z');
   d.setUTCDate(d.getUTCDate() + (6 - d.getUTCDay()));
   return d.toISOString().slice(0, 10);
+}
+
+// the date a notice is for: the one the site sent, if it is a real date from today to 70 days ahead; otherwise the coming Shabbat
+function boardDate(v) {
+  v = String(v || ''); var max = new Date(Date.now() + 70 * 864e5).toISOString().slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today() && v <= max ? v : comingShabbat();
 }
 
 // published listings live in a second tab of the board file; the script makes the tab on first use
@@ -32,10 +40,12 @@ function doPost(e) {
   var me = Session.getEffectiveUser().getEmail();
 
   // a person deletes their own notice: the key is kept in their browser and is never sent back to anyone else
-  if (d.kind === 'boardDelete') {
-    var key = clean(d.key), bs = SpreadsheetApp.openById(BOARD).getSheets()[0], week = comingShabbat();
+  // boardClose marks the notice as closed ("do not call any more") or opens it again; it stays on the board, greyed and without the phone
+  if (d.kind === 'boardDelete' || d.kind === 'boardClose') {
+    var key = clean(d.key), bs = SpreadsheetApp.openById(BOARD).getSheets()[0], week = boardDate(d.date);
     if (key.length < 16) return out({ok: false});
-    bs.getDataRange().getDisplayValues().forEach(function (r, i) { if (r[1] === week && r[11] === key) bs.getRange(i + 1, 10).setValue('x'); });
+    bs.getDataRange().getDisplayValues().forEach(function (r, i) { if (r[1] === week && r[11] === key) {
+      if (d.kind === 'boardDelete') bs.getRange(i + 1, 10).setValue('x'); else bs.getRange(i + 1, 13).setValue(d.closed ? 'x' : ''); } });
     return out({ok: true});
   }
 
@@ -45,14 +55,15 @@ function doPost(e) {
     // the site sends the gender at the start of kids ("אישה · עם ילדים"); it gets its own column, last, so older rows stay valid
     var k = clean(d.kids).slice(0, 20).split(' · '), gender = /^(אישה|גבר)$/.test(k[0]) ? k.shift() : '';
     // the leading ' keeps the date and the phone as plain text, so the 0 at the start of a phone survives
-    var b = [now(), "'" + comingShabbat(), clean(d.name).slice(0, 40), "'" + phone, clean(d.area).slice(0, 40),
-      clean(d.group).slice(0, 60) /* the site sends "group · sector · age · status" here */, clean(d.want).slice(0, 120), k.join(' · '), clean(d.text).slice(0, 300), '', gender, clean(d.key).slice(0, 40)]; // last: the browser's own key, so only that browser can delete the notice
-    // one notice per phone per Shabbat: a second one replaces the first, so nobody shows twice
+    var wk = boardDate(d.date);
+    var b = [now(), "'" + wk, clean(d.name).slice(0, 40), "'" + phone, clean(d.area).slice(0, 40),
+      clean(d.group).slice(0, 60) /* the site sends "group · sector · age · status" here */, clean(d.want).slice(0, 250), k.join(' · '), clean(d.text).slice(0, 300), '', gender, clean(d.key).slice(0, 40), '']; // the browser's own key, so only that browser can delete or close the notice; last: x when it is closed
+    // one notice per phone per date: a second one replaces the first, so nobody shows twice
     var sh = SpreadsheetApp.openById(BOARD).getSheets()[0], local = function (t) { return String(t).replace(/^\+?972/, '0'); };
-    var at = sh.getDataRange().getDisplayValues().findIndex(function (r) { return r[1] === comingShabbat() && local(r[3]) === local(phone); });
+    var at = sh.getDataRange().getDisplayValues().findIndex(function (r) { return r[1] === wk && local(r[3]) === local(phone); });
     if (at > 0) sh.getRange(at + 1, 1, 1, b.length).setValues([b]); else sh.appendRow(b);
     MailApp.sendEmail(me, 'הודעה חדשה בלוח ההתארגנויות: ' + b[2],
-      ['שם: ' + b[2], 'טלפון: ' + phone, 'אזור: ' + b[4], 'קבוצה: ' + b[5], 'מה רוצים: ' + b[6], 'אני: ' + gender, 'ילדים: ' + b[7], 'פרטים: ' + b[8],
+      ['לתאריך: ' + wk, 'שם: ' + b[2], 'טלפון: ' + phone, 'אזור: ' + b[4], 'קבוצה: ' + b[5], 'מה רוצים: ' + b[6], 'אני: ' + gender, 'ילדים: ' + b[7], 'פרטים: ' + b[8],
         '', 'ההודעה כבר מופיעה באתר. כדי להסתיר אותה כתבי x בעמודה "להסתיר" בגיליון ההתארגנויות.'].join('\n'));
     return out({ok: true});
   }
@@ -81,13 +92,14 @@ function doPost(e) {
 
 function doGet(e) {
   var key = e && e.parameter && e.parameter.key || '';
-  var shabbat = comingShabbat();
+  var shabbat = comingShabbat(), t = today();
   var rows = SpreadsheetApp.openById(BOARD).getSheets()[0].getDataRange().getDisplayValues().slice(1)
-    .filter(function (r) { return r[1] === shabbat && r[2] && !String(r[9]).trim(); })
-    .map(function (r) { return {name: r[2], phone: r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: r[8], gender: r[10] || '', mine: key.length >= 16 && r[11] === key}; });
+    .filter(function (r) { return /^\d{4}-\d{2}-\d{2}$/.test(r[1]) && r[1] >= t && r[2] && !String(r[9]).trim(); })
+    .map(function (r) { var closed = !!String(r[12] || '').trim(); // a closed notice is sent without its phone
+      return {date: r[1], name: r[2], phone: closed ? '' : r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: r[8], gender: r[10] || '', mine: key.length >= 16 && r[11] === key, closed: closed}; });
   var list = listings().getDataRange().getDisplayValues().slice(1)
     .filter(function (r) { return r[2] && !String(r[7]).trim() && r[8] === shabbat; })
     .map(function (r) { var host = r[1] === 'homes' || r[1] === 'special';
       return {cat: r[1], title: r[2], desc: r[3], area: r[4], link: r[5], phone: host ? r[6] : ''}; });
-  return out({ok: true, shabbat: shabbat, rows: rows, listings: list});
+  return out({ok: true, v: 2, shabbat: shabbat, rows: rows, listings: list}); // v: 2 tells the site that this script keeps a date for each notice
 }
