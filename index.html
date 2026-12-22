@@ -37,7 +37,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .logo{color:#f4f1ea;display:flex;align-items:center;gap:8px;font:500 18px/1 var(--ui);text-decoration:none;margin-inline-end:auto}
 .logo .ico{color:var(--amber);width:20px;height:20px}
 .nav a.link{color:#dcdfe8;text-decoration:none;font-size:15px;transition:color .15s var(--ease)}
-.nav a.link:hover{color:#fff}.nav a.contact{padding:6px 14px;border-radius:999px;background:var(--amber);color:var(--amber-ink);font-weight:700;font-size:15px;text-decoration:none;border:2px solid #000}.nav a.contact:hover{background:#f6c26e}
+.nav a.link:hover{color:#fff}.nav .contact{cursor:pointer;font-family:inherit;padding:6px 14px;border-radius:999px;background:var(--amber);color:var(--amber-ink);font-weight:700;font-size:15px;text-decoration:none;border:2px solid #000}.nav a.contact:hover{background:#f6c26e}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--raised);color:var(--text);font-weight:500;cursor:pointer;text-decoration:none;transition:background-color .15s var(--ease),transform .15s var(--ease)}
@@ -162,6 +162,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .sel .sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border:1.5px dashed #8a5a00;border-radius:10px}.sel .sub small{font-size:13px;color:var(--sec)}#b-subs{display:grid;gap:6px;justify-items:start}#b-subs:empty{display:none}
 .sel .seg{--c:#8a5200;--ct:var(--card)}.sel .seg button{border:1.5px solid var(--line)}.sel .seg button[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink);border-color:#8a5200;font-weight:600}
 .sel details.pref{display:block}.sel details.pref summary{cursor:pointer}.sel details.pref summary small{display:block}.sel details.pref[open]{display:grid;gap:6px;justify-items:start}#p-cap-t{display:contents}
+#list>.note{padding:12px 16px 0}
 #b-form{margin-top:16px;border:2.5px solid #000;border-radius:14px;background:var(--card)}#b-form .line{position:static}
 #b-list .cards{margin-top:8px}
 #b-list .card.closed{opacity:.55;filter:grayscale(1)}.q,.checks legend.q{font-size:15px;font-weight:600;color:var(--text);margin:0 0 4px}#f-who label{flex:1;justify-content:center;min-height:42px;font-size:15px;font-weight:600}#f-which{padding:8px;border:1.5px dashed #8a5a00;border-radius:10px}#b-which{border:1.5px dashed #8a5a00}details.more{margin-top:8px}details.more summary{cursor:pointer;color:var(--sec);font-size:14px;padding:6px 2px}.c-nokids{--c:#0f6e7a;--ct:#d8eef0}.bhead .pair .btn{border-color:#000}@media(max-width:600px){.bhead .pair .btn{font-size:13px;padding:0 4px;gap:4px}#board #b-groups button{padding:0 6px;white-space:nowrap}}@media(max-width:600px){.bhead .pair{gap:6px}.bhead .btn{padding:0 6px;font-size:13.5px;gap:5px;flex:1 1 0;min-width:0}}@media(max-width:360px){.bhead .btn{white-space:normal;height:auto;min-height:44px;line-height:1.2}}
@@ -274,9 +275,9 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top"><svg class="ico"><use href="#i-chair"/></svg>מקום לשבת</a>
-    <a class="link" href="#list">איפה מתארחים</a>
+    <a class="link" href="#list">מידע כללי לשבתות</a>
     <a class="link" href="#board">מתארגנים לשבת ביחד</a>
-    <a class="contact" href="https://wa.me/972584475040" target="_blank" rel="noopener">צור קשר</a>
+    <button type="button" class="contact" data-form="help">צור קשר</button>
   </div>
 </header>
 
@@ -289,8 +290,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       <div class="acts">
         <button class="btn" id="how"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></svg>איך זה עובד? סרטון של דקה</button>
         <a class="btn b-board" href="#board"><svg class="ico" aria-hidden="true"><use href="#i-flame"/></svg>מתארגנים לשבת ביחד</a>
-        <button class="btn b-host" data-form="host"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>רוצים לארח</button>
-        <a class="btn primary" href="#list"><svg class="ico" aria-hidden="true"><use href="#i-chair"/></svg>איפה מתארחים השבת</a>
+        <a class="btn primary" href="#list"><svg class="ico" aria-hidden="true"><use href="#i-chair"/></svg>מידע כללי לשבתות</a>
         <button class="btn b-add" data-form="add"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>להוסיף מיזם או קבוצה</button>
       </div>
     </div>
@@ -327,14 +327,13 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 
   <section class="panel" id="list">
     <div class="panel-head">
-      <div class="when"><h2 class="hd"><svg class="ico hi flame" aria-hidden="true"><use href="#i-flame"/></svg><span>איפה מתארחים</span></h2><span id="count" role="status"></span></div>
+      <div class="when"><h2 class="hd"><svg class="ico hi flame" aria-hidden="true"><use href="#i-flame"/></svg><span>מידע כללי לשבתות</span></h2><span id="count" role="status"></span></div>
       <div class="tools">
         <div class="seg" id="chips" role="group" aria-label="סוג"></div>
-        <select class="field" id="area" aria-label="אזור בארץ"></select>
         <input class="field" id="q" type="search" placeholder="חיפוש" aria-label="חיפוש">
       </div>
     </div>
-    <p class="note"><b>מידע כללי שלא קשור לשבת מסוימת: קבוצות, מיזמים ומקומות אירוח.</b> האתר הוא לוח מידע בלבד. ההתארגנות והאירוח נעשים ישירות ביניכם ובאחריותכם.</p>
+    <p class="note"><b>מידע כללי שלא קשור לשבת מסוימת: קבוצות, מיזמים ועמותות.</b> האתר הוא לוח מידע בלבד. ההתארגנות והאירוח נעשים ישירות ביניכם ובאחריותכם.</p>
     <div id="groups"></div>
   </section>
 
@@ -360,10 +359,9 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     <div class="quiet">
       <div>
         <h2 class="hd"><svg class="ico hi" aria-hidden="true"><use href="#i-chair"/></svg><span>לא מצאתם משהו שמתאים</span></h2>
-        <p>כתבו מה אתם מחפשים. הפנייה מגיעה למימי בלבד ולא מתפרסמת בשום מקום.</p>
+        <p>כתבו לנו מה אתם מחפשים. הפנייה לא מתפרסמת בשום מקום.</p>
       </div>
-      <div class="pair"><button class="btn primary" data-form="help">פנייה דיסקרטית</button>
-        <a class="btn wa" href="https://wa.me/972584475040" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>לפרטים בוואטסאפ של מימי</a></div>
+      <div class="pair"><button class="btn primary" data-form="help">צור קשר</button></div>
     </div>
   </section>
 
@@ -422,7 +420,9 @@ const SHEET = 'https://docs.google.com/spreadsheets/d/1M1Mtkcn5tZoI5kDavoAmrYl3D
 const SAVE_URL = 'https://script.google.com/macros/s/AKfycbxdzf2us0sLjZvb7FAnyH9y3T7X_WXsvBNN6AVEyoXwqAlt0qninZTSl_KBp00IqTw/exec';
 const MIMI_PHONE = '972584475040'; // digits with country code, e.g. 9725XXXXXXXX. Empty = visitor picks the contact in WhatsApp.
 
-const CATS = {groups:'קבוצות וואטסאפ', nature:'שבתות בטבע', homes:'בתים פתוחים', orgs:'מיזמים ועמותות', help:'עזרה ותמיכה', special:'למשפחות מיוחדות', insta:'באינסטגרם', fun:'בילויים בשבת'}; // fun: Mimi may hide it later; delete the key here and its rows drop out
+const CATS = {groups:'קבוצות', nature:'שבתות בטבע', orgs:'מיזמים ועמותות', special:'מיזמים ועמותות למשפחות מיוחדות', fun:'בילויים בשבת'};
+const CAT_INTO = {help:'orgs', insta:'groups'}; // older kinds that were merged: help and support went into initiatives, Instagram into groups. Open homes were dropped, hosting is on the board
+// // fun: Mimi may hide it later; delete the key here and its rows drop out
 const AREAS = ['כל הארץ','צפון','חיפה והקריות','שרון','מרכז','ירושלים והסביבה','שפלה','דרום','יהודה ושומרון'];
 const FITS = ['בית שקט ומעט אורחים','חדר להירגע בו','חצר מגודרת או דלת נעולה','אפשר להביא אוכל מהבית','כניסה בלי מדרגות','יש לנו ניסיון עם ילדים שלא מדברים','מותר לקום מהשולחן, להסתובב ולהשמיע קולות','בלי בעלי חיים'];
 const g = n => 'https://www.google.com/search?q=' + encodeURIComponent(n);
@@ -534,10 +534,8 @@ $('vid').onclose = () => $('vid').querySelector('video').pause(); // also on Esc
 let base = BASE, extra = [], pub = [], cat = 'all', db = null, owner = false;
 try { cat = localStorage.getItem('mls-cat') || 'all'; } catch(e){}
 
-for (const s of [$('area'), $('f-area'), $('a-area')]) for (const a of AREAS) s.append(el('option', {textContent: a === 'כל הארץ' && s.id === 'area' ? 'כל האזורים' : a, value: a}));
+for (const s of [$('f-area'), $('a-area')]) for (const a of AREAS) s.append(el('option', {textContent: a, value: a}));
 for (const [k,v] of Object.entries(CATS)) if (k !== 'fun') for (const id of ['a-cat','f-acat']) $(id).append(el('option', {value:k, textContent:v}));
-// a regular host is asked about the hosting itself; the adaptations list is only for the special-needs forms
-const HOST_OPTS = ['אפשר גם ילדים מיוחדים או מוגבלים','סעודת ליל שבת','סעודת שבת בצהריים','שבת מלאה עם לינה','כשר','שומרי שבת','מתאים לילדים קטנים','אפשר לבוא גם בלי הילדים','יש בעלי חיים בבית'];
 function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f,i) => el('label', {className: /מיוחד/.test(f) ? 'sp' : ''}, el('input', {type:'checkbox', id:'fit'+i, value:f}), f))); }
 
 // what a board notice asks for: each has its own colour and icon, on the card and in the filter
@@ -551,28 +549,23 @@ function hi(name){ const i = icon(name); i.classList.add('hi'); return i; }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.4}) : null;
 function watch(sel){ if (io) document.querySelectorAll(sel).forEach(h => io.observe(h)); }
 watch('h2.hd');
-function items(){ const t = iso(new Date()); return base.concat(extra, pub).filter(x => !x.until || x.until >= t); }
+function items(){ const t = iso(new Date()); return base.concat(extra, pub).map(x => CAT_INTO[x.cat] ? {...x, cat: CAT_INTO[x.cat]} : x).filter(x => CATS[x.cat] && (!x.until || x.until >= t)); }
 
 function render(quiet){
-  const all = items(), area = $('area').value, q = $('q').value.trim();
-  const used = ['all', ...Object.keys(CATS).filter(k => k === 'homes' || all.some(x => x.cat === k))];
+  const all = items(), q = $('q').value.trim();
+  const used = ['all', ...Object.keys(CATS).filter(k => all.some(x => x.cat === k))];
   if (!used.includes(cat)) cat = 'all';
   $('chips').replaceChildren(...used.map(k => el('button', {type:'button', className:'c-' + k, ariaPressed: String(k === cat),
     onclick(){ cat = k; try { localStorage.setItem('mls-cat', k); } catch(e){} render(); }}, icon(k === 'all' ? 'chair' : CAT_ICON[k]), k === 'all' ? 'הכול' : CATS[k])));
   const shown = all.filter(x => (cat === 'all' || x.cat === cat)
-    && (area === 'כל הארץ' || x.area === area || x.area === 'כל הארץ')
     && (!q || [x.title, x.desc, x.area, x.when, CATS[x.cat]].join(' ').includes(q)));
   $('count').textContent = shown.length + ' מתוך ' + all.length + ' אפשרויות';
-  // open homes always has its place, even before the first host joined
-  const noHosts = !all.some(x => x.cat === 'homes') && (cat === 'all' || cat === 'homes');
-  const groups = Object.keys(CATS).map(k => [k, shown.filter(x => x.cat === k).sort((a, b) => !!b.top - !!a.top || !!b.fresh - !!a.fresh)]).filter(p => p[1].length || (p[0] === 'homes' && noHosts));
+  const groups = Object.keys(CATS).map(k => [k, shown.filter(x => x.cat === k).sort((a, b) => !!b.top - !!a.top || !!b.fresh - !!a.fresh)]).filter(p => p[1].length);
   $('groups').replaceChildren(...groups.map(([k, list]) => el('div', {className:'group c-' + k},
     el('h3', {}, hi(CAT_ICON[k]), CATS[k]),
-    el('ul', {className:'rows'}, ...(list.length ? list.map(row) : [el('li', {className:'row k-chair'}, el('span', {className:'tile'}, icon('chair')),
-      el('div', {}, el('h4', {textContent:'עוד אין כאן מארחים'}), el('p', {textContent:'משפחות שפותחות את הבית לשבת יופיעו כאן מיד אחרי שימלאו את הטופס, עם שם וטלפון'})),
-      el('span', {className:'area'}), el('div', {className:'acts-cell'}, el('button', {className:'go', type:'button', onclick(){ openForm('host'); }}, 'רוצים לארח', icon('next'))))])))));
+    el('ul', {className:'rows'}, ...list.map(row)))));
   watch('#groups h3'); if (!quiet) watch('#groups .row'); // typing in search must not replay the row animation
-  if (!shown.length && !noHosts) $('groups').append(el('p', {className:'empty', textContent:'אין כרגע משהו שמתאים לסינון הזה. אפשר לנקות את הסינון או לשלוח פנייה דיסקרטית למטה'}));
+  if (!shown.length) $('groups').append(el('p', {className:'empty', textContent:'אין כרגע משהו שמתאים לחיפוש הזה. אפשר לנקות את החיפוש או לכתוב לנו בצור קשר למטה'}));
 }
 
 function row(x){
@@ -596,13 +589,12 @@ function row(x){
   if (x.fresh) main.append(el('p', {className:'fresh', textContent:'פורסם על ידי הגולשים לשבת הקרובה, לא נבדק'}));
   return el('li', {className:'row k-' + kind + (x.top ? ' top' : '')}, el('span', {className:'tile'}, icon(kind)), main, el('span', {className:'area', textContent: [x.area, x.when].filter(Boolean).join(' · ')}), acts);
 }
-$('area').onchange = () => render(); $('q').oninput = () => render(true);
+$('q').oninput = () => render(true);
 
 // ---- request form: composes a WhatsApp message, nothing is stored ----
 const FORMS = {
-  host:{t:'רוצים לארח', l:'ספרו עוד: באיזה יישוב, כמה אורחים, ומה חשוב לכם', fit:'מה אתם מציעים', opts:HOST_OPTS, pub:'homes'},
   add:{t:'מיזם או קבוצה להוספה', l:'למי זה מתאים ומה קורה שם', pub:''},
-  help:{t:'פנייה דיסקרטית', l:'מה אתם מחפשים: מתי, עם ילדים או בלי, אופי השבת'},
+  help:{t:'צור קשר', l:'מה אתם מחפשים: מתי, עם ילדים או בלי, אופי השבת'},
   contact:{t:'פנייה לגבי אירוח', l:'מתי, כמה אתם, ומה חשוב שנדע'},
   // the board form asks in order: who comes (alone or with children, and then which children), what they want, details
   board:{t:'להוסיף את עצמי לשבת', l:'עוד פרטים בשורה: איפה, מה מביאים, מה חשוב לכם', board:true}
@@ -784,7 +776,7 @@ function loadBoard(focus){ // focus: the title of a listing that was just publis
       const card = focus && focus.board && [...document.querySelectorAll('#b-list .card')].reverse().find(c => c.querySelector('bdi').textContent === focus.title);
       if (card) { $('dlg').close(); card.classList.add('new'); card.scrollIntoView({block:'center', behavior:'smooth'}); } }
     if (d.ok && Array.isArray(d.listings)) { pub = d.listings.filter(x => CATS[x.cat]).map(x => ({...x, fresh: true}));
-      if (focus && !focus.board) { cat = 'all'; $('area').value = 'כל הארץ'; $('q').value = ''; }
+      if (focus && !focus.board) { cat = 'all'; $('q').value = ''; }
       render(true);
       const mine = focus && !focus.board && [...document.querySelectorAll('#groups .row')].find(r => r.querySelector('bdi').textContent === focus.title);
       if (mine) { $('dlg').close(); mine.classList.add('in', 'new'); mine.scrollIntoView({block:'center', behavior:'smooth'}); } } }).catch(() => {});
