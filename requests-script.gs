@@ -57,7 +57,7 @@ function doPost(e) {
     // the leading ' keeps the date and the phone as plain text, so the 0 at the start of a phone survives
     var wk = boardDate(d.date);
     var b = [now(), "'" + wk, clean(d.name).slice(0, 40), "'" + phone, clean(d.area).slice(0, 40),
-      clean(d.group).slice(0, 60) /* the site sends "group · sector · age · status" here */, clean(d.want).slice(0, 250), k.join(' · '), clean(d.text).slice(0, 300), '', gender, clean(d.key).slice(0, 40), '']; // the browser's own key, so only that browser can delete or close the notice; last: x when it is closed
+      clean(d.group).slice(0, 60) /* the site sends "group · sector · age · status" here */, clean(d.want).slice(0, 250), k.join(' · '), clean(d.text).slice(0, 300), '', gender, clean(d.key).slice(0, 40), '', clean(d.prefs).slice(0, 150)]; // the browser's own key, so only that browser can delete or close the notice; then x when it is closed; last: whom the person is ready to meet, as the site sends it
     // one notice per phone per date: a second one replaces the first, so nobody shows twice
     var sh = SpreadsheetApp.openById(BOARD).getSheets()[0], local = function (t) { return String(t).replace(/^\+?972/, '0'); };
     var at = sh.getDataRange().getDisplayValues().findIndex(function (r) { return r[1] === wk && local(r[3]) === local(phone); });
@@ -96,10 +96,10 @@ function doGet(e) {
   var rows = SpreadsheetApp.openById(BOARD).getSheets()[0].getDataRange().getDisplayValues().slice(1)
     .filter(function (r) { return /^\d{4}-\d{2}-\d{2}$/.test(r[1]) && r[1] >= t && r[2] && !String(r[9]).trim(); })
     .map(function (r) { var closed = !!String(r[12] || '').trim(); // a closed notice is sent without its phone
-      return {date: r[1], name: r[2], phone: closed ? '' : r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: r[8], gender: r[10] || '', mine: key.length >= 16 && r[11] === key, closed: closed}; });
+      return {date: r[1], name: r[2], phone: closed ? '' : r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: r[8], gender: r[10] || '', mine: key.length >= 16 && r[11] === key, closed: closed, prefs: r[13] || ''}; });
   var list = listings().getDataRange().getDisplayValues().slice(1)
     .filter(function (r) { return r[2] && !String(r[7]).trim() && r[8] === shabbat; })
     .map(function (r) { var host = r[1] === 'homes' || r[1] === 'special';
       return {cat: r[1], title: r[2], desc: r[3], area: r[4], link: r[5], phone: host ? r[6] : ''}; });
-  return out({ok: true, v: 2, shabbat: shabbat, rows: rows, listings: list}); // v: 2 tells the site that this script keeps a date for each notice
+  return out({ok: true, v: 3, shabbat: shabbat, rows: rows, listings: list}); // v tells the site what this script keeps: 2 a date for each notice, 3 also the preferences
 }
