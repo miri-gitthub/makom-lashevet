@@ -294,7 +294,6 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
   <section class="block" id="board">
     <div class="bhead">
       <div>
-        <h2 class="hd"><svg class="ico hi" aria-hidden="true"><use href="#i-users"/></svg><span>מתארגנים ביחד ל<span id="shabbat"></span></span></h2>
         <p>כל הודעה נמחקת אחרי התאריך שלה</p>
       </div>
       </div>
@@ -720,7 +719,7 @@ function renderBoard(){
   $('b-which-t').hidden = bWho !== 'kids'; // the second row opens only under "with children"
   chips('b-which', [['', 'כל הילדים'], ['reg', 'ילדים', 'c-kids'], ['sp', 'ילד מיוחד', 'c-special']], bWhich, v => { bWhich = v; });
   // the two fields at the top: the date opens the list of dates, the hosting opens the kinds. Both filter the board, and the date is also where a new notice goes
-  $('shabbat').textContent = dayName(curDate) + ', ' + greg(curDate); $('add-t').textContent = 'להוסיף את עצמי ל' + dayName(curDate);
+  $('add-t').textContent = 'להוסיף את עצמי ל' + dayName(curDate);
   $('p-date-v').textContent = dayName(curDate); $('p-date-s').textContent = 'תאריך · ' + greg(curDate).replace(/^יום /, ''); $('p-kind-v').textContent = bSub || bWant || 'כל הסוגים';
   $('p-dates').replaceChildren(...(multi ? dates : dates.slice(0, 1)).map(k => { const c = notices.filter(n => n.date === k).length;
     return el('button', {type:'button', className: at(k).getDay() === 6 ? '' : 'chag', ariaPressed: String(k === curDate), onclick(){ curDate = k; show('p-kinds'); renderBoard(); }},
