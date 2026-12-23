@@ -773,7 +773,7 @@ function renderBoard(){
           onclick(){ curDate = k; showDates(); renderBoard(); }}, ...kids) : el('span', {className:'off'}, ...kids); })));
   const whoOk = n => !sWho.size || (sWho.has('alone') && (n.who === 'alone' || /גם וגם/.test(n.kids))) || (sWho.has('kids') && n.who !== 'alone' && (!sWhich.size || n.who === 'both' || sWhich.has(n.who === 'special' ? 'sp' : 'reg')));
   const day = notices.filter(n => n.date === curDate), mineW = selWants();
-  const shown = day.filter(n => (bGroup === 'הכול' || n.group === bGroup) && fits(n) && whoOk(n)
+  const shown = day.filter(n => n.mine /* my own notice always shows, whatever is marked */ || (bGroup === 'הכול' || n.group === bGroup) && fits(n) && whoOk(n)
     && (!mineW.length || n.want.split(', ').some(w => mineW.some(m => suits(m, w)))) && (!sAreas.size || n.area === 'כל הארץ' || n.area.split(', ').some(a => sAreas.has(a))));
   $('b-list').replaceChildren(...(member && shown.length ? [el('ul', {className:'cards'}, ...shown.map(n => {
     const wa = n.phone.replace(/\D/g, '').replace(/^0/, '972');
