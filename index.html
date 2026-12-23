@@ -316,10 +316,10 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       <section data-k="areas"><button type="button" class="rowh" aria-expanded="false"><span>אזור בארץ</span><b></b></button><div class="body" hidden><small>אפשר כמה</small><div class="seg" id="b-areas" role="group" aria-label="אזור בארץ"></div><button type="button" class="next">המשך</button></div></section>
       <section data-k="groups"><button type="button" class="rowh" aria-expanded="false"><span>נשים או גברים</span><b></b></button><div class="body" hidden><div class="seg" id="b-groups" role="group" aria-label="קבוצה"></div></div></section>
     </div>
-    <h3 class="step"><i>2</i>מי מתאים לי בתאריך הזה <small id="b-n"></small></h3>
-    <div id="b-list" aria-live="polite"></div>
-    <div class="join"><h3 class="step"><i>3</i>רוצה שגם ימצאו אותי?</h3><p id="join-t"></p><button type="button" class="btn primary add" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><b id="add-t"></b></button></div>
+    <div class="join"><h3 class="step"><i>2</i>מוסיפים את עצמי</h3><p id="join-t"></p><button type="button" class="btn primary add" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><b id="add-t"></b></button></div>
     <div id="b-form" hidden></div>
+    <h3 class="step"><i>3</i>מי מתאים לי בתאריך הזה <small id="b-n"></small></h3>
+    <div id="b-list" aria-live="polite"></div>
     <div class="only">האתר הוא לוח מידע בלבד. ההתארגנות והאירוח נעשים ישירות ביניכם ובאחריותכם.<details><summary>על רוח המקום</summary>מקום לשבת נועד לשבת של ביחד, מתוך כבוד הדדי לאורח החיים ולגבולות של כל אחד. בבית שומר שבת מכבדים את השבת. המיזם הוא לאירוח ולחברות. היכרויות יכולות לצמוח באופן טבעי, אך אינן מטרתו.</details></div>
   </section>
 
@@ -704,7 +704,7 @@ const SP = w => /מיוחד/.test(w);
 let myKey = ''; try { myKey = localStorage.getItem('mls-key') || crypto.randomUUID(); localStorage.setItem('mls-key', myKey); } catch(e){}
 let notices = [], bGroup = 'הכול';
 // what is marked on the page. The same marks filter the board and go into the notice when the person adds themself, so nothing is asked twice
-const sMain = new Set(), sSub = new Set(), sWho = new Set(), sWhich = new Set(), sAreas = new Set(); let nKids = '', cap = '', canPref = false; // cap: how many people a host can take; canPref: the script keeps the preferences (v 3)
+const sMain = new Set(), sSub = new Set(), sWho = new Set(), sWhich = new Set(), sAreas = new Set(); let nKids = '', cap = '', canPref = false, member = true; /* member: this browser has a notice of its own, so it sees the notices of others */ // cap: how many people a host can take; canPref: the script keeps the preferences (v 3)
 // own: what I am, one value each. pref: whom I am ready to meet, several each, empty = everyone. A notice shows only when each side fits what the other marked
 const DIMS = ['sector', 'age', 'status'], own = {sector:'', age:'', status:''}, pref = {sector:new Set(), age:new Set(), status:new Set()};
 const fits = n => n.mine || DIMS.every((d, i) => (!pref[d].size || pref[d].has(n[d])) && (!n.pref[i] || !n.pref[i].length || n.pref[i].includes(own[d])));
@@ -763,7 +763,7 @@ function renderBoard(){
   const day = notices.filter(n => n.date === curDate), mineW = selWants();
   const shown = day.filter(n => (bGroup === 'הכול' || n.group === bGroup) && fits(n) && whoOk(n)
     && (!mineW.length || n.want.split(', ').some(w => mineW.some(m => suits(m, w)))) && (!sAreas.size || n.area === 'כל הארץ' || n.area.split(', ').some(a => sAreas.has(a))));
-  $('b-list').replaceChildren(...(shown.length ? [el('ul', {className:'cards'}, ...shown.map(n => {
+  $('b-list').replaceChildren(...(member && shown.length ? [el('ul', {className:'cards'}, ...shown.map(n => {
     const wa = n.phone.replace(/\D/g, '').replace(/^0/, '972');
     const wants = n.want.split(', ').filter(Boolean).sort((a, b) => SP(b) - SP(a));
     const look = w => WANTS[w] || KIND_LOOK[kindOf(w)];
@@ -782,14 +782,15 @@ function renderBoard(){
   }))] : []));
   $('b-n').textContent = shown.length === 1 ? 'הודעה אחת' : shown.length ? shown.length + ' הודעות' : '';
   const mine = [selWants().join(', '), whoText(), own.sector, own.age, own.status, sAreas.size ? areaOut() : ''].filter(Boolean).join(' · ');
-  $('join-t').replaceChildren(...(mine ? ['הסימונים שלי למעלה יהפכו להודעה בלוח: ', el('b', {textContent: mine}), '. נשאר להוסיף שם וטלפון.'] : ['מסמנים למעלה מה מתאים לי. אחר כך לוחצים כאן, מוסיפים שם וטלפון, והסימונים הופכים להודעה בלוח.']));
-  if (!shown.length) $('b-list').append(el('p', {className:'empty', textContent: day.length ? 'אין הודעות שמתאימות לסימון הזה' : 'עוד אין הודעות לתאריך הזה. אפשר להיות הראשונים'}));
+  $('join-t').replaceChildren(...(mine ? ['הסימונים שלי למעלה יהפכו להודעה בלוח: ', el('b', {textContent: mine}), '. נשאר להוסיף שם וטלפון, ואז רואים מי מתאים.'] : ['מסמנים למעלה מה מתאים לי. אחר כך לוחצים כאן, מוסיפים שם וטלפון, והסימונים הופכים להודעה בלוח.']));
+  if (!member) $('b-list').append(el('p', {className:'empty', textContent: shown.length ? (shown.length === 1 ? 'יש הודעה אחת שמתאימה' : 'יש ' + shown.length + ' הודעות שמתאימות') + ' לסימונים שלך. כדי לראות אותן, הוסיפו את עצמכם בשלב 2' : 'עוד אין הודעות שמתאימות לסימונים שלך. הוסיפו את עצמכם בשלב 2 ותהיו הראשונים'}));
+  else if (!shown.length) $('b-list').append(el('p', {className:'empty', textContent: day.length ? 'אין הודעות שמתאימות לסימון הזה' : 'עוד אין הודעות לתאריך הזה. אפשר להיות הראשונים'}));
 }
 // the date field opens and closes the list of dates
 function showDates(){ $('p-dates').hidden = !$('p-dates').hidden; if (!$('p-dates').hidden) { calMonth = curDate.slice(0, 7); renderBoard(); } $('p-date').setAttribute('aria-expanded', !$('p-dates').hidden); }
 $('p-date').onclick = showDates;
 function loadBoard(focus){ // focus: the title of a listing that was just published; the page closes the form and goes to it
-  if (SAVE_URL) fetch(SAVE_URL + '?key=' + myKey, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { multi = d.v >= 2; canPref = d.v >= 3; if (!dates.includes(curDate)) curDate = dates[0];
+  if (SAVE_URL) fetch(SAVE_URL + '?key=' + myKey, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { multi = d.v >= 2; canPref = d.v >= 3; member = d.member !== false; if (!dates.includes(curDate)) curDate = dates[0];
       notices = d.rows.map(n => { n = {...n, date: n.date || d.shabbat, phone: n.phone || ''}; /* a script from before the dates sends only the coming Shabbat */ const [group, sector = '', age = '', status = '', count = ''] = String(n.group).split(' · '); const pf = String(n.prefs || '').split('|'); return {...n, group, sector, age, status, count, who: whoOf(n), pref: [0, 1, 2].map(i => (pf[i] || '').split(',').filter(Boolean)).concat(pf[3] || '')}; });
       if (focus && focus.board) { bGroup = 'הכול'; for (const x of [sMain, sSub, sWho, sWhich, sAreas]) x.clear(); nKids = cap = ''; for (const d of DIMS) { own[d] = ''; pref[d].clear(); } } // the marks are cleared so the new notice shows
       renderBoard();

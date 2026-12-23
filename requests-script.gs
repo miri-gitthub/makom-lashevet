@@ -95,10 +95,10 @@ function doGet(e) {
   var shabbat = comingShabbat(), t = today();
   var live = SpreadsheetApp.openById(BOARD).getSheets()[0].getDataRange().getDisplayValues().slice(1)
     .filter(function (r) { return /^\d{4}-\d{2}-\d{2}$/.test(r[1]) && r[1] >= t && r[2] && !String(r[9]).trim(); });
-  // phones are sent only to a browser that has a notice of its own on the board
+  // names, phones and notes are sent only to a browser that has a notice of its own on the board; the others get what the site needs to count who fits
   var member = key.length >= 16 && live.some(function (r) { return r[11] === key; });
   var rows = live.map(function (r) { var closed = !!String(r[12] || '').trim(); // a closed notice is sent without its phone
-      return {date: r[1], name: r[2], phone: closed || !member ? '' : r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: r[8], gender: r[10] || '', mine: key.length >= 16 && r[11] === key, closed: closed, prefs: r[13] || ''}; });
+      return {date: r[1], name: member ? r[2] : '', phone: closed || !member ? '' : r[3], area: r[4], group: r[5], want: r[6], kids: r[7], text: member ? r[8] : '', gender: r[10] || '', mine: key.length >= 16 && r[11] === key, closed: closed, prefs: r[13] || ''}; });
   var list = listings().getDataRange().getDisplayValues().slice(1)
     .filter(function (r) { return r[2] && !String(r[7]).trim() && r[8] === shabbat; })
     .map(function (r) { var host = r[1] === 'homes' || r[1] === 'special';
