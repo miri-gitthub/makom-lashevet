@@ -718,7 +718,8 @@ $('f-copy').onclick = async e => {
 // the gender is sent at the start of the kids field ("אישה · עם ילדים"); the script stores it in its own column and returns it as gender. Rows from before that keep it inside kids
 const SP = w => /מיוחד/.test(w);
 // a random key kept in this browser marks the notices posted from it, so their owner can delete them
-let myKey = ''; try { myKey = localStorage.getItem('mls-key') || crypto.randomUUID(); localStorage.setItem('mls-key', myKey); } catch(e){}
+if (!AbortSignal.timeout) AbortSignal.timeout = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; }; // older Safari has neither this nor randomUUID
+let myKey = ''; try { myKey = localStorage.getItem('mls-key') || (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); localStorage.setItem('mls-key', myKey); } catch(e){}
 let notices = [], bGroup = 'הכול';
 // what is marked on the page. The same marks filter the board and go into the notice when the person adds themself, so nothing is asked twice
 const sMain = new Set(), sSub = new Set(), sWho = new Set(), sWhich = new Set(), sAreas = new Set(); let nKids = '', cap = '', canPref = false, member = true; /* member: this browser has a notice of its own, so it sees the notices of others */ // cap: how many people a host can take; canPref: the script keeps the preferences (v 3)
