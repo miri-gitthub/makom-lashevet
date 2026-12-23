@@ -287,6 +287,8 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #sel .seg button[aria-pressed="true"]{background:#fff;color:var(--text);border:1.5px solid var(--text);box-shadow:none;font-weight:600}#sel .seg button[aria-pressed="true"]::before{content:'✓'}
 #b-form #f-consent-l{font-weight:600;padding:12px;border:1.5px solid var(--text);border-radius:12px;background:#fff}#b-form #f-consent{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--text)}
 #b-mine{margin:10px 0}#b-edit{margin-bottom:6px;background:#1d1a17;color:#fff;border:0;border-radius:999px;padding:0 22px}
+/* each kind of detail on a notice has its own colour */
+.card h4 .tag.k1{background:#dde9f7;color:#1f3d66}.card h4 .tag.k2{background:#dcebd3;color:#2f4a1c}.card h4 .tag.k3{background:#f8ddd6;color:#6b2a1c}.card h4 .tag.k4{background:#e9e1f5;color:#4a2a78}.card h4 .tag.k5{background:#fff0c2;color:#5a4300}.card h4 .tag.k6{background:#d5eeea;color:#14504a}.card h4 .tag.k7{background:#ece8e0;color:#4a4438}.card h4 .tag.k8{background:#f7dcea;color:#6d1f4a}.card h4 .tag.k9{background:#fff;color:#1e1b16}.card h4 .tag.k9{border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -805,7 +807,7 @@ function renderBoard(){
         if (!(await r.json()).ok) throw 0; loadBoard(); }
       catch(err){ e.target.disabled = false; e.target.textContent = 'לא הצליח, שוב'; } };
     return el('li', {className:'card ' + (GROUPS[n.group] || '') + (wants.some(SP) ? ' special' : '') + (n.closed ? ' closed' : '') + (n.mine ? ' mine' : '')},
-      el('h4', {}, el('bdi', {textContent: n.name}), ...[n.closed && 'נסגר, לא לפנות', n.sector, n.age && 'גיל ' + n.age, n.status, n.gender, n.who === 'alone' ? 'לבד' : n.count || (n.who === 'special' ? '' : 'עם ילדים'), n.group && 'קבוצה: ' + n.group, n.area, n.pref[3] && 'מקום ל-' + n.pref[3] + ' אנשים', n.mine && [...n.pref.slice(0, 3), n.pref[4]].some(x => x.length) && 'מתאים לי: ' + [...n.pref[4].map(w => w === 'alone' ? 'לבד' : 'עם ילדים'), ...n.pref.slice(0, 3).flat()].join(', ')].filter(Boolean).map(t => el('span', {className:'tag', textContent: t}))),
+      el('h4', {}, el('bdi', {textContent: n.name}), ...[n.closed && 'נסגר, לא לפנות', n.sector, n.age && 'גיל ' + n.age, n.status, n.gender, n.who === 'alone' ? 'לבד' : n.count || (n.who === 'special' ? '' : 'עם ילדים'), n.group && 'קבוצה: ' + n.group, n.area, n.pref[3] && 'מקום ל-' + n.pref[3] + ' אנשים', n.mine && [...n.pref.slice(0, 3), n.pref[4]].some(x => x.length) && 'מתאים לי: ' + [...n.pref[4].map(w => w === 'alone' ? 'לבד' : 'עם ילדים'), ...n.pref.slice(0, 3).flat()].join(', ')].map((t, i) => t && el('span', {className:'tag k' + i, textContent: t})).filter(Boolean)), // k1..k9: one colour per kind of detail
       wants.length ? el('p', {className:'wants'}, ...wants.map(w => el('span', {className:(SP(w) ? 'spec ' : 'tag ') + look(w)[0]}, icon(look(w)[1]), w))) : '', n.text ? el('p', {textContent: n.text}) : '',
       el('div', {className:'acts-cell'}, ...(n.closed ? [] : !n.phone ? [el('button', {type:'button', className:'go', textContent:'כדי לראות טלפון, הוסיפו את עצמכם', onclick(){ document.querySelector('.join .add').click(); }})] /* the script sends phones only to those who added themselves */ : [el('a', {className:'go', href:'tel:' + n.phone, dir:'ltr', textContent: n.phone}),
         el('a', {className:'go', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener'}, 'וואטסאפ', icon('wa'))]),
