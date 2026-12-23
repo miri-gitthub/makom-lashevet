@@ -730,6 +730,13 @@ const SETS = () => ({main:sMain, sub:sSub, who:sWho, which:sWhich, areas:sAreas,
 function keep(){ try { localStorage.setItem('mls-me', JSON.stringify({name:$('f-name').value, phone:$('f-contact').value, nKids, cap, bGroup, own, sets:Object.fromEntries(Object.entries(SETS()).map(([k, v]) => [k, [...v]]))})); } catch(e){} }
 function recall(){ try { const m = JSON.parse(localStorage.getItem('mls-me')); if (!m) return; $('f-name').value = m.name || ''; $('f-contact').value = m.phone || ''; nKids = m.nKids || ''; cap = m.cap || ''; bGroup = m.bGroup || 'הכול'; Object.assign(own, m.own);
   for (const [k, v] of Object.entries(SETS())) { v.clear(); for (const x of m.sets[k] || []) v.add(x); } openRow = ''; } catch(e){} }
+// nothing remembered on this device yet, but my notice is on the board (added before the memory existed, or the memory was wiped): fill my details from it
+function fromNotice(){ const n = notices.find(n => n.mine && n.date === curDate) || notices.find(n => n.mine); try { if (!n || localStorage.getItem('mls-me')) return; } catch(e){ return; }
+  $('f-name').value = n.name; $('f-contact').value = n.phone; Object.assign(own, {gender:n.gender || '', sector:n.sector, age:n.age, status:n.status}); bGroup = GROUPS[n.group] ? n.group : 'הכול';
+  for (const w of String(n.want).split(', ')) { const m = w.split(': ')[0]; if (KINDS[m]) { sMain.add(m); if (w !== m) sSub.add(w); } }
+  if (n.who === 'alone' || /גם וגם/.test(n.kids)) sWho.add('alone'); if (n.who !== 'alone') { sWho.add('kids'); if (n.who !== 'special') sWhich.add('reg'); if (n.who !== 'kids') sWhich.add('sp'); nKids = parseInt(n.count) ? n.count.split(' ')[0] : ''; }
+  if (n.area && n.area !== 'כל הארץ') for (const x of n.area.split(', ')) sAreas.add(x);
+  DIMS.forEach((d, i) => n.pref[i].forEach(x => pref[d].add(x))); cap = n.pref[3]; n.pref[4].forEach(x => prefWho.add(x)); openRow = ''; keep(); }
 const fits = n => n.mine || DIMS.every((d, i) => (!pref[d].size || pref[d].has(n[d])) && (!n.pref[i] || !n.pref[i].length || n.pref[i].includes(own[d])))
   && (!prefWho.size || comes(n).some(w => prefWho.has(w))) && (!n.pref[4].length || !sWho.size || n.pref[4].some(w => sWho.has(w)));
 // sMain: kinds of hosting, sSub: "kind: option", sWho: alone | kids, sWhich: reg | sp
@@ -817,7 +824,7 @@ $('p-date').onclick = showDates;
 function loadBoard(focus){ // focus: the title of a listing that was just published; the page closes the form and goes to it
   if (SAVE_URL) fetch(SAVE_URL + '?key=' + myKey, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { multi = d.v >= 2; canPref = d.v >= 3; member = d.member !== false; if (!dates.includes(curDate)) curDate = dates[0];
       notices = d.rows.map(n => { n = {...n, date: n.date || d.shabbat, phone: n.phone || ''}; /* a script from before the dates sends only the coming Shabbat */ const [group, sector = '', age = '', status = '', count = ''] = String(n.group).split(' · '); const pf = String(n.prefs || '').split('|'); return {...n, group, sector, age, status, count, who: whoOf(n), pref: [0, 1, 2].map(i => (pf[i] || '').split(',').filter(Boolean)).concat(pf[3] || '', [(pf[4] || '').split(',').filter(Boolean)])}; });
-      renderBoard();
+      fromNotice(); renderBoard();
       const card = focus && focus.board && [...document.querySelectorAll('#b-list .card')].reverse().find(c => c.querySelector('bdi').textContent === focus.title);
       if (card) { $('dlg').close(); card.classList.add('new'); card.scrollIntoView({block:'center', behavior:'smooth'}); } }
     if (d.ok && Array.isArray(d.listings)) { pub = d.listings.filter(x => CATS[x.cat]).map(x => ({...x, fresh: true}));
