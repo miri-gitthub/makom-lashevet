@@ -716,7 +716,7 @@ function renderBoard(){
     textContent: g, onclick(){ bGroup = g; renderBoard(); }})));
   // a row of marks; several can be on at once
   const marks = (box, list, set, after) => box.replaceChildren(...list.map(([v, t]) => el('button', {type:'button', ariaPressed: String(set.has(v)), textContent: t, onclick(){ set.has(v) ? set.delete(v) : set.add(v); if (after) after(v); renderBoard(); }})));
-  $('p-date-v').replaceChildren(dayName(curDate), el('span', {textContent: span(curDate)})); $('add-t').textContent = 'להוסיף את עצמי ל' + (at(curDate).getDay() === 6 ? 'שבת הזאת' : 'חג הזה');
+  $('p-date-v').replaceChildren(dayName(curDate), el('span', {textContent: span(curDate)})); $('add-t').textContent = 'להוסיף את עצמי ל' + dayName(curDate);
   marks($('b-wants'), Object.keys(KINDS).map(k => [k, k]), sMain, k => { if (!sMain.has(k)) KINDS[k].forEach(v => sSub.delete(k + ': ' + v)); });
   $('b-subs').replaceChildren(...[...sMain].map(k => { const row = el('div', {className:'seg'}); marks(row, KINDS[k].map(v => [k + ': ' + v, v]), sSub); return el('div', {className:'sub'}, el('small', {textContent: k + ':'}), row); }));
   marks($('b-who'), [['alone', 'לבד'], ['kids', 'עם ילדים']], sWho, () => { if (!sWho.has('kids')) { sWhich.clear(); nKids = ''; } });
