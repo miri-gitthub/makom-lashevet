@@ -159,7 +159,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .cal .day{position:relative;border:1.5px solid #8a5200;background:#fff3d6;color:var(--text);cursor:pointer}.cal .day b{font-weight:700}.cal .day.chag{background:#ede4f7;border-color:#6a3fa0}
 .cal .day[aria-pressed="true"]{background:var(--amber);border:2.5px solid #000}.cal .day.has::after{content:"";position:absolute;bottom:3px;inset-inline-end:4px;width:7px;height:7px;border-radius:50%;background:#1d1a17}
 .step{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:16px 0 8px;font-size:18px}.step i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--text);color:var(--bg);font-size:15px;flex:none}.step small{font-weight:400;font-size:13px;color:var(--sec)}
-.join{margin:16px 0;padding:14px;border:2px dashed var(--amber-ink);border-radius:14px;background:#fff7e6}.join .step{margin-top:0}.join p{margin:0 0 10px;font-size:15px}.join .add{width:100%;height:auto;min-height:48px;padding:8px 14px;border:2.5px solid #000;box-shadow:0 3px 0 #000}.join .add .ico{width:20px;height:20px;flex:none}
+.join{margin:16px 0;padding:14px;border:2px dashed var(--amber-ink);border-radius:14px;background:#fff7e6}.join .step{margin:0}.join p{margin:10px 0 0;font-size:15px}.join .add b{font-weight:600;text-align:start}.join .add b span{display:block;font-size:20px;font-weight:700}.join .add{width:100%;height:auto;min-height:48px;padding:8px 14px;border:2.5px solid #000;box-shadow:0 3px 0 #000}.join .add .ico{width:20px;height:20px;flex:none}
 .sel{margin-bottom:12px;border:2px solid #000;border-radius:14px;overflow:hidden;background:var(--card)}.sel section+section{border-top:1px solid var(--line)}.sel section[hidden]{display:none}
 .rowh{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:0;background:none;font:inherit;color:var(--sec);font-size:14px;cursor:pointer;text-align:start}.rowh i{font-style:normal}.rowh b{font-weight:600;font-size:15px;color:var(--text);text-align:end}.rowh b::after{content:' ▾';color:var(--amber-ink)}.rowh[aria-expanded="true"]{background:#fff8e8}.rowh[aria-expanded="true"] b::after{content:' ▴'}.rowh.todo b{color:var(--amber-ink)}
 .sel .body{display:grid;gap:6px;justify-items:start;padding:4px 12px 12px;background:#fff8e8}.sel .body[hidden]{display:none}.sel .body>small{font-size:13px;color:var(--sec)}.sel .next{justify-self:end;padding:6px 16px;border:2px solid #000;border-radius:999px;background:var(--amber);font:inherit;font-weight:600;cursor:pointer}
@@ -316,7 +316,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       <section data-k="areas"><button type="button" class="rowh" aria-expanded="false"><span>אזור בארץ</span><b></b></button><div class="body" hidden><small>אפשר כמה</small><div class="seg" id="b-areas" role="group" aria-label="אזור בארץ"></div><button type="button" class="next">המשך</button></div></section>
       <section data-k="groups"><button type="button" class="rowh" aria-expanded="false"><span>נשים או גברים</span><b></b></button><div class="body" hidden><div class="seg" id="b-groups" role="group" aria-label="קבוצה"></div></div></section>
     </div>
-    <div class="join"><h3 class="step"><i>2</i>מוסיפים את עצמי</h3><p id="join-t"></p><button type="button" class="btn primary add" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><b id="add-t"></b></button></div>
+    <div class="join"><button type="button" class="btn primary add step" data-form="board"><i>2</i><b id="add-t"></b></button><p id="join-t"></p></div>
     <div id="b-form" hidden></div>
     <h3 class="step"><i>3</i>מי מתאים לי בתאריך הזה <small id="b-n"></small></h3>
     <div id="b-list" aria-live="polite"></div>
@@ -601,7 +601,7 @@ const FORMS = {
   help:{t:'צור קשר', l:'מה אתם מחפשים: מתי, עם ילדים או בלי, אופי השבת'},
   contact:{t:'פנייה לגבי אירוח', l:'מתי, כמה אתם, ומה חשוב שנדע'},
   // the board form asks in order: who comes (alone or with children, and then which children), what they want, details
-  board:{t:'להוסיף את עצמי לשבת', l:'עוד פרטים בשורה: איפה, מה מביאים, מה חשוב לכם', board:true}
+  board:{t:'הפרטים שלי', l:'עוד פרטים בשורה: איפה, מה מביאים, מה חשוב לכם', board:true}
 };
 // who comes, as one of: alone, kids, special, both. Stored without a new column: the kids field says with or without children, and the old marker in "want" says there is a special child
 const whoOf = n => { const sp = /מיוחד/.test(n.want + n.kids), reg = /עם ילדים|גם וגם/.test(n.kids); return sp ? (reg ? 'both' : 'special') : reg ? 'kids' : 'alone'; };
@@ -733,7 +733,7 @@ function renderBoard(){
     textContent: g, onclick(){ bGroup = g; renderBoard(); }})));
   // a row of marks; several can be on at once
   const marks = (box, list, set, after) => box.replaceChildren(...list.map(([v, t]) => el('button', {type:'button', ariaPressed: String(set.has(v)), textContent: t, onclick(){ set.has(v) ? set.delete(v) : set.add(v); if (after) after(v); renderBoard(); }})));
-  $('p-date-v').replaceChildren(dayName(curDate), el('span', {textContent: span(curDate)})); $('add-t').textContent = 'להוסיף את עצמי ל' + dayName(curDate);
+  $('p-date-v').replaceChildren(dayName(curDate), el('span', {textContent: span(curDate)})); $('add-t').replaceChildren('להוסיף את עצמי ', el('span', {textContent: 'ל' + dayName(curDate)}));
   marks($('b-wants'), Object.keys(KINDS).map(k => [k, k]), sMain, k => { if (!sMain.has(k)) KINDS[k].forEach(v => sSub.delete(k + ': ' + v)); });
   $('b-subs').replaceChildren(...[...sMain].map(k => { const row = el('div', {className:'seg'}); marks(row, KINDS[k].map(v => [k + ': ' + v, v]), sSub); return el('div', {className:'sub'}, el('small', {textContent: k + ':'}), row); }));
   marks($('b-who'), [['alone', 'לבד'], ['kids', 'עם ילדים']], sWho, () => { if (!sWho.has('kids')) { sWhich.clear(); nKids = ''; } });
