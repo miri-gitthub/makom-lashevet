@@ -695,11 +695,12 @@ $('f-send').onclick = async () => {
         subject, name:$('f-name').value.trim() || title, contact:$('f-contact').value.trim(), area:$('f-area').value, fits, text, website:$('f-web').value})});
     const res = r.ok ? await r.json() : {};
     if (!res.ok) throw 0;
+    if (board) keep(); // my details are remembered on this device, before the form is cleared
     for (const id of ['f-name','f-contact','f-text','f-atitle','f-alink']) $(id).value = '';
     $('f-fit').querySelectorAll('input').forEach(i => { i.checked = false; });
     $('f-consent').checked = false; $('f-send').hidden = true;
     st.textContent = board ? 'ההודעה פורסמה בלוח' : res.published ? 'פורסם באתר לשבת הקרובה' : 'הפנייה התקבלה. מימי תחזור אליכם';
-    if (board || res.published) { $('dlg').close(); if (board) openForm('board', null, true); /* ready for another date */ loadBoard({board, title}); } // closes at once; the page then scrolls to the new notice when the board reloads
+    if (board || res.published) { $('dlg').close(); if (board) { openForm('board', null, true); recall(); } /* filled in again, ready for an update or another date */ loadBoard({board, title}); } // closes at once; the page then scrolls to the new notice when the board reloads
   } catch(e) {
     $('f-send').disabled = false; $('f-wa').hidden = $('f-copy').hidden = board; st.className = 'note err';
     // inside Claude's viewer the browser blocks requests to other sites, so saving can only work on the real site
@@ -723,6 +724,11 @@ const sMain = new Set(), sSub = new Set(), sWho = new Set(), sWhich = new Set(),
 // own: what I am, one value each. pref: whom I am ready to meet, several each, empty = everyone. A notice shows only when each side fits what the other marked
 const DIMS = ['sector', 'age', 'status'], own = {sector:'', age:'', status:'', gender:''}, pref = {sector:new Set(), age:new Set(), status:new Set()}, prefWho = new Set(); // prefWho: alone | kids, who I am ready to meet
 const comes = n => n.who === 'alone' ? ['alone'] : /גם וגם/.test(n.kids) ? ['alone', 'kids'] : ['kids'];
+// my details and marks are kept on this device, so the next visit or another date starts filled in
+const SETS = () => ({main:sMain, sub:sSub, who:sWho, which:sWhich, areas:sAreas, prefWho, pSector:pref.sector, pAge:pref.age, pStatus:pref.status});
+function keep(){ try { localStorage.setItem('mls-me', JSON.stringify({name:$('f-name').value, phone:$('f-contact').value, nKids, cap, bGroup, own, sets:Object.fromEntries(Object.entries(SETS()).map(([k, v]) => [k, [...v]]))})); } catch(e){} }
+function recall(){ try { const m = JSON.parse(localStorage.getItem('mls-me')); if (!m) return; $('f-name').value = m.name || ''; $('f-contact').value = m.phone || ''; $('f-consent').checked = true; nKids = m.nKids || ''; cap = m.cap || ''; bGroup = m.bGroup || 'הכול'; Object.assign(own, m.own);
+  for (const [k, v] of Object.entries(SETS())) { v.clear(); for (const x of m.sets[k] || []) v.add(x); } openRow = ''; } catch(e){} }
 const fits = n => n.mine || DIMS.every((d, i) => (!pref[d].size || pref[d].has(n[d])) && (!n.pref[i] || !n.pref[i].length || n.pref[i].includes(own[d])))
   && (!prefWho.size || comes(n).some(w => prefWho.has(w))) && (!n.pref[4].length || !sWho.size || n.pref[4].some(w => sWho.has(w)));
 // sMain: kinds of hosting, sSub: "kind: option", sWho: alone | kids, sWhich: reg | sp
@@ -797,10 +803,10 @@ function renderBoard(){
       n.mine ? el('button', {type:'button', className:'del', textContent:'מחק', title:'מחיקת ההודעה שלי', onclick(e){ if (confirm('למחוק את ההודעה שלך מהלוח?')) mine('boardDelete')(e); }}) : ''));
   }))] : []));
   $('b-n').textContent = shown.length === 1 ? 'הודעה אחת' : shown.length ? shown.length + ' הודעות' : '';
-  const has = notices.some(n => n.mine && n.date === curDate); $('b-form').hidden = !isBoard || has;
-  const slot = $('f-text').parentNode; if (isBoard && !has) { if ($('sel').nextSibling !== slot) slot.before($('sel')); } else if ($('sel').parentNode !== $('b-form').parentNode) $('b-form').after($('sel')); // the marks sit inside the form, between my name and the notes; when the form is away they stay on the page as a filter // one notice per date: the form gives way once mine is on the board
+  const has = notices.some(n => n.mine && n.date === curDate); $('b-form').hidden = !isBoard; if (isBoard) $('f-send').textContent = has ? 'עדכון ההודעה שלי' : 'אישור והוספה ללוח';
+  const slot = $('f-text').parentNode; if (isBoard) { if ($('sel').nextSibling !== slot) slot.before($('sel')); } else if ($('sel').parentNode !== $('b-form').parentNode) $('b-form').after($('sel')); // the marks sit inside the form, between my name and the notes; when the form is away they stay on the page as a filter // one notice per date: the form gives way once mine is on the board
   const mine = [selWants().join(', '), whoText(), own.sector, own.age, own.status, sAreas.size ? areaOut() : ''].filter(Boolean).join(' · ');
-  $('join-t').textContent = has ? 'ההודעה שלי כבר בלוח לתאריך הזה. בשלב 2 אפשר לסמן שסגרתי, או למחוק אותה. הסימונים כאן ממשיכים לסנן את הרשימה.' : 'ממלאים שם וטלפון, מסמנים מי אני ומי מתאים לי, ומאשרים. אחר כך רואים מי מתאים.';
+  $('join-t').textContent = has ? 'ההודעה שלי כבר בלוח לתאריך הזה. שינוי בסימונים מסנן את הרשימה מיד. כדי שגם ההודעה תשתנה, לוחצים "עדכון ההודעה שלי".' : 'ממלאים שם וטלפון, מסמנים מי אני ומי מתאים לי, ומאשרים. אחר כך רואים מי מתאים. הפרטים נשמרים במכשיר הזה לפעם הבאה.';
   if (!member) $('b-list').append(el('p', {className:'empty', textContent: shown.length ? (shown.length === 1 ? 'יש הודעה אחת שמתאימה' : 'יש ' + shown.length + ' הודעות שמתאימות') + ' לסימונים שלך. כדי לראות אותן, הוסיפו את עצמכם בשלב 1' : 'עוד אין הודעות שמתאימות לסימונים שלך. הוסיפו את עצמכם בשלב 1 ותהיו הראשונים'}));
   else if (!shown.length) $('b-list').append(el('p', {className:'empty', textContent: day.length ? 'אין הודעות שמתאימות לסימון הזה' : 'עוד אין הודעות לתאריך הזה. אפשר להיות הראשונים'}));
 }
@@ -810,7 +816,6 @@ $('p-date').onclick = showDates;
 function loadBoard(focus){ // focus: the title of a listing that was just published; the page closes the form and goes to it
   if (SAVE_URL) fetch(SAVE_URL + '?key=' + myKey, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { multi = d.v >= 2; canPref = d.v >= 3; member = d.member !== false; if (!dates.includes(curDate)) curDate = dates[0];
       notices = d.rows.map(n => { n = {...n, date: n.date || d.shabbat, phone: n.phone || ''}; /* a script from before the dates sends only the coming Shabbat */ const [group, sector = '', age = '', status = '', count = ''] = String(n.group).split(' · '); const pf = String(n.prefs || '').split('|'); return {...n, group, sector, age, status, count, who: whoOf(n), pref: [0, 1, 2].map(i => (pf[i] || '').split(',').filter(Boolean)).concat(pf[3] || '', [(pf[4] || '').split(',').filter(Boolean)])}; });
-      if (focus && focus.board) { bGroup = 'הכול'; for (const x of [sMain, sSub, sWho, sWhich, sAreas]) x.clear(); nKids = cap = own.gender = ''; prefWho.clear(); for (const d of DIMS) { own[d] = ''; pref[d].clear(); } } // the marks are cleared so the new notice shows
       renderBoard();
       const card = focus && focus.board && [...document.querySelectorAll('#b-list .card')].reverse().find(c => c.querySelector('bdi').textContent === focus.title);
       if (card) { $('dlg').close(); card.classList.add('new'); card.scrollIntoView({block:'center', behavior:'smooth'}); } }
@@ -820,7 +825,7 @@ function loadBoard(focus){ // focus: the title of a listing that was just publis
       const mine = focus && !focus.board && [...document.querySelectorAll('#groups .row')].find(r => r.querySelector('bdi').textContent === focus.title);
       if (mine) { $('dlg').close(); mine.classList.add('in', 'new'); mine.scrollIntoView({block:'center', behavior:'smooth'}); } } }).catch(() => {});
 }
-renderBoard(); loadBoard(); openForm('board', null, true);
+recall(); renderBoard(); loadBoard(); openForm('board', null, true);
 
 document.querySelectorAll('[data-form]').forEach(b => b.onclick = () => openForm(b.dataset.form));
 
