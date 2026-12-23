@@ -526,7 +526,7 @@ const dayName = k => (at(k).getDay() === 6 && !/^שבת/.test(DATES[k]) ? 'שב�
 // the dates one can pick: from today to 8 weeks ahead. A Shabbat or a holiday stays until 21:00 of its own day
 // shortcut: fixed 21:00, not the real end of Shabbat (17:20 in winter), use sunset times if that matters
 function openDates(now){ const t = iso(new Date(now.getTime() + 3 * 3600e3)), end = iso(new Date(now.getTime() + 56 * 864e5)); return Object.keys(DATES).filter(k => k >= t && k <= end); }
-let dates = openDates(new Date()), curDate = dates[0], calMonth = curDate.slice(0, 7), multi = false; // calMonth: the month the calendar shows, as yyyy-MM; // multi: the script keeps a date for each notice (v 2); until then only the first date is offered
+let dates = openDates(new Date()), curDate = dates[0], calMonth = curDate.slice(0, 7), multi = true; // calMonth: the month the calendar shows, as yyyy-MM; // multi: the script keeps a date for each notice (v 2); until then only the first date is offered
 $('how').onclick = () => { $('vid').showModal(); $('vid').querySelector('video').play(); };
 $('vid-x').onclick = () => $('vid').close();
 $('vid').onclose = () => $('vid').querySelector('video').pause(); // also on Esc
