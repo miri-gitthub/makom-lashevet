@@ -148,7 +148,7 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 /* weekly board: people who want to get together this Shabbat */
 .bhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
 .bhead .pair{flex-wrap:nowrap;gap:8px}.bhead .btn,.addme .btn{padding:0 12px;font-size:15px;white-space:nowrap;border:2.5px solid #000;box-shadow:0 3px 0 #000}.c-kids{--c:#8a5a00;--ct:#fbeecb}
-.pick{display:grid;grid-template-columns:1fr 1fr;border:2.5px solid #000;border-radius:14px;overflow:hidden;background:var(--amber);box-shadow:0 3px 0 #000;margin-bottom:12px}
+.pick{display:grid;grid-template-columns:1fr;border:2.5px solid #000;border-radius:14px;overflow:hidden;background:var(--amber);box-shadow:0 3px 0 #000;margin-bottom:12px}
 .pick button{display:grid;gap:2px;padding:10px 14px;border:0;background:var(--card);text-align:start;cursor:pointer;font:inherit;color:var(--text);min-width:0}.pick button+button{border-inline-start:2.5px solid #000}
 .pick small{font-size:13px;color:var(--sec)}.pick b{font-weight:600;font-size:16px}.pick b span{display:block;font-weight:500;font-size:14px}.pick button[aria-expanded="true"]{background:#fff8e8}.pick .add{background:var(--amber);grid-auto-flow:column;justify-content:center;align-items:center;gap:8px}.pick .add b{white-space:normal;text-align:center}.pick .add .ico{width:20px;height:20px}
 .dates{margin-bottom:12px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);max-width:560px}
@@ -158,6 +158,8 @@ h2.hd .hi{width:1.1em;height:1.1em;margin-top:.06em;color:var(--link)}
 .cal .off{color:#b9b3a8}.cal b{font-weight:500;font-size:14px}.cal em{grid-column:1/-1;font-style:normal;font-size:11px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cal .day{position:relative;border:1.5px solid #8a5200;background:#fff3d6;color:var(--text);cursor:pointer}.cal .day b{font-weight:700}.cal .day.chag{background:#ede4f7;border-color:#6a3fa0}
 .cal .day[aria-pressed="true"]{background:var(--amber);border:2.5px solid #000}.cal .day.has::after{content:"";position:absolute;bottom:3px;inset-inline-end:4px;width:7px;height:7px;border-radius:50%;background:#1d1a17}
+.step{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:16px 0 8px;font-size:18px}.step i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--text);color:var(--bg);font-size:15px;flex:none}.step small{font-weight:400;font-size:13px;color:var(--sec)}
+.join{margin:16px 0;padding:14px;border:2px dashed var(--amber-ink);border-radius:14px;background:#fff7e6}.join .step{margin-top:0}.join p{margin:0 0 10px;font-size:15px}.join .add{width:100%;height:auto;min-height:48px;padding:8px 14px;border:2.5px solid #000;box-shadow:0 3px 0 #000}.join .add .ico{width:20px;height:20px;flex:none}
 .sel{display:grid;gap:6px;margin-bottom:12px;justify-items:start}.sel .q{margin-top:6px}.sel .q small{font-weight:400;color:var(--sec);font-size:13px}
 .sel .sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border:1.5px dashed #8a5a00;border-radius:10px}.sel .sub small{font-size:13px;color:var(--sec)}#b-subs{display:grid;gap:6px;justify-items:start}#b-subs:empty{display:none}
 .sel .seg{--c:#8a5200;--ct:var(--card)}.sel .seg button{border:1.5px solid var(--line)}.sel .seg button[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink);border-color:#8a5200;font-weight:600}
@@ -301,8 +303,9 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 <main class="wrap">
   <section class="block" id="board">
     <p class="note">כל הודעה נמחקת אחרי התאריך שלה</p>
-    <div class="pick"><button type="button" id="p-date" aria-expanded="false" aria-controls="p-dates"><small>תאריך</small><b id="p-date-v"></b></button><button type="button" class="add" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><b id="add-t"></b></button></div>
+    <div class="pick"><button type="button" id="p-date" aria-expanded="false" aria-controls="p-dates"><small>תאריך</small><b id="p-date-v"></b></button></div>
     <div class="dates" id="p-dates" hidden></div>
+    <h3 class="step"><i>1</i>מסמנים מה מתאים לי <small>הרשימה מתעדכנת לבד, שום דבר לא מתפרסם</small></h3>
     <div class="sel">
       <p class="q">סוג אירוח <small>אפשר כמה</small></p><div class="seg" id="b-wants" role="group" aria-label="סוג אירוח"></div><div id="b-subs"></div>
       <p class="q">אני מגיע/ה:</p><div class="seg" id="b-who" role="group" aria-label="אני מגיע/ה"></div>
@@ -320,9 +323,11 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     </div>
     <details class="more"><summary>עוד סינון: נשים או גברים</summary>
     <div class="tools"><div class="seg" id="b-groups" role="group" aria-label="קבוצה"></div></div></details>
-    <div class="only">האתר הוא לוח מידע בלבד. ההתארגנות והאירוח נעשים ישירות ביניכם ובאחריותכם.<details><summary>על רוח המקום</summary>מקום לשבת נועד לשבת של ביחד, מתוך כבוד הדדי לאורח החיים ולגבולות של כל אחד. בבית שומר שבת מכבדים את השבת. המיזם הוא לאירוח ולחברות. היכרויות יכולות לצמוח באופן טבעי, אך אינן מטרתו.</details></div>
+    <h3 class="step"><i>2</i>מי מתאים לי בתאריך הזה <small id="b-n"></small></h3>
     <div id="b-list" aria-live="polite"></div>
+    <div class="join"><h3 class="step"><i>3</i>רוצה שגם ימצאו אותי?</h3><p id="join-t"></p><button type="button" class="btn primary add" data-form="board"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><b id="add-t"></b></button></div>
     <div id="b-form" hidden></div>
+    <div class="only">האתר הוא לוח מידע בלבד. ההתארגנות והאירוח נעשים ישירות ביניכם ובאחריותכם.<details><summary>על רוח המקום</summary>מקום לשבת נועד לשבת של ביחד, מתוך כבוד הדדי לאורח החיים ולגבולות של כל אחד. בבית שומר שבת מכבדים את השבת. המיזם הוא לאירוח ולחברות. היכרויות יכולות לצמוח באופן טבעי, אך אינן מטרתו.</details></div>
   </section>
 
   <section class="panel" id="list">
@@ -330,6 +335,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       <div class="when"><h2 class="hd"><svg class="ico hi flame" aria-hidden="true"><use href="#i-flame"/></svg><span>מידע כללי לשבתות</span></h2><span id="count" role="status"></span></div>
       <div class="tools">
         <div class="seg" id="chips" role="group" aria-label="סוג"></div>
+        <div class="seg c-groups" id="subchips" role="group" aria-label="סוג הקבוצה" hidden></div>
         <input class="field" id="q" type="search" placeholder="חיפוש" aria-label="חיפוש">
       </div>
     </div>
@@ -531,7 +537,7 @@ $('how').onclick = () => { $('vid').showModal(); $('vid').querySelector('video')
 $('vid-x').onclick = () => $('vid').close();
 $('vid').onclose = () => $('vid').querySelector('video').pause(); // also on Esc
 
-let base = BASE, extra = [], pub = [], cat = 'all', db = null, owner = false;
+let base = BASE, extra = [], pub = [], cat = 'all', plat = '', db = null, owner = false;
 try { cat = localStorage.getItem('mls-cat') || 'all'; } catch(e){}
 
 for (const s of [$('f-area'), $('a-area')]) for (const a of AREAS) s.append(el('option', {textContent: a, value: a}));
@@ -557,7 +563,12 @@ function render(quiet){
   if (!used.includes(cat)) cat = 'all';
   $('chips').replaceChildren(...used.map(k => el('button', {type:'button', className:'c-' + k, ariaPressed: String(k === cat),
     onclick(){ cat = k; try { localStorage.setItem('mls-cat', k); } catch(e){} render(); }}, icon(k === 'all' ? 'chair' : CAT_ICON[k]), k === 'all' ? 'הכול' : CATS[k])));
-  const shown = all.filter(x => (cat === 'all' || x.cat === cat)
+  // under "groups" a second row splits them by where the group lives, told from its link
+  const PLATS = {wa:'קבוצות וואטסאפ', fb:'קבוצות פייסבוק', ig:'אינסטגרם', web:'אתרים'}, platOf = x => { const l = String(x.link || ''); return l.includes('chat.whatsapp.com') ? 'wa' : l.includes('facebook.com') ? 'fb' : l.includes('instagram.com') ? 'ig' : 'web'; };
+  const have = Object.keys(PLATS).filter(k => all.some(x => x.cat === 'groups' && platOf(x) === k)); if (cat !== 'groups' || !have.includes(plat)) plat = '';
+  $('subchips').hidden = cat !== 'groups';
+  $('subchips').replaceChildren(...['', ...have].map(k => el('button', {type:'button', ariaPressed: String(k === plat), textContent: k ? PLATS[k] : 'כל הקבוצות', onclick(){ plat = k; render(); }})));
+  const shown = all.filter(x => (cat === 'all' || x.cat === cat) && (!plat || platOf(x) === plat)
     && (!q || [x.title, x.desc, x.area, x.when, CATS[x.cat]].join(' ').includes(q)));
   $('count').textContent = shown.length + ' מתוך ' + all.length + ' אפשרויות';
   const groups = Object.keys(CATS).map(k => [k, shown.filter(x => x.cat === k).sort((a, b) => !!b.top - !!a.top || !!b.fresh - !!a.fresh)]).filter(p => p[1].length);
@@ -763,6 +774,9 @@ function renderBoard(){
       n.mine && multi ? el('button', {type:'button', className:'go shut', textContent: n.closed ? 'לפתוח מחדש' : 'סגרתי, לא לפנות', onclick: mine('boardClose', {closed: !n.closed})}) : '',
       n.mine ? el('button', {type:'button', className:'del', textContent:'מחק', title:'מחיקת ההודעה שלי', onclick(e){ if (confirm('למחוק את ההודעה שלך מהלוח?')) mine('boardDelete')(e); }}) : ''));
   }))] : []));
+  $('b-n').textContent = shown.length === 1 ? 'הודעה אחת' : shown.length ? shown.length + ' הודעות' : '';
+  const mine = [selWants().join(', '), [...sWho].map(w => w === 'alone' ? 'לבד' : 'עם ' + (nKids ? nKids + ' ' : '') + 'ילדים').join(' וגם '), own.sector, own.age, own.status, sAreas.size ? areaOut() : ''].filter(Boolean).join(' · ');
+  $('join-t').replaceChildren(...(mine ? ['הסימונים שלי למעלה יהפכו להודעה בלוח: ', el('b', {textContent: mine}), '. נשאר להוסיף שם וטלפון.'] : ['מסמנים למעלה מה מתאים לי. אחר כך לוחצים כאן, מוסיפים שם וטלפון, והסימונים הופכים להודעה בלוח.']));
   if (!shown.length) $('b-list').append(el('p', {className:'empty', textContent: day.length ? 'אין הודעות שמתאימות לסימון הזה' : 'עוד אין הודעות לתאריך הזה. אפשר להיות הראשונים'}));
 }
 // the date field opens and closes the list of dates
