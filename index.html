@@ -282,6 +282,9 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 .join{border:1.5px solid var(--line);background:var(--card);border-radius:14px}.card.new{outline:2px solid var(--amber);outline-offset:2px}.card.special{border-width:1.5px}
 .only{border:1px solid var(--line)}
 .join .step{flex-wrap:nowrap;align-items:flex-start}#add-t{line-height:1.5}#b-form form{padding:0}
+/* marks: clean white, the chosen one gets a dark outline and a tick */
+#sel .seg button{background:var(--card);color:#4a4438;border:1px solid var(--line)}
+#sel .seg button[aria-pressed="true"]{background:#fff;color:var(--text);border:1.5px solid var(--text);box-shadow:none;font-weight:600}#sel .seg button[aria-pressed="true"]::before{content:'✓'}
 </style>
 </head>
 <body>
