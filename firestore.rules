@@ -1,0 +1,28 @@
+rules_version = '2';
+// Access rules for the organising space. Paste into Firebase console > Firestore Database > Rules.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // a room is open until Sunday 06:00 UTC after its Shabbat; d is the Saturday, yyyy-MM-dd
+    function open(d) { return request.time < timestamp.date(int(d.split('-')[0]), int(d.split('-')[1]), int(d.split('-')[2])) + duration.value(30, 'h'); }
+    function signed() { return request.auth != null; }
+    function member(d) { return signed() && exists(/databases/$(db)/documents/rooms/$(d)/members/$(request.auth.uid)); }
+    match /rooms/{d} {
+      allow get: if signed();
+      allow create, update: if signed() && open(d) && request.resource.data.keys().hasOnly(['members', 'msgs']);
+      match /nicks/{nick} {
+        allow get: if signed();
+        allow create: if signed() && open(d) && request.resource.data.uid == request.auth.uid;
+      }
+      match /members/{uid} {
+        allow get: if signed() && request.auth.uid == uid;
+        allow create, update: if signed() && request.auth.uid == uid && open(d) && request.resource.data.nick.size() <= 20;
+      }
+      match /msgs/{id} {
+        allow read: if (member(d) && open(d)) || (signed() && resource.data.uid == request.auth.uid);
+        allow create: if member(d) && open(d) && request.resource.data.uid == request.auth.uid && request.resource.data.text.size() <= 500;
+        allow delete: if signed() && resource.data.uid == request.auth.uid;
+        allow update: if member(d) && open(d) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reports']);
+      }
+    }
+  }
+}
