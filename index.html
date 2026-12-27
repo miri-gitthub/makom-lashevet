@@ -303,6 +303,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #sp-new{width:100%;margin-top:14px;padding:11px;border:1.5px dashed #b9b2a3;border-radius:12px;background:none;font:600 15px var(--ui);color:#4a4438;cursor:pointer}#sp-card{margin-top:10px}
 #sp-chat{margin-top:14px}#sp-chat div{display:flex;gap:8px}#sp-chat .field{flex:1;min-width:0}#sp-chat .btn{align-self:auto}#sp-re{margin:0;font-size:14px;color:var(--sec)}#sp-re button{border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer;color:inherit}
 .sp-tags .k1{background:#dde9f7;color:#1f3d66}.sp-tags .k5{background:#f8ddd6;color:#6b2a1c}.sp-tags .k6{background:#e9e1f5;color:#4a2a78}.sp-tags .k7{background:#ece8e0;color:#4a4438}.sp-tags .k9{background:#fff;color:var(--text);border:1px solid var(--line)}
+.sp-text{font-size:18px;line-height:1.45;overflow-wrap:anywhere}.sp-want{font-size:15px;padding:3px 10px}.sp-tags span{font-size:12.5px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -936,9 +937,9 @@ function spRender(){
           if ((m.reports || []).length === SP_HIDE - 1 && SAVE_URL) fetch(SAVE_URL, {method:'POST', body: JSON.stringify({kind:'', subject:'הודעה במרחב ההתארגנות הוסתרה אחרי דיווחים', name: m.nick, contact:'', area:'', fits:'', text: spDate + ': ' + (m.want || '') + ' ' + m.text, website:''})}).catch(() => {}); }})].filter(Boolean));
   const chat = m => el('div', {className:'sp-m'}, el('b', {}, el('bdi', {textContent: m.nick})), ' ', el('small', {textContent: spTime.format(m.at)}), el('p', {textContent: m.text}), act(m));
   $('sp-list').className = 'sp-list'; $('sp-list').replaceChildren(...shown.filter(m => !m.parent).map(m => m.kind !== 'card' ? chat(m) : el('details', {className:'sp-card', open: spOpened.has(m.id), ontoggle(e){ e.target.open ? spOpened.add(m.id) : spOpened.delete(m.id); }},
-    el('summary', {}, el('b', {}, el('bdi', {textContent: m.nick}), el('small', {textContent: spTime.format(m.at)})), el('span', {className:'sp-want', textContent: m.want}),
+    el('summary', {}, el('b', {}, el('bdi', {textContent: m.nick}), el('small', {textContent: spTime.format(m.at)})), el('span', {className:'sp-want', textContent: m.want}), m.text ? el('span', {className:'sp-text', textContent: m.text}) : '',
       el('span', {className:'sp-tags'}, ...[[m.who, 'k5'], [m.area, 'k7'], [m.sector, 'k1'], [m.group, 'k6']].filter(x => x[0]).map(([t, c]) => el('span', {className:'tag ' + c, textContent: t})), ...(n => n ? [el('span', {className:'tag k9', textContent: n === 1 ? 'תשובה אחת' : n + ' תשובות'})] : [])(shown.filter(r => r.parent === m.id).length))),
-    m.text ? el('p', {textContent: m.text}) : '', el('div', {className:'sp-rep'}, ...shown.filter(r => r.parent === m.id).map(chat)), act(m))));
+    el('div', {className:'sp-rep'}, ...shown.filter(r => r.parent === m.id).map(chat)), act(m))));
   if (!$('sp-list').children.length) $('sp-list').append(el('p', {className:'empty', textContent:'עוד אין הודעות במרחב. אפשר להיות הראשונים'}));
   const to = shown.find(m => m.id === spReply); if (!to) spReply = '';
   $('sp-re').hidden = !to; if (to) $('sp-re').replaceChildren('תשובה ל', el('bdi', {textContent: to.nick}), ' (' + to.want + ') ', el('button', {type:'button', textContent:'ביטול', onclick(){ spReply = ''; spRender(); }}));
