@@ -308,6 +308,15 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #bd-view>.join{margin-top:10px}.sp-card summary>small{font-size:12.5px;color:var(--sec)}.sp-m p{cursor:pointer}
 .sp-q{display:block;width:100%;margin:4px 0 2px;padding:4px 10px;border:0;border-inline-start:3px solid var(--amber);border-radius:6px;background:#f5f2ec;font:inherit;font-size:13.5px;color:var(--sec);text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .flash{background:#fff8e0;border-radius:8px;transition:background-color .3s}
+/* the space reads like a messenger: soft bubbles, mine on one side and tinted, the others on the other side */
+#sp-list{display:flex;flex-direction:column;gap:6px;padding:10px 8px;border-radius:14px;background:#efeae2}#sp-list .empty{margin:6px auto}
+#sp-list .sp-m,#sp-list .sp-card{align-self:flex-start;max-width:88%;margin:0;padding:6px 11px 5px;border:0;border-radius:4px 16px 16px 16px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+#sp-list .me{align-self:flex-end;border-radius:16px 4px 16px 16px;background:#fff0c2}#sp-list .sp-card{width:88%}
+#sp-list .sp-m{display:flex;flex-direction:column}#sp-list .sp-m>b{font-size:13.5px;color:#8a5200}#sp-list .me>b{display:none}#sp-list .sp-m p{margin:1px 0 0;font-size:16.5px;line-height:1.4}
+#sp-list .sp-m>small{order:5;align-self:flex-end;font-size:11.5px}#sp-list .sp-act{order:6;margin-top:2px;gap:12px}#sp-list .sp-act button{font-size:12px;text-decoration:none}
+#sp-list .sp-card summary>b{font-size:15px;color:#8a5200}#sp-list .sp-want{background:none;padding:0;font-size:16px;color:var(--text)}#sp-list .sp-card>.sp-text{font-size:16.5px;margin:6px 0}
+#sp-list .sp-rep{display:flex;flex-direction:column;gap:5px;margin-top:8px;padding:8px 0 2px;border:0;border-top:1px solid rgba(0,0,0,.08)}#sp-list .sp-rep .sp-m{max-width:92%;background:#f5f2ec;box-shadow:none}#sp-list .sp-rep .me{background:#ffe9a8}
+#sp-list .sp-q{background:rgba(0,0,0,.05)}
 </style>
 </head>
 <body>
@@ -610,7 +619,7 @@ function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f
 
 // what a board notice asks for: each has its own colour and icon, on the card and in the filter
 // kind of hosting: three kinds, each with its own options. A notice keeps them as "kind: option"; WANTS below names the older values so old notices still show
-const KINDS = {'לארח':['סעודות בבית', 'סעודות ולינה בבית'], 'להתארח':['סעודות בבית', 'סעודות ולינה בבית'], 'התארגנות':['שבת בטבע', 'מלון או צימר', 'שבת בדירה', 'סעודות']};
+const KINDS = {'לארח':['סעודות בבית', 'סעודות ולינה בבית'], 'להתארח':['סעודות בבית', 'סעודות ולינה בבית'], 'התארגנות':['שבת בדירה', 'סעודות']};
 const KIND_LOOK = {'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'התארגנות':['c-join','users']};
 const kindOf = w => /מיוחד/.test(w) ? '' : w.startsWith('להתארח') ? 'להתארח' : w.startsWith('לארח') ? 'לארח' : 'התארגנות'; // an old "סעודה משותפת" or "שבת בטבע" counts as התארגנות
 const WANTS = {'להתארגן ביחד':['c-join','users'], 'עם ילד מיוחד':['c-special','heart'], 'שבת יחד לילדים מיוחדים':['c-insta','users'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
@@ -943,8 +952,8 @@ function spRender(){
     m.uid === sp.uid ? el('button', {type:'button', textContent:'מחיקה', onclick(){ if (confirm('למחוק את ההודעה?')) sp.del(spDate, m.id); }})
       : !(m.reports || []).includes(sp.uid) && el('button', {type:'button', textContent:'דיווח', onclick(){ if (!confirm('לדווח על ההודעה? אחרי ' + SP_HIDE + ' דיווחים היא מוסתרת.')) return; sp.report(spDate, m.id);
           if ((m.reports || []).length === SP_HIDE - 1 && SAVE_URL) fetch(SAVE_URL, {method:'POST', body: JSON.stringify({kind:'', subject:'הודעה במרחב ההתארגנות הוסתרה אחרי דיווחים', name: m.nick, contact:'', area:'', fits:'', text: spDate + ': ' + (m.want || '') + ' ' + m.text, website:''})}).catch(() => {}); }})].filter(Boolean));
-  const chat = m => el('div', {className:'sp-m', id:'m-' + m.id}, el('b', {}, el('bdi', {textContent: m.nick})), ' ', el('small', {textContent: spTime.format(m.at)}), quote(m), el('p', {textContent: m.text, title:'לחיצה כדי להשיב', onclick(){ answer(m); }}), act(m)); // pressing a message answers it
-  $('sp-list').className = 'sp-list'; $('sp-list').replaceChildren(...shown.filter(m => !m.parent).map(m => m.kind !== 'card' ? chat(m) : el('details', {className:'sp-card', id:'m-' + m.id, open: spOpened.has(m.id), ontoggle(e){ e.target.open ? spOpened.add(m.id) : spOpened.delete(m.id); }},
+  const chat = m => el('div', {className:'sp-m' + (m.uid === sp.uid ? ' me' : ''), id:'m-' + m.id}, el('b', {}, el('bdi', {textContent: m.nick})), ' ', el('small', {textContent: spTime.format(m.at)}), quote(m), el('p', {textContent: m.text, title:'לחיצה כדי להשיב', onclick(){ answer(m); }}), act(m)); // pressing a message answers it
+  $('sp-list').className = 'sp-list'; $('sp-list').replaceChildren(...shown.filter(m => !m.parent).map(m => m.kind !== 'card' ? chat(m) : el('details', {className:'sp-card' + (m.uid === sp.uid ? ' me' : ''), id:'m-' + m.id, open: spOpened.has(m.id), ontoggle(e){ e.target.open ? spOpened.add(m.id) : spOpened.delete(m.id); }},
     el('summary', {}, el('b', {}, el('bdi', {textContent: m.nick})), el('span', {className:'sp-want', textContent: m.want}), (n => n ? el('small', {textContent: n === 1 ? 'תשובה אחת' : n + ' תשובות'}) : '')(shown.filter(r => r.parent === m.id).length), el('i', {ariaHidden:'true', textContent:'▾'})),
     m.text ? el('p', {className:'sp-text', textContent: m.text}) : '', el('span', {className:'sp-tags'}, ...[[m.who, 'k5'], [m.area, 'k7'], [m.sector, 'k1'], [m.group, 'k6']].filter(x => x[0]).map(([t, c]) => el('span', {className:'tag ' + c, textContent: t}))), el('small', {textContent: spTime.format(m.at)}),
     el('div', {className:'sp-rep'}, ...shown.filter(r => r.parent === m.id).map(chat)), act(m))));
