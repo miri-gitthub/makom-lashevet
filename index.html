@@ -889,7 +889,7 @@ $('b-edit').onclick = () => { editing = true; openRow = 'me'; renderBoard(); $('
 recall(); renderBoard(); loadBoard(); openForm('board', null, true);
 
 // ---- the organising space: one live room for each Shabbat, entered with a nickname and no phone (Firestore) ----
-const FB = null; // the firebaseConfig object; the space stays hidden until it is set
+const FB = {apiKey:"AIzaSyC9umASGJx76OZO2sDRfq00yro2MCwA-pc", authDomain:"makom-lashevet.firebaseapp.com", projectId:"makom-lashevet", storageBucket:"makom-lashevet.firebasestorage.app", messagingSenderId:"766084835072", appId:"1:766084835072:web:f1b47b0187d64f211eb5e5"}; // public by design; access is guarded by firestore.rules
 const SP_WANTS = ['סעודה משותפת', 'שבת שלמה יחד', 'שבת בטבע', 'פעילות לילדים', 'אחר'], SP_AREAS = ['צפון', 'מרכז', 'ירושלים', 'דרום'], SP_HIDE = 3; // SP_HIDE: reports from different people that hide a message
 let sp = null, spDate = '', spMe = null, spCount = {}, spMsgs = [], spStop = [], spShown = false, spReply = '';
 const spIn = {nick:'', who:'', area:''}, spNew = {want:'', sector:'', group:''}, spOpened = new Set(); // spOpened: the structured messages I opened
