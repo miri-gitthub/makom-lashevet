@@ -317,6 +317,13 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #sp-list .sp-card summary>b{font-size:15px;color:#8a5200}#sp-list .sp-want{background:none;padding:0;font-size:16px;color:var(--text)}#sp-list .sp-card>.sp-text{font-size:16.5px;margin:6px 0}
 #sp-list .sp-rep{display:flex;flex-direction:column;gap:5px;margin-top:8px;padding:8px 0 2px;border:0;border-top:1px solid rgba(0,0,0,.08)}#sp-list .sp-rep .sp-m{max-width:92%;background:#f5f2ec;box-shadow:none}#sp-list .sp-rep .me{background:#ffe9a8}
 #sp-list .sp-q{background:rgba(0,0,0,.05)}
+.tabs #tab-sp{flex:1.5}.tabs #tab-sp b{font-size:16px}
+/* my messages: light blue, on the right; the others: white, on the left */
+#sp-list .sp-m,#sp-list .sp-card{align-self:flex-end;border-radius:16px 4px 16px 16px}#sp-list .me{align-self:flex-start;border-radius:4px 16px 16px 16px;background:#dcebfa}#sp-list .sp-rep .me{background:#c8def5}
+#sp-list .sp-m>b,#sp-list .sp-card summary>b{color:#1f4f86}#sp-list .sp-q{border-inline-start-color:#7fa8d6}
+/* what can be pressed looks like a button */
+.tabs button:not([aria-selected="true"]){background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18)}.tabs button:not([aria-selected="true"]) b::after{content:' ›'}
+#sp-new{border:0;background:#dcebfa;color:#1f4f86;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -366,7 +373,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     <p class="note">כל הודעה נמחקת אחרי התאריך שלה</p>
     <div class="pick"><button type="button" id="p-date" aria-expanded="false" aria-controls="p-dates"><small>תאריך</small><b id="p-date-v"></b></button></div>
     <div class="dates" id="p-dates" hidden></div>
-    <div class="tabs" id="tabs" role="tablist" hidden><button type="button" role="tab" id="tab-sp" aria-controls="space"><b>מרחב ההתארגנות</b><small id="sp-n"></small></button><button type="button" role="tab" id="tab-bd" aria-controls="bd-view"><b>לארח ולהתארח</b><small id="bd-n"></small></button></div>
+    <div class="tabs" id="tabs" role="tablist" hidden><button type="button" role="tab" id="tab-sp" aria-controls="space"><b id="tab-sp-t"></b><small id="sp-n"></small></button><button type="button" role="tab" id="tab-bd" aria-controls="bd-view"><b>אירוח אישי</b><small id="bd-n"></small></button></div>
     <section id="space" hidden>
       <h3 class="step"><span id="sp-t"></span></h3>
       <form id="sp-join" hidden>
@@ -907,7 +914,7 @@ recall(); renderBoard(); loadBoard(); openForm('board', null, true);
 // ---- the organising space: one live room for each Shabbat, entered with a nickname and no phone (Firestore) ----
 const FB = {apiKey:"AIzaSyC9umASGJx76OZO2sDRfq00yro2MCwA-pc", authDomain:"makom-lashevet.firebaseapp.com", projectId:"makom-lashevet", storageBucket:"makom-lashevet.firebasestorage.app", messagingSenderId:"766084835072", appId:"1:766084835072:web:f1b47b0187d64f211eb5e5"}; // public by design; access is guarded by firestore.rules
 const SP_WANTS = ['סעודה משותפת', 'שבת שלמה יחד', 'שבת בטבע', 'פעילות לילדים', 'אחר'], SP_AREAS = ['צפון', 'מרכז', 'ירושלים', 'דרום'], SP_HIDE = 3; // SP_HIDE: reports from different people that hide a message
-let sp = null, spDate = '', spMe = null, spCount = {}, spMsgs = [], spStop = [], spShown = false, spReply = '';
+let sp = null, spDate = '', spMe = null, spCount = {}, spMsgs = [], spStop = [], spShown = true /* the space is the tab that opens first */, spReply = '';
 const spIn = {nick:'', who:'', area:''}, spNew = {want:'', sector:'', group:''}, spOpened = new Set(); // spOpened: the structured messages I opened
 const spStore = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)) || {}; localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return {}; } };
 async function spFirebase(){
@@ -937,10 +944,11 @@ function spRender(){
   const on = !!(FB || window.SP_LAYER); $('tabs').hidden = !on; if (!on) { $('space').hidden = true; $('bd-view').hidden = false; return; }
   if (spDate !== curDate) spWatch();
   const shown = spMsgs.filter(m => (m.reports || []).length < SP_HIDE), seen = spStore('mls-sp-seen'), fresh = spMe ? Math.max(0, shown.length - (seen[spDate] || 0)) : 0;
-  $('sp-n').textContent = [(spCount.members || 0) + ' בפנים', fresh && !spShown ? fresh + ' חדשות' : (spCount.msgs || 0) + ' הודעות'].join(' · '); $('bd-n').textContent = $('b-n').textContent || 'אירוח אישי';
+  $('sp-n').textContent = [(spCount.members || 0) + ' בפנים', fresh && !spShown ? fresh + ' חדשות' : (spCount.msgs || 0) + ' הודעות'].join(' · '); $('bd-n').textContent = 'לארח ולהתארח' + ($('b-n').textContent ? ' · ' + $('b-n').textContent : '');
+  $('tab-sp-t').textContent = 'מרחב ההתארגנות ' + (curDate === dates[0] ? 'לשבת הקרובה' : 'ל' + dayName(curDate)); // the coming Shabbat is named as such, so it stands out
   $('tab-sp').setAttribute('aria-selected', spShown); $('tab-bd').setAttribute('aria-selected', !spShown); $('space').hidden = !spShown; $('bd-view').hidden = spShown; if (!spShown) return;
   $('sp-t').replaceChildren('מרחב ההתארגנות ', el('span', {textContent: 'ל' + dayName(curDate) + ', ' + span(curDate)}));
-  $('sp-join').hidden = !!spMe; $('sp-room').hidden = !spMe;
+  $('sp-join').hidden = !!spMe; $('sp-room').hidden = !spMe; $('sp-in').disabled = !sp;
   if (!spMe) { spSeg('sp-who', ['לבד', 'עם ילדים'], spIn, 'who'); spSeg('sp-area', SP_AREAS, spIn, 'area');
     $('sp-lock').textContent = (spCount.members || 0) + ' כבר במרחב, ' + (spCount.msgs || 0) + ' הודעות. את ההודעות רואים רק אחרי שנכנסים.'; return; }
   $('sp-me').textContent = (spCount.members || 0) + ' במרחב · אני: ' + spMe.nick;
@@ -977,9 +985,10 @@ $('sp-card').onsubmit = async e => { e.preventDefault(); if (!spNew.want) { $('s
 $('sp-chat').onsubmit = async e => { e.preventDefault(); const text = $('sp-msg').value.trim(); if (!text) return; $('sp-msg').value = '';
   const to = spMsgs.find(m => m.id === spReply); // an answer stays inside the structured message it belongs to, and quotes the message it answers
   try { await spPost({kind:'chat', parent: to ? (to.kind === 'card' ? to.id : to.parent || '') : '', re: to && to.kind !== 'card' ? to.id : '', text}); spReply = ''; spRender(); } catch(x) { $('sp-msg').value = text; } };
-if (FB || window.SP_LAYER) (window.SP_LAYER ? Promise.resolve(window.SP_LAYER) : spFirebase()).then(l => { sp = l; window.spReady = true; const me = spStore('mls-sp'); $('sp-nick').value = me.nick || ''; spIn.who = me.who || ''; spIn.area = me.area || '';
+window.spReady = true; spRender(); // the tabs show at once, so the page does not switch under someone's hands when the database connects
+if (FB || window.SP_LAYER) (window.SP_LAYER ? Promise.resolve(window.SP_LAYER) : spFirebase()).then(l => { sp = l; const me = spStore('mls-sp'); $('sp-nick').value = me.nick || ''; spIn.who = me.who || ''; spIn.area = me.area || '';
   const mine = spStore('mls-sp-mine'); for (const d of Object.keys(mine)) if (!dates.includes(d)) sp.sweep(d).then(() => { delete mine[d]; spStore('mls-sp-mine', mine); }).catch(() => {});
-  spWatch(); spRender(); }).catch(() => { $('tabs').hidden = true; });
+  spWatch(); spRender(); }).catch(() => { $('tabs').hidden = true; $('space').hidden = true; $('bd-view').hidden = false; });
 
 
 document.querySelectorAll('[data-form]').forEach(b => b.onclick = () => openForm(b.dataset.form));
