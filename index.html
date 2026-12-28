@@ -340,6 +340,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #sp-chat div,#pm-form div{flex-wrap:wrap}#sp-chat .field,#pm-form .field{flex:1 1 100%;min-height:72px;padding:20px 18px;font-size:20px}#sp-chat .btn,#pm-form .btn{flex:1 1 100%;padding-block:15px;font-size:18px}
 #sp-pmtip{margin:0 0 8px}#sp-list .sp-act .pm-go{font-size:13px;padding:3px 10px}
 #pm-back{display:block;width:100%;margin:0 0 14px;padding:14px 18px;border-radius:999px;background:#1d1a17;color:#fff;font:600 17px var(--ui);text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+#sp-list,#pm-list{max-height:55vh;max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#sp-list>*,#pm-list>*{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -942,7 +943,7 @@ recall(); renderBoard(); loadBoard(); openForm('board', null, true);
 // ---- the organising space: one live room for each Shabbat, entered with a nickname and no phone (Firestore) ----
 const FB = {apiKey:"AIzaSyC9umASGJx76OZO2sDRfq00yro2MCwA-pc", authDomain:"makom-lashevet.firebaseapp.com", projectId:"makom-lashevet", storageBucket:"makom-lashevet.firebasestorage.app", messagingSenderId:"766084835072", appId:"1:766084835072:web:f1b47b0187d64f211eb5e5"}; // public by design; access is guarded by firestore.rules
 const SP_WANTS = ['סעודה משותפת', 'שבת שלמה יחד', 'שבת בטבע', 'פעילות לילדים', 'אחר'], SP_AREAS = ['צפון', 'מרכז', 'ירושלים', 'דרום'], SP_HIDE = 3; // SP_HIDE: reports from different people that hide a message
-let sp = null, spDate = '', spMe = null, spCount = {}, spMsgs = [], spStop = [], spShown = true /* the space is the tab that opens first */, spReply = '', spPms = [], spPm = null;
+let sp = null, spDate = '', spMe = null, spCount = {}, spMsgs = [], spStop = [], spShown = true /* the space is the tab that opens first */, spReply = '', spPms = [], spPm = null, spStick = true;
 const spIn = {nick:'', who:'', area:''}, spNew = {want:'', sector:'', group:''}, spOpened = new Set(); // spOpened: the structured messages I opened
 const spStore = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)) || {}; localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return {}; } };
 async function spFirebase(){
@@ -967,7 +968,7 @@ async function spFirebase(){
     sweep: async d => { for (const [c, k] of [['msgs', 'uid'], ['pm', 'from']]) for (const m of (await F.getDocs(F.query(col(d, c), F.where(k, '==', uid)))).docs) await F.deleteDoc(m.ref); }};
   return L;
 }
-function spWatch(){ spStop.forEach(f => f()); spStop = []; spMe = null; spCount = {}; spMsgs = []; spReply = ''; spPms = []; spPm = null; const d = spDate = curDate; if (!sp) return;
+function spWatch(){ spStop.forEach(f => f()); spStop = []; spMe = null; spCount = {}; spMsgs = []; spReply = ''; spPms = []; spPm = null; spStick = true; const d = spDate = curDate; if (!sp) return;
   spStop.push(sp.watchRoom(d, c => { if (d === spDate) { spCount = c; spRender(); } }));
   sp.me(d).then(m => { if (d === spDate && m) spEnter(m); }).catch(() => {}); }
 function spEnter(m){ spMe = m; const d = spDate; spStop.push(sp.watchMsgs(d, list => { if (d !== spDate) return; spMsgs = list; spRender(); }));
@@ -995,11 +996,13 @@ function spRender(){
       : !(m.reports || []).includes(sp.uid) && el('button', {type:'button', textContent:'דיווח', onclick(){ if (!confirm('לדווח על ההודעה? אחרי ' + SP_HIDE + ' דיווחים היא מוסתרת.')) return; sp.report(spDate, m.id);
           if ((m.reports || []).length === SP_HIDE - 1 && SAVE_URL) fetch(SAVE_URL, {method:'POST', body: JSON.stringify({kind:'', subject:'הודעה במרחב ההתארגנות הוסתרה אחרי דיווחים', name: m.nick, contact:'', area:'', fits:'', text: spDate + ': ' + (m.want || '') + ' ' + m.text, website:''})}).catch(() => {}); }})].filter(Boolean));
   const chat = m => el('div', {className:'sp-m' + (m.uid === sp.uid ? ' me' : ''), id:'m-' + m.id}, el('b', {}, el('bdi', {textContent: m.nick})), ' ', el('small', {textContent: spTime.format(m.at)}), quote(m), el('p', {textContent: m.text}), act(m)); // a press on the text does nothing: it used to start a public answer, which people took for a private one
+  const box = $('sp-list'), at = box.scrollTop; // the messages scroll inside their own window; it stays on the newest unless the reader scrolled up
   $('sp-list').className = 'sp-list'; $('sp-list').replaceChildren(...shown.filter(m => !m.parent).map(m => m.kind !== 'card' ? chat(m) : el('details', {className:'sp-card' + (m.uid === sp.uid ? ' me' : ''), id:'m-' + m.id, open: spOpened.has(m.id), ontoggle(e){ e.target.open ? spOpened.add(m.id) : spOpened.delete(m.id); }},
     el('summary', {}, el('b', {}, el('bdi', {textContent: m.nick})), el('span', {className:'sp-want', textContent: m.want}), (n => n ? el('small', {textContent: n === 1 ? 'תשובה אחת' : n + ' תשובות'}) : '')(shown.filter(r => r.parent === m.id).length), el('i', {ariaHidden:'true', textContent:'▾'})),
     m.text ? el('p', {className:'sp-text', textContent: m.text}) : '', el('span', {className:'sp-tags'}, ...[[m.who, 'k5'], [m.area, 'k7'], [m.sector, 'k1'], [m.group, 'k6']].filter(x => x[0]).map(([t, c]) => el('span', {className:'tag ' + c, textContent: t}))), el('small', {textContent: spTime.format(m.at)}),
     el('div', {className:'sp-rep'}, ...shown.filter(r => r.parent === m.id).map(chat)), act(m))));
   if (!$('sp-list').children.length) $('sp-list').append(el('p', {className:'empty', textContent:'עוד אין הודעות במרחב. אפשר להיות הראשונים'}));
+  box.scrollTop = spStick ? box.scrollHeight : at;
   const to = shown.find(m => m.id === spReply); if (!to) spReply = '';
   $('sp-re').hidden = !to; if (to) $('sp-re').replaceChildren('תשובה שכולם רואים, ל', el('bdi', {textContent: to.nick}), ': ' + bit(to) + ' ', el('button', {type:'button', textContent:'ביטול', onclick(){ spReply = ''; spRender(); }}));
   $('sp-msg').placeholder = to ? 'תשובה שכולם רואים...' : 'כותבים לכולם...';
@@ -1020,9 +1023,10 @@ function spPmRender(){
   $('pm-lock').replaceChildren('רק שניכם רואים את השיחה הזאת. טלפון שנכתב כאן נראה רק ל', el('bdi', {textContent: spPm.nick}), '. כותבים על אחריותכם.');
   $('pm-list').replaceChildren(...c.list.map(p => el('div', {className:'sp-m' + (p.from === sp.uid ? ' me' : '')}, el('p', {textContent: p.text}), el('small', {textContent: spTime.format(p.at)}))));
   if (!c.list.length) $('pm-list').append(el('p', {className:'empty', textContent:'עוד לא נכתב כאן כלום'}));
-  $('pm-msg').placeholder = 'כותבים ל' + spPm.nick + '...';
+  $('pm-msg').placeholder = 'כותבים ל' + spPm.nick + '...'; $('pm-list').scrollTop = $('pm-list').scrollHeight;
 }
 $('pm-back').onclick = () => { spPm = null; spRender(); };
+$('sp-list').onscroll = e => { const b = e.target; spStick = b.scrollHeight - b.scrollTop - b.clientHeight < 60; };
 $('pm-form').onsubmit = async e => { e.preventDefault(); const text = $('pm-msg').value.trim(); if (!text || !spPm) return; $('pm-msg').value = '';
   try { await sp.pm(spDate, {to: spPm.uid, toNick: spPm.nick, fromNick: spMe.nick, text}); const k = spStore('mls-sp-mine'); k[spDate] = 1; spStore('mls-sp-mine', k); } catch(x) { $('pm-msg').value = text; } };
 const spBlock = () => { const b = spStore('mls-sp-block'); b[spPm.uid] = 1; spStore('mls-sp-block', b); spPm = null; spRender(); };
@@ -1038,7 +1042,7 @@ $('sp-join').onsubmit = async e => { e.preventDefault(); const nick = $('sp-nick
   const m = {nick, who: spIn.who, area: spIn.area}; $('sp-in').disabled = true; err('');
   try { await sp.join(spDate, m); spStore('mls-sp', m); spEnter(m); } catch(x) { err(x.message === 'taken' ? 'כבר יש כינוי כזה, בחרו כינוי אחר' : 'לא הצליח. נסו שוב בעוד רגע'); }
   $('sp-in').disabled = false; };
-const spPost = m => sp.post(spDate, {nick: spMe.nick, who: spMe.who, area: spMe.area, ...m}).then(() => { const k = spStore('mls-sp-mine'); k[spDate] = 1; spStore('mls-sp-mine', k); });
+const spPost = m => (spStick = !m.parent || spStick, sp.post(spDate, {nick: spMe.nick, who: spMe.who, area: spMe.area, ...m}).then(() => { const k = spStore('mls-sp-mine'); k[spDate] = 1; spStore('mls-sp-mine', k); }));
 $('sp-card').onsubmit = async e => { e.preventDefault(); if (!spNew.want) { $('sc-err').textContent = 'מסמנים מה אני מחפש/ת'; return; } $('sc-err').textContent = '';
   try { await spPost({kind:'card', parent:'', want: spNew.want, sector: spNew.sector, group: spNew.group, text: $('sc-text').value.trim()}); $('sc-text').value = ''; spNew.want = spNew.sector = spNew.group = ''; $('sp-new').click(); spRender(); }
   catch(x) { $('sc-err').textContent = 'לא נשלח. נסו שוב בעוד רגע'; } };
