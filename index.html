@@ -326,6 +326,16 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #sp-new{border:0;background:#fcebe1;color:#7a3418;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 /* the box where everyone writes is the main thing to do here, so it stands out */
 #sp-msg{background:#fff;border:2px solid #1d1a17;box-shadow:0 2px 8px rgba(0,0,0,.18);border-radius:16px;padding:17px 16px;font-size:19px;font-weight:500}#sp-msg::placeholder{color:#1e1b16;font-weight:600}#sp-chat .btn{font-size:17px;padding-inline:20px}
+/* private talks */
+#sp-pms{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}#sp-pms small{flex-basis:100%;font-size:13.5px;color:var(--sec)}
+#sp-pms button{border:0;border-radius:999px;background:#fff;padding:7px 13px;font:600 14.5px var(--ui);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18);cursor:pointer}#sp-pms i{display:inline-block;width:9px;height:9px;margin-inline-start:6px;border-radius:50%;background:#d2552b}
+#sp-list .sp-act .pm-go{font-weight:600;color:#8a3d1f;background:#fcebe1;border-radius:8px;padding:1px 8px}
+#pm-back,.pm-head button{border:0;background:none;font:inherit;font-size:14px;color:var(--sec);cursor:pointer;padding:4px 0}.pm-head{display:flex;align-items:center;gap:10px;margin:4px 0 8px}.pm-head b{font-size:18px}.pm-head span{margin-inline-start:auto;display:flex;gap:12px}.pm-head button{text-decoration:underline;font-size:13px}
+.pm-lock{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#fff8e0;font-size:13.5px;line-height:1.45}
+#pm-list{display:flex;flex-direction:column;gap:6px;padding:10px 8px;border-radius:14px;background:#efeae2}#pm-list .empty{margin:6px auto}
+#pm-list .sp-m{display:flex;flex-direction:column;align-self:flex-end;max-width:88%;margin:0;padding:6px 11px 5px;border:0;border-radius:16px 4px 16px 16px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08)}#pm-list .me{align-self:flex-start;border-radius:4px 16px 16px 16px;background:#fcebe1}
+#pm-list .sp-m p{margin:1px 0 0;font-size:16.5px;line-height:1.4;overflow-wrap:anywhere}#pm-list .sp-m small{align-self:flex-end;font-size:11.5px}
+#pm-form{margin-top:14px}#pm-form div{display:flex;gap:8px}#pm-form .field{flex:1;min-width:0;background:#fff;border:2px solid #1d1a17;border-radius:16px;padding:17px 16px;font-size:19px;font-weight:500}#pm-form .btn{align-self:auto;font-size:17px;padding-inline:20px}
 </style>
 </head>
 <body>
@@ -389,6 +399,8 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       </form>
       <div id="sp-room" hidden>
         <p class="note" id="sp-me"></p>
+        <div id="sp-pms" hidden></div>
+        <div id="sp-pub">
         <div id="sp-list" aria-live="polite"></div>
         <button type="button" id="sp-new" aria-expanded="false" aria-controls="sp-card">+ הודעה מסודרת חדשה: מה אני מחפש/ת</button>
         <form id="sp-card" hidden>
@@ -401,6 +413,15 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
         </form>
         <form id="sp-chat"><p id="sp-re" hidden></p><div><input class="field" id="sp-msg" maxlength="500" autocomplete="off" aria-label="הודעה"><button class="btn">שליחה</button></div></form>
         <p class="note">המרחב גלוי לכל מי שהצטרף אליו. מי שכותב כאן טלפון עושה זאת על אחריותו. הכול נעלם אחרי השבת.</p>
+        </div>
+        <div id="sp-pmv" hidden>
+          <button type="button" id="pm-back">‹ חזרה למרחב</button>
+          <div class="pm-head"><b id="pm-t"></b><span><button type="button" id="pm-block">חסימה</button><button type="button" id="pm-rep">דיווח</button></span></div>
+          <p class="pm-lock" id="pm-lock"></p>
+          <div id="pm-list" aria-live="polite"></div>
+          <form id="pm-form"><div><input class="field" id="pm-msg" maxlength="500" autocomplete="off" aria-label="הודעה פרטית"><button class="btn">שליחה</button></div></form>
+          <p class="note">הכול נמחק אחרי השבת. מי שהחליפו טלפונים ממשיכים בוואטסאפ.</p>
+        </div>
       </div>
     </section>
     <div id="bd-view">
@@ -916,14 +937,14 @@ recall(); renderBoard(); loadBoard(); openForm('board', null, true);
 // ---- the organising space: one live room for each Shabbat, entered with a nickname and no phone (Firestore) ----
 const FB = {apiKey:"AIzaSyC9umASGJx76OZO2sDRfq00yro2MCwA-pc", authDomain:"makom-lashevet.firebaseapp.com", projectId:"makom-lashevet", storageBucket:"makom-lashevet.firebasestorage.app", messagingSenderId:"766084835072", appId:"1:766084835072:web:f1b47b0187d64f211eb5e5"}; // public by design; access is guarded by firestore.rules
 const SP_WANTS = ['סעודה משותפת', 'שבת שלמה יחד', 'שבת בטבע', 'פעילות לילדים', 'אחר'], SP_AREAS = ['צפון', 'מרכז', 'ירושלים', 'דרום'], SP_HIDE = 3; // SP_HIDE: reports from different people that hide a message
-let sp = null, spDate = '', spMe = null, spCount = {}, spMsgs = [], spStop = [], spShown = true /* the space is the tab that opens first */, spReply = '';
+let sp = null, spDate = '', spMe = null, spCount = {}, spMsgs = [], spStop = [], spShown = true /* the space is the tab that opens first */, spReply = '', spPms = [], spPm = null;
 const spIn = {nick:'', who:'', area:''}, spNew = {want:'', sector:'', group:''}, spOpened = new Set(); // spOpened: the structured messages I opened
 const spStore = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)) || {}; localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return {}; } };
 async function spFirebase(){
   const V = 'https://www.gstatic.com/firebasejs/11.0.2/firebase-', [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(V + n + '.js')));
   const app = A.initializeApp(FB), db = F.getFirestore(app), uid = (await U.signInAnonymously(U.getAuth(app))).user.uid;
   const room = d => F.doc(db, 'rooms', d), col = (d, c) => F.collection(db, 'rooms', d, c);
-  return {uid,
+  const L = {uid,
     watchRoom: (d, cb) => F.onSnapshot(room(d), x => cb(x.data() || {}), () => cb({})),
     me: async d => (await F.getDoc(F.doc(col(d, 'members'), uid))).data() || null,
     join: (d, m) => F.runTransaction(db, async t => { const n = F.doc(col(d, 'nicks'), m.nick), mine = F.doc(col(d, 'members'), uid), taken = await t.get(n), had = (await t.get(mine)).exists();
@@ -934,19 +955,25 @@ async function spFirebase(){
     del: (d, id) => { const b = F.writeBatch(db); b.delete(F.doc(col(d, 'msgs'), id)); b.set(room(d), {msgs: F.increment(-1)}, {merge:true}); return b.commit(); },
     report: (d, id) => F.updateDoc(F.doc(col(d, 'msgs'), id), {reports: F.arrayUnion(uid)}),
     // after its Shabbat a room is closed to everyone; what I wrote there is erased on my next visit
-    sweep: async d => { for (const m of (await F.getDocs(F.query(col(d, 'msgs'), F.where('uid', '==', uid)))).docs) await F.deleteDoc(m.ref); }};
+    // private messages: only the two sides can read one, so each side listens to what it sent and what it got
+    watchPm: (d, cb) => { const got = {from:[], to:[]}, stop = ['from', 'to'].map(k => F.onSnapshot(F.query(col(d, 'pm'), F.where(k, '==', uid)), x => { got[k] = x.docs.map(m => { const v = m.data({serverTimestamps:'estimate'}); return {...v, id:m.id, at: v.at ? v.at.toDate() : new Date()}; }); cb([...got.from, ...got.to].sort((a, b) => a.at - b.at)); }, () => { L.pm = null; cb([]); })); // refused: the rules for private messages are not published yet, so the button stays hidden
+      return () => stop.forEach(f => f()); },
+    pm: (d, m) => F.addDoc(col(d, 'pm'), {...m, from: uid, at: F.serverTimestamp()}),
+    sweep: async d => { for (const [c, k] of [['msgs', 'uid'], ['pm', 'from']]) for (const m of (await F.getDocs(F.query(col(d, c), F.where(k, '==', uid)))).docs) await F.deleteDoc(m.ref); }};
+  return L;
 }
-function spWatch(){ spStop.forEach(f => f()); spStop = []; spMe = null; spCount = {}; spMsgs = []; spReply = ''; const d = spDate = curDate; if (!sp) return;
+function spWatch(){ spStop.forEach(f => f()); spStop = []; spMe = null; spCount = {}; spMsgs = []; spReply = ''; spPms = []; spPm = null; const d = spDate = curDate; if (!sp) return;
   spStop.push(sp.watchRoom(d, c => { if (d === spDate) { spCount = c; spRender(); } }));
   sp.me(d).then(m => { if (d === spDate && m) spEnter(m); }).catch(() => {}); }
-function spEnter(m){ spMe = m; const d = spDate; spStop.push(sp.watchMsgs(d, list => { if (d !== spDate) return; spMsgs = list; spRender(); })); spRender(); }
+function spEnter(m){ spMe = m; const d = spDate; spStop.push(sp.watchMsgs(d, list => { if (d !== spDate) return; spMsgs = list; spRender(); }));
+  if (sp.watchPm) spStop.push(sp.watchPm(d, list => { if (d !== spDate) return; spPms = list; spRender(); })); spRender(); }
 const spSeg = (id, list, obj, key) => $(id).replaceChildren(...list.map(v => el('button', {type:'button', ariaPressed: String(obj[key] === v), textContent: v, onclick(){ obj[key] = obj[key] === v ? '' : v; spRender(); }})));
 const spTime = new Intl.DateTimeFormat('he', {weekday:'long', hour:'2-digit', minute:'2-digit'});
 function spRender(){
   const on = !!(FB || window.SP_LAYER); $('tabs').hidden = !on; if (!on) { $('space').hidden = true; $('bd-view').hidden = false; return; }
   if (spDate !== curDate) spWatch();
   const shown = spMsgs.filter(m => (m.reports || []).length < SP_HIDE), seen = spStore('mls-sp-seen'), fresh = spMe ? Math.max(0, shown.length - (seen[spDate] || 0)) : 0;
-  $('sp-n').textContent = [(spCount.members || 0) + ' בפנים', fresh && !spShown ? fresh + ' חדשות' : (spCount.msgs || 0) + ' הודעות'].join(' · '); $('bd-n').textContent = 'לארח ולהתארח' + ($('b-n').textContent ? ' · ' + $('b-n').textContent : '');
+  $('sp-n').textContent = [(spCount.members || 0) + ' בפנים', fresh && !spShown ? fresh + ' חדשות' : (spCount.msgs || 0) + ' הודעות', spPmNew() && 'הודעה פרטית חדשה'].filter(Boolean).join(' · '); $('bd-n').textContent = 'לארח ולהתארח' + ($('b-n').textContent ? ' · ' + $('b-n').textContent : '');
   $('tab-sp-t').textContent = 'מרחב ההתארגנות ' + (curDate === dates[0] ? 'לשבת הקרובה' : 'ל' + dayName(curDate)); // the coming Shabbat is named as such, so it stands out
   $('tab-sp').setAttribute('aria-selected', spShown); $('tab-bd').setAttribute('aria-selected', !spShown); $('space').hidden = !spShown; $('bd-view').hidden = spShown; if (!spShown) return;
   $('sp-t').replaceChildren('מרחב ההתארגנות ', el('span', {textContent: 'ל' + dayName(curDate) + ', ' + span(curDate)}));
@@ -958,7 +985,7 @@ function spRender(){
   const bit = m => (m.text || m.want || '').slice(0, 60), answer = m => { spReply = m.id; spRender(); $('sp-msg').focus(); };
   const jump = id => { const t = document.getElementById('m-' + id); if (!t) return; const d = t.closest('details'); if (d) d.open = true; t.scrollIntoView({block:'center', behavior:'smooth'}); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1500); };
   const quote = m => { if (!m.re) return ''; const t = shown.find(x => x.id === m.re); return t ? el('button', {type:'button', className:'sp-q', onclick(){ jump(t.id); }}, el('bdi', {textContent: t.nick}), ': ' + bit(t)) : el('span', {className:'sp-q', textContent:'הודעה שנמחקה'}); };
-  const act = m => el('div', {className:'sp-act'}, ...[el('button', {type:'button', textContent:'השב', onclick(){ answer(m); }}),
+  const act = m => el('div', {className:'sp-act'}, ...[el('button', {type:'button', textContent:'השב', onclick(){ answer(m); }}), m.uid !== sp.uid && sp.pm && el('button', {type:'button', className:'pm-go', textContent:'הודעה פרטית', onclick(){ spPm = {uid: m.uid, nick: m.nick}; spRender(); $('pm-msg').focus(); }}),
     m.uid === sp.uid ? el('button', {type:'button', textContent:'מחיקה', onclick(){ if (confirm('למחוק את ההודעה?')) sp.del(spDate, m.id); }})
       : !(m.reports || []).includes(sp.uid) && el('button', {type:'button', textContent:'דיווח', onclick(){ if (!confirm('לדווח על ההודעה? אחרי ' + SP_HIDE + ' דיווחים היא מוסתרת.')) return; sp.report(spDate, m.id);
           if ((m.reports || []).length === SP_HIDE - 1 && SAVE_URL) fetch(SAVE_URL, {method:'POST', body: JSON.stringify({kind:'', subject:'הודעה במרחב ההתארגנות הוסתרה אחרי דיווחים', name: m.nick, contact:'', area:'', fits:'', text: spDate + ': ' + (m.want || '') + ' ' + m.text, website:''})}).catch(() => {}); }})].filter(Boolean));
@@ -972,7 +999,33 @@ function spRender(){
   $('sp-re').hidden = !to; if (to) $('sp-re').replaceChildren('משיבים ל', el('bdi', {textContent: to.nick}), ': ' + bit(to) + ' ', el('button', {type:'button', textContent:'ביטול', onclick(){ spReply = ''; spRender(); }}));
   $('sp-msg').placeholder = to ? 'כותבים תשובה...' : 'כותבים לכולם...';
   seen[spDate] = shown.length; spStore('mls-sp-seen', seen);
+  spPmRender();
 }
+// private talks, one per nickname. Blocking and "read up to here" live on this device only. shortcut: a blocked person can still send, I just never see it; move the block to the rules if that is abused
+const spPmBy = () => { const block = spStore('mls-sp-block'), by = new Map(); for (const p of spPms) { const mine = p.from === sp.uid, u = mine ? p.to : p.from; if (block[u]) continue; if (!by.has(u)) by.set(u, {nick: mine ? p.toNick : p.fromNick, list:[], got:0}); const c = by.get(u); c.list.push(p); if (!mine) c.got++; } return by; };
+const spPmNew = () => { if (!sp || !spMe) return 0; const seen = spStore('mls-sp-pmseen')[spDate] || {}; return [...spPmBy()].filter(([u, c]) => c.got > (seen[u] || 0)).length; };
+function spPmRender(){
+  const by = spPmBy(), seen = spStore('mls-sp-pmseen'), mine = seen[spDate] || (seen[spDate] = {});
+  if (spPm && !by.has(spPm.uid)) by.set(spPm.uid, {nick: spPm.nick, list:[], got:0});
+  $('sp-pub').hidden = !!spPm; $('sp-pmv').hidden = !spPm; $('sp-pms').hidden = !!spPm || !by.size;
+  $('sp-pms').replaceChildren(el('small', {textContent:'השיחות הפרטיות שלי'}), ...[...by].map(([u, c]) => el('button', {type:'button', onclick(){ spPm = {uid:u, nick:c.nick}; spRender(); }}, el('bdi', {textContent: c.nick}), c.got > (mine[u] || 0) ? el('i', {title:'הודעה חדשה'}) : '')));
+  if (!spPm) return;
+  const c = by.get(spPm.uid); mine[spPm.uid] = c.got; spStore('mls-sp-pmseen', seen);
+  $('pm-t').replaceChildren('שיחה פרטית עם ', el('bdi', {textContent: spPm.nick}));
+  $('pm-lock').replaceChildren('רק שניכם רואים את השיחה הזאת. טלפון שנכתב כאן נראה רק ל', el('bdi', {textContent: spPm.nick}), '. כותבים על אחריותכם.');
+  $('pm-list').replaceChildren(...c.list.map(p => el('div', {className:'sp-m' + (p.from === sp.uid ? ' me' : '')}, el('p', {textContent: p.text}), el('small', {textContent: spTime.format(p.at)}))));
+  if (!c.list.length) $('pm-list').append(el('p', {className:'empty', textContent:'עוד לא נכתב כאן כלום'}));
+  $('pm-msg').placeholder = 'כותבים ל' + spPm.nick + '...';
+}
+$('pm-back').onclick = () => { spPm = null; spRender(); };
+$('pm-form').onsubmit = async e => { e.preventDefault(); const text = $('pm-msg').value.trim(); if (!text || !spPm) return; $('pm-msg').value = '';
+  try { await sp.pm(spDate, {to: spPm.uid, toNick: spPm.nick, fromNick: spMe.nick, text}); const k = spStore('mls-sp-mine'); k[spDate] = 1; spStore('mls-sp-mine', k); } catch(x) { $('pm-msg').value = text; } };
+const spBlock = () => { const b = spStore('mls-sp-block'); b[spPm.uid] = 1; spStore('mls-sp-block', b); spPm = null; spRender(); };
+$('pm-block').onclick = () => { if (confirm('לחסום את ' + spPm.nick + '? לא תראו יותר הודעות פרטיות מהכינוי הזה.')) spBlock(); };
+$('pm-rep').onclick = () => { if (!confirm('לדווח על ' + spPm.nick + ' ולחסום? ההודעות שקיבלתם בשיחה הזאת יישלחו לבדיקה.')) return;
+  const got = (spPmBy().get(spPm.uid) || {list:[]}).list.filter(p => p.from !== sp.uid).slice(-5).map(p => p.text).join(' | ');
+  if (SAVE_URL) fetch(SAVE_URL, {method:'POST', body: JSON.stringify({kind:'', subject:'דיווח על הודעה פרטית במרחב ההתארגנות', name: spPm.nick, contact:'', area:'', fits:'', text: spDate + ': ' + got, website:''})}).catch(() => {});
+  spBlock(); };
 $('tab-sp').onclick = () => { spShown = true; spRender(); }; $('tab-bd').onclick = () => { spShown = false; spRender(); }; // one of the two shows at a time, so nobody scrolls past one to reach the other
 $('sp-new').onclick = () => { $('sp-card').hidden = !$('sp-card').hidden; $('sp-new').setAttribute('aria-expanded', !$('sp-card').hidden); };
 $('sp-join').onsubmit = async e => { e.preventDefault(); const nick = $('sp-nick').value.trim().replace(/[\/.]/g, ' '), err = t => { $('sp-err').textContent = t; };

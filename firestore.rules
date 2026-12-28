@@ -23,6 +23,14 @@ service cloud.firestore {
         allow delete: if signed() && resource.data.uid == request.auth.uid;
         allow update: if member(d) && open(d) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reports']);
       }
+      // a private message: only its two sides read it; the sender must be a member under the nickname it shows, the receiver a member too
+      match /pm/{id} {
+        allow read: if signed() && (resource.data.from == request.auth.uid || (resource.data.to == request.auth.uid && open(d)));
+        allow create: if member(d) && open(d) && request.resource.data.from == request.auth.uid && request.resource.data.text.size() <= 500
+          && request.resource.data.fromNick == get(/databases/$(db)/documents/rooms/$(d)/members/$(request.auth.uid)).data.nick
+          && exists(/databases/$(db)/documents/rooms/$(d)/members/$(request.resource.data.to));
+        allow delete: if signed() && resource.data.from == request.auth.uid;
+      }
     }
   }
 }
