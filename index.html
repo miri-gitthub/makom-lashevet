@@ -336,6 +336,9 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #pm-list .sp-m{display:flex;flex-direction:column;align-self:flex-end;max-width:88%;margin:0;padding:6px 11px 5px;border:0;border-radius:16px 4px 16px 16px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08)}#pm-list .me{align-self:flex-start;border-radius:4px 16px 16px 16px;background:#fcebe1}
 #pm-list .sp-m p{margin:1px 0 0;font-size:16.5px;line-height:1.4;overflow-wrap:anywhere}#pm-list .sp-m small{align-self:flex-end;font-size:11.5px}
 #pm-form{margin-top:14px}#pm-form div{display:flex;gap:8px}#pm-form .field{flex:1;min-width:0;background:#fff;border:2px solid #1d1a17;border-radius:16px;padding:17px 16px;font-size:19px;font-weight:500}#pm-form .btn{align-self:auto;font-size:17px;padding-inline:20px}
+/* the writing box takes the whole width and is tall; the send button sits under it */
+#sp-chat div,#pm-form div{flex-wrap:wrap}#sp-chat .field,#pm-form .field{flex:1 1 100%;min-height:72px;padding:20px 18px;font-size:20px}#sp-chat .btn,#pm-form .btn{flex:1 1 100%;padding-block:15px;font-size:18px}
+#sp-pmtip{margin:0 0 8px}#sp-list .sp-act .pm-go{font-size:13px;padding:3px 10px}
 </style>
 </head>
 <body>
@@ -400,6 +403,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
       <div id="sp-room" hidden>
         <p class="note" id="sp-me"></p>
         <div id="sp-pms" hidden></div>
+        <p class="note" id="sp-pmtip">להודעה פרטית: לוחצים על "הודעה פרטית" מתחת להודעה של מישהו אחר. רק שניכם רואים אותה.</p>
         <div id="sp-pub">
         <div id="sp-list" aria-live="polite"></div>
         <button type="button" id="sp-new" aria-expanded="false" aria-controls="sp-card">+ הודעה מסודרת חדשה: מה אני מחפש/ת</button>
@@ -1007,7 +1011,7 @@ const spPmNew = () => { if (!sp || !spMe) return 0; const seen = spStore('mls-sp
 function spPmRender(){
   const by = spPmBy(), seen = spStore('mls-sp-pmseen'), mine = seen[spDate] || (seen[spDate] = {});
   if (spPm && !by.has(spPm.uid)) by.set(spPm.uid, {nick: spPm.nick, list:[], got:0});
-  $('sp-pub').hidden = !!spPm; $('sp-pmv').hidden = !spPm; $('sp-pms').hidden = !!spPm || !by.size;
+  $('sp-pub').hidden = !!spPm; $('sp-pmv').hidden = !spPm; $('sp-pmtip').hidden = !!spPm || !sp.pm; $('sp-pms').hidden = !!spPm || !by.size;
   $('sp-pms').replaceChildren(el('small', {textContent:'השיחות הפרטיות שלי'}), ...[...by].map(([u, c]) => el('button', {type:'button', onclick(){ spPm = {uid:u, nick:c.nick}; spRender(); }}, el('bdi', {textContent: c.nick}), c.got > (mine[u] || 0) ? el('i', {title:'הודעה חדשה'}) : '')));
   if (!spPm) return;
   const c = by.get(spPm.uid); mine[spPm.uid] = c.got; spStore('mls-sp-pmseen', seen);
