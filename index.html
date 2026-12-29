@@ -1058,7 +1058,7 @@ function spRender(){
     $('g-join').hidden = inside; $('g-form').hidden = !inside; if (!inside && !$('g-phone').value) $('g-phone').value = spStore('mls-sp').phone || '';
     $('g-won').hidden = !G.formed;
     if (G.formed) { const key = l.map(x => x.uid).sort().join(), c = spPh[G.id] || (spPh[G.id] = {key:'', map:{}});
-      if (tell && c.key !== key) { c.key = key; sp.phones(spDate, G.id, l.map(x => x.uid)).then(r => { c.map = Object.fromEntries(r); spRender(); }).catch(() => {}); }
+      if (tell && c.key !== key) { c.key = key; sp.phones(spDate, G.id, l.map(x => x.uid)).then(r => { c.map = Object.fromEntries(r); if (r.some(x => !x[1]) && (c.n = (c.n || 0) + 1) < 5) setTimeout(() => { c.key = ''; spRender(); }, 2500); spRender(); }).catch(() => {}); } // a phone asked for the moment the group forms can still be refused, so a missing one is asked for again
       $('g-won').replaceChildren(el('div', {className:'won'}, el('b', {}, 'הקבוצה ', el('u', {textContent:'התגבשה'})), el('span', {textContent: tell ? 'ממשיכים בוואטסאפ. אלה הטלפונים של מי שבפנים:' : 'ממשיכים בוואטסאפ. מי שמצטרף רואה את הטלפונים של הקבוצה.'})),
         ...(tell ? l : []).map(x => { const ph = c.map[x.uid] || ''; return el('div', {className:'sp-p'}, el('i', {textContent: x.nick.trim()[0]}), el('div', {}, el('b', {}, el('bdi', {textContent: x.nick})), el('small', {textContent: ph})),
           ph && x.uid !== sp.uid ? el('a', {href:'https://wa.me/' + ph.replace(/\D/g, '').replace(/^0/, '972'), target:'_blank', rel:'noopener', ariaLabel:'וואטסאפ ל' + x.nick}, icon('wa')) : ''); })); }
