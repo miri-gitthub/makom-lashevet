@@ -266,7 +266,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 /* the date field: one quiet line, like a search field */
 .pick.pick{display:block;border:1.5px solid var(--line);border-radius:10px;box-shadow:none;background:var(--card);margin-bottom:12px}
 .pick.pick #p-date{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;width:100%;padding:11px 14px;background:none}
-.pick.pick #p-date::after{content:'▾';margin-inline-start:auto;color:var(--amber-ink)}.pick.pick #p-date[aria-expanded="true"]::after{content:'▴'}
+.pick.pick #p-date::after{content:'';flex:none;width:38px;height:38px;margin-inline-start:auto;border-radius:50%;background:var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f1b16' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/20px no-repeat;transition:transform .2s}.pick.pick #p-date[aria-expanded="true"]::after{transform:rotate(180deg)}
 .pick.pick #p-date b{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:16px}.pick.pick #p-date b span{display:inline;font-size:14px;font-weight:400;color:var(--sec)}
 .cal.cal .off,.cal.cal .day{min-height:42px}.cal.cal .day{border:0}.cal.cal .day[aria-pressed="true"]{border:0;background:var(--amber);box-shadow:0 0 0 2px var(--amber-ink)}
 .cal-head .cnav.cnav{border:0;background:none}
@@ -340,8 +340,8 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #sp-list,#pm-list{max-height:55vh;max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#sp-list>*,#pm-list>*{flex-shrink:0}
 /* the guiding question at the entrance */
 #pick{margin-top:10px;padding:16px 14px;border:1.5px solid var(--line,#e4dfd5);border-radius:16px;background:#fdfbf7}#pick h3{margin:0 0 2px;font-size:24px;line-height:1.25}.pick.pick #p-date{padding:15px 16px;flex-wrap:nowrap;align-items:center}.pick.pick #p-date small{flex:none}.pick.pick #p-date b{font-size:22px}.pick.pick #p-date b span{font-size:16px}.pick.pick #p-date small{font-size:15px}#pick .note{margin:0 0 4px}
-#pick button{display:block;width:100%;margin-top:12px;padding:11px 18px 12px;border:0;border-radius:26px 26px 26px 6px;background:#fae3d6;box-shadow:0 4px 0 #8a3d1f;text-align:start;font:inherit;color:var(--text);cursor:pointer}
-#pick button b{display:block;font:600 16.5px var(--ui)}#pick button b::after{content:' ›'}#pick button:active{transform:translateY(3px);box-shadow:0 1px 0 #8a3d1f}#pick button:hover{background:#f6d6c4}#pick button span{display:block;margin-top:1px;font-size:13.5px;line-height:1.4;color:#4a4438}#pick button small:empty{display:none}#pick button small{display:block;margin-top:3px;font-size:13px;color:#8a3d1f}
+#pick button{position:relative;display:block;width:100%;margin-top:12px;padding:11px 18px 12px;padding-inline-start:68px;border:0;border-radius:26px 26px 26px 6px;background:#fae3d6;box-shadow:0 4px 0 #8a3d1f;text-align:start;font:inherit;color:var(--text);cursor:pointer}
+#pick button b{display:block;font:600 16.5px var(--ui)}#pick button b::after{content:' ›'}#pick .pi{position:absolute;inset-inline-start:14px;top:50%;width:40px;height:40px;margin-top:-20px;padding:9px;border-radius:50%;background:#fff;color:#8a3d1f;stroke-width:1.8;box-shadow:0 1px 3px rgba(138,61,31,.3)}.hd.sec{padding-top:18px;border-top:3px solid var(--text);margin-bottom:14px}#pick button:active{transform:translateY(3px);box-shadow:0 1px 0 #8a3d1f}#pick button:hover{background:#f6d6c4}#pick button span{display:block;margin-top:1px;font-size:13.5px;line-height:1.4;color:#4a4438}#pick button small:empty{display:none}#pick button small{display:block;margin-top:3px;font-size:13px;color:#8a3d1f}
 #pick-back{margin-top:10px;padding:9px 15px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);font:600 14.5px var(--ui);color:var(--text);cursor:pointer}#pick-note:empty{display:none}#pick-note{margin-inline-start:10px;font-size:13.5px;color:#8a3d1f}
 </style>
 </head>
@@ -389,13 +389,14 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 <dialog id="vid" aria-label="סרטון הדרכה"><video controls playsinline preload="none" poster="how.webp" src="how.mp4"></video><button class="btn" id="vid-x">סגירה</button></dialog>
 <main class="wrap">
   <section class="block" id="board">
+    <h2 class="hd sec"><svg class="ico hi" aria-hidden="true"><use href="#i-users"/></svg><span>מתארגנים לשבת ביחד</span></h2>
     <p class="note">כל הודעה נמחקת אחרי התאריך שלה</p>
     <div class="pick"><button type="button" id="p-date" aria-expanded="false" aria-controls="p-dates"><small>תאריך</small><b id="p-date-v"></b></button></div>
     <div class="dates" id="p-dates" hidden></div>
     <button type="button" id="pick-back" hidden>→ חזרה לבחירה</button><small id="pick-note"></small>
     <div id="pick" hidden><h3 class="step"><span>איך מתאים לך <span>להתארגן לשבת?</span></span></h3><p class="note">בוחרים אחד. אפשר לחזור ולשנות בכל רגע.</p>
-      <button type="button" id="tab-sp"><b id="tab-sp-t">כותבים כאן באתר</b><span>מי שרוצה נותן את הטלפון שלו בהודעה פרטית.</span><small id="sp-n"></small></button>
-      <button type="button" id="tab-bd"><b>ישר בוואטסאפ</b><span>מפרסמים שם וטלפון בלוח האישי, לארח או להתארח או שניהם, ופונים זה לזה ישירות.</span><small id="bd-n"></small></button></div>
+      <button type="button" id="tab-sp"><svg class="ico pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><b id="tab-sp-t">כותבים כאן באתר</b><span>מי שרוצה נותן את הטלפון שלו בהודעה פרטית.</span><small id="sp-n"></small></button>
+      <button type="button" id="tab-bd"><svg class="ico pi" aria-hidden="true"><use href="#i-wa"/></svg><b>ישר בוואטסאפ</b><span>מפרסמים שם וטלפון בלוח האישי, לארח או להתארח או שניהם, ופונים זה לזה ישירות.</span><small id="bd-n"></small></button></div>
     <section id="space" hidden>
       <h3 class="step"><span id="sp-t"></span></h3>
       <form id="sp-join" hidden>
