@@ -21,7 +21,25 @@ service cloud.firestore {
         allow read: if (member(d) && open(d)) || (signed() && resource.data.uid == request.auth.uid);
         allow create: if member(d) && open(d) && request.resource.data.uid == request.auth.uid && request.resource.data.text.size() <= 500;
         allow delete: if signed() && resource.data.uid == request.auth.uid;
-        allow update: if member(d) && open(d) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reports']);
+        // anyone in the room may report; only the opener of an organising group may mark it formed
+        allow update: if member(d) && open(d) && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reports'])
+          || (resource.data.uid == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['formed'])));
+      }
+      // who joined an organising group (g is the group's message id): the room sees the names
+      match /in/{k} {
+        allow read: if (member(d) && open(d)) || (signed() && resource.data.uid == request.auth.uid);
+        allow create: if member(d) && open(d) && request.resource.data.uid == request.auth.uid && k == request.resource.data.g + '_' + request.auth.uid
+          && request.resource.data.nick == get(/databases/$(db)/documents/rooms/$(d)/members/$(request.auth.uid)).data.nick;
+        allow delete: if signed() && resource.data.uid == request.auth.uid;
+      }
+      // the phone of someone who joined: hidden from everyone until the group is marked formed, then readable only by those who joined it
+      match /ph/{k} {
+        allow get: if signed() && (resource.data.uid == request.auth.uid || (open(d)
+          && get(/databases/$(db)/documents/rooms/$(d)/msgs/$(resource.data.g)).data.formed == true
+          && exists(/databases/$(db)/documents/rooms/$(d)/in/$(resource.data.g + '_' + request.auth.uid))));
+        allow list: if signed() && resource.data.uid == request.auth.uid;
+        allow create: if member(d) && open(d) && request.resource.data.uid == request.auth.uid && k == request.resource.data.g + '_' + request.auth.uid && request.resource.data.phone.size() <= 15;
+        allow delete: if signed() && resource.data.uid == request.auth.uid;
       }
       // a private message: only its two sides read it; the sender must be a member under the nickname it shows, the receiver a member too
       match /pm/{id} {

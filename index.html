@@ -343,6 +343,25 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #pick button{position:relative;display:block;width:100%;margin-top:12px;padding:11px 18px 12px;padding-inline-start:68px;border:0;border-radius:26px 26px 26px 6px;background:#fae3d6;box-shadow:0 4px 0 #8a3d1f;text-align:start;font:inherit;color:var(--text);cursor:pointer}
 #pick button b{display:block;font:600 16.5px var(--ui)}#pick button b::after{content:' ›'}.pick.pick #p-date{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:center}#p-date .pi{grid-row:1/3;width:42px;height:42px;padding:9px;border-radius:50%;background:#fae3d6;color:#8a3d1f;stroke-width:1.8}.pick.pick #p-date small{grid-column:2;align-self:end}.pick.pick #p-date b{grid-column:2;align-self:start}.pick.pick #p-date::after{grid-column:3;grid-row:1/3}#pick .pi{position:absolute;inset-inline-start:14px;top:50%;width:40px;height:40px;margin-top:-20px;padding:9px;border-radius:50%;background:#fff;color:#8a3d1f;stroke-width:1.8;box-shadow:0 1px 3px rgba(138,61,31,.3)}.hd.sec{padding-top:18px;border-top:3px solid var(--text);margin-bottom:14px}#pick button:active{transform:translateY(3px);box-shadow:0 1px 0 #8a3d1f}#pick button:hover{background:#f6d6c4}#pick button span{display:block;margin-top:1px;font-size:13.5px;line-height:1.4;color:#4a4438}#pick button small:empty{display:none}#pick button small{display:block;margin-top:3px;font-size:13px;color:#8a3d1f}
 #pick-back{margin-top:10px;padding:9px 15px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);font:600 14.5px var(--ui);color:var(--text);cursor:pointer}#pick-note:empty{display:none}#pick-note{margin-inline-start:10px;font-size:13.5px;color:#8a3d1f}
+#pick .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}#pick .two button{display:flex;flex-direction:column;justify-content:flex-start;margin:0;padding:42px 10px 14px;text-align:center;background:#fff;box-shadow:0 0 0 1.5px #e6d8cc}#pick .two button[aria-pressed="true"]{background:#fae3d6;box-shadow:0 4px 0 #8a3d1f}
+#pick .two button b::after{content:none}#pick .two .pi{top:-20px;inset-inline-start:50%;width:52px;height:52px;margin:0;margin-inline-start:-26px;padding:13px;box-shadow:0 0 0 1.5px #e6d8cc}#pick .two [aria-pressed="true"] .pi{background:#8a3d1f;color:#fff;box-shadow:none}#pick .two button:active{transform:none}
+#space .btn{background:#8a3d1f}.sp-h{margin:20px 0 2px;font:600 13.5px var(--ui);color:#8a3d1f}#sp-pub>.sp-h:first-child{margin-top:6px}
+.sp-g{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:var(--text);text-align:start;cursor:pointer}
+.sp-g b{font:600 18px var(--display)}.sp-g small{grid-column:1;font-size:13.5px;color:var(--sec)}.sp-ar{grid-row:1/3;grid-column:2;width:34px;height:34px;border-radius:50%;background:#fae3d6;color:#8a3d1f;display:grid;place-items:center;font-size:18px}
+.sp-done{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:20px;background:#8a3d1f;color:#fff;font:600 12.5px var(--ui);vertical-align:3px}
+.sp-av{display:inline-flex;margin-inline-end:6px;vertical-align:middle}.sp-av i{width:24px;height:24px;margin-inline-start:-7px;border:2px solid var(--card);border-radius:50%;background:#fae3d6;color:#8a3d1f;font:600 11.5px/20px var(--ui);font-style:normal;text-align:center;box-sizing:border-box}.sp-av i:first-child{margin:0}.sp-av i:nth-child(2n){background:#efe3d3}
+#sp-list .sp-m>b i,#g-list .sp-m>b i{font-style:normal;font-weight:400;color:var(--sec)}
+#g-back{display:block;border:0;background:none;padding:4px 0;font:inherit;font-size:14px;color:var(--sec);cursor:pointer}#g-t{margin:6px 0 2px;font:600 24px/1.2 var(--display)}#g-meta{margin:0}
+.g-tip{margin:10px 0 0;padding-inline-start:12px;border-inline-start:3px solid var(--amber);font-size:14px;color:var(--sec)}
+#g-list{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding:10px 8px;border-radius:14px;background:#efeae2;max-height:50vh;max-height:50dvh;overflow-y:auto;overscroll-behavior:contain}#g-list>*{flex-shrink:0}#g-list .empty{margin:6px auto}
+#g-list .sp-m{display:flex;flex-direction:column;align-self:flex-end;max-width:88%;margin:0;padding:6px 11px 5px;border-radius:16px 4px 16px 16px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08)}#g-list .me{align-self:flex-start;border-radius:4px 16px 16px 16px;background:#fcebe1}
+#g-list .sp-m>b{font-size:13.5px;color:#8a3d1f}#g-list .me>b{display:none}#g-list .sp-m p{margin:1px 0 0;font-size:16.5px;line-height:1.4}#g-list .sp-m>small{order:5;align-self:flex-end;font-size:11.5px}#g-list .sp-act{order:6;margin-top:2px;gap:12px}#g-list .sp-act button{font-size:12px;text-decoration:none}
+#g-join{margin-top:16px;padding:18px 16px!important;border-radius:26px 26px 26px 6px;background:#fae3d6}#g-join b{font:600 19px var(--display)}#g-join .field{height:48px;border:0;border-radius:14px;background:#fff;font-size:17px}#g-join p{margin:0;font-size:13.5px;color:#6b4a3a}#g-join .btn{align-self:stretch;height:50px}
+#g-form{margin-top:14px}#g-form div{display:flex;flex-wrap:wrap;gap:8px}#g-form .field{flex:1 1 100%;background:#fff;border:2px solid #1d1a17;border-radius:16px;padding:17px 16px;font-size:19px}#g-form .btn{flex:1 1 100%;height:50px}
+#g-act{margin-top:16px;flex-wrap:wrap}.won{margin-top:12px;padding:20px 18px;border-radius:26px 26px 26px 6px;background:#8a3d1f;color:#fff}.won b{font:600 26px var(--display)}.won u{text-decoration:none;background:linear-gradient(transparent 66%,rgba(240,176,79,.75) 66%)}.won span{display:block;margin-top:4px;font-size:15px}
+.sp-p{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.sp-p>i{flex:none;width:36px;height:36px;border-radius:50%;background:#fae3d6;color:#8a3d1f;font:600 15px/36px var(--ui);font-style:normal;text-align:center}.sp-p div{flex:1}.sp-p b{display:block;font-size:16px}.sp-p small{font-size:14.5px;color:var(--sec)}
+.sp-p a{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #e6d8cc;display:grid;place-items:center;color:#8a3d1f}.sp-p a .ico{width:20px;height:20px}
+#sp-card label{font-size:14px;color:var(--sec)}#sp-card .field{width:100%;box-sizing:border-box;margin-top:4px}
 </style>
 </head>
 <body>
@@ -394,18 +413,19 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     <div class="pick"><button type="button" id="p-date" aria-expanded="false" aria-controls="p-dates"><svg class="ico pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><small>בחירת שבת</small><b id="p-date-v"></b></button></div>
     <div class="dates" id="p-dates" hidden></div>
     <button type="button" id="pick-back" hidden>→ חזרה לבחירה</button><small id="pick-note"></small>
-    <div id="pick" hidden><h3 class="step"><span>איך מתאים לך <span>להתארגן לשבת?</span></span></h3><p class="note">בוחרים אחד. אפשר לחזור ולשנות בכל רגע.</p>
-      <button type="button" id="tab-sp"><svg class="ico pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><b id="tab-sp-t">כותבים כאן באתר</b><span>מי שרוצה נותן את הטלפון שלו, לכולם או בהודעה פרטית.</span><small id="sp-n"></small></button>
-      <button type="button" id="tab-bd"><svg class="ico pi" aria-hidden="true"><use href="#i-wa"/></svg><b>ישר בוואטסאפ</b><span>מפרסמים שם וטלפון בלוח, לארח, להתארח או להתארגן ביחד, ופונים זה לזה ישירות.</span><small id="bd-n"></small></button></div>
+    <div id="pick" hidden><h3 class="step"><span>מה מתאים לך <span>לשבת הזאת?</span></span></h3>
+      <div class="two"><button type="button" id="tab-bd" aria-pressed="false"><svg class="ico pi" aria-hidden="true"><use href="#i-house"/></svg><b>לארח או להתארח</b><span>עם שם וטלפון, פונים ישר בוואטסאפ</span><small id="bd-n"></small></button>
+      <button type="button" id="tab-sp" aria-pressed="false"><svg class="ico pi" aria-hidden="true"><use href="#i-users"/></svg><b id="tab-sp-t">להתארגן ביחד</b><span>עם שם בלבד, מתחילים כאן באתר</span><small id="sp-n"></small></button></div></div>
     <section id="space" hidden>
       <h3 class="step"><span id="sp-t"></span></h3>
       <form id="sp-join" hidden>
-        <p class="note">מקום לדבר ולהתארגן יחד לשבת הזו. נכנסים עם שם.</p>
-        <label for="sp-nick">השם שלי<input class="field" id="sp-nick" maxlength="20" autocomplete="off" placeholder="למשל: אמא של נועם"></label>
+        <p class="note">נכנסים עם שם בלבד, בלי טלפון. הפרטים עוזרים לאחרים לדעת מי אני.</p>
+        <label for="sp-nick">השם שלי<input class="field" id="sp-nick" maxlength="20" autocomplete="off" placeholder="שם פרטי ומשפחה"></label>
         <small>אני מגיע/ה</small><div class="seg" id="sp-who" role="group" aria-label="אני מגיע/ה"></div>
         <small>אזור</small><div class="seg" id="sp-area" role="group" aria-label="אזור"></div>
+        <small>מי אני, לא חובה</small><div class="seg" id="sp-gender" role="group" aria-label="אישה או גבר"></div><div class="seg" id="sp-sector" role="group" aria-label="רמה דתית"></div><div class="seg" id="sp-age" role="group" aria-label="גיל"></div><div class="seg" id="sp-status" role="group" aria-label="סטטוס"></div>
         <p class="note" id="sp-err" role="status"></p>
-        <button class="btn" id="sp-in">אני בפנים</button>
+        <button class="btn" id="sp-in">כניסה להתארגנויות</button>
         <p class="note" id="sp-lock"></p>
       </form>
       <div id="sp-room" hidden>
@@ -413,18 +433,30 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
         <div id="sp-pms" hidden></div>
         <p class="note" id="sp-pmtip">להודעה פרטית: לוחצים על "הודעה פרטית" מתחת להודעה של מישהו אחר. רק שניכם רואים אותה.</p>
         <div id="sp-pub">
-        <div id="sp-list" aria-live="polite"></div>
-        <button type="button" id="sp-new" aria-expanded="false" aria-controls="sp-card">+ הודעה מסודרת חדשה: מה אני מחפש/ת</button>
+        <h4 class="sp-h">ההתארגנויות של השבת הזאת</h4>
+        <div id="sp-groups"></div>
+        <button type="button" id="sp-new" aria-expanded="false" aria-controls="sp-card">+ פתיחת התארגנות</button>
         <form id="sp-card" hidden>
-          <small>מה אני מחפש/ת</small><div class="seg" id="sc-want" role="group" aria-label="מה אני מחפש/ת"></div>
-          <small>רמה דתית</small><div class="seg" id="sc-sector" role="group" aria-label="רמה דתית"></div>
-          <small>מתאים ל</small><div class="seg" id="sc-group" role="group" aria-label="מתאים ל"></div>
-          <label for="sc-text">כמה מילים, לא חובה<textarea id="sc-text" maxlength="300"></textarea></label>
+          <label for="sc-name">שם ההתארגנות, בשורה אחת<input class="field" id="sc-name" maxlength="60" autocomplete="off" placeholder="למשל: סעודת ליל שבת במרכז"></label>
+          <label for="sc-phone" id="sc-phone-l">הטלפון שלי<input class="field" id="sc-phone" inputmode="tel" autocomplete="tel" maxlength="15"></label>
+          <p class="note" id="sc-hid">הטלפון מוסתר. הוא יופיע רק למי שהצטרף להתארגנות, ורק אחרי שתסמנו שהקבוצה התגבשה.</p>
           <p class="note" id="sc-err" role="status"></p>
-          <button class="btn">פרסום במרחב</button>
+          <button class="btn">פתיחה</button>
         </form>
+        <h4 class="sp-h">מדברים עם כולם</h4>
+        <div id="sp-list" aria-live="polite"></div>
         <form id="sp-chat"><p id="sp-re" hidden></p><div><input class="field" id="sp-msg" maxlength="500" autocomplete="off" aria-label="הודעה"><button class="btn">שליחה</button></div></form>
         <p class="note">המרחב גלוי לכל מי שהצטרף אליו. מי שכותב כאן טלפון עושה זאת על אחריותו. הכול נעלם אחרי השבת.</p>
+        </div>
+        <div id="sp-gv" hidden>
+          <button type="button" id="g-back">→ לכל ההתארגנויות</button>
+          <h4 id="g-t"></h4><p class="note" id="g-meta"></p>
+          <div id="g-won" hidden></div>
+          <p class="g-tip">כשהקבוצה מוכנה, פותחים קבוצת וואטסאפ וממשיכים שם.</p>
+          <div id="g-list" aria-live="polite"></div>
+          <form id="g-join" hidden><b>רוצה להצטרף?</b><input class="field" id="g-phone" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="הטלפון שלי" aria-label="הטלפון שלי"><p>הטלפון מוסתר. הוא יופיע רק למי שהצטרף, ורק אחרי שהקבוצה התגבשה.</p><p class="note" id="g-err" role="status"></p><button class="btn">אני בפנים</button></form>
+          <form id="g-form" hidden><div><input class="field" id="g-msg" maxlength="500" autocomplete="off" aria-label="הודעה להתארגנות" placeholder="כותבים להתארגנות..."><button class="btn">שליחה</button></div></form>
+          <div class="sp-act" id="g-act"></div>
         </div>
         <div id="sp-pmv" hidden>
           <button type="button" id="pm-back">→ חזרה למרחב ההתארגנות</button>
@@ -661,7 +693,7 @@ function fillFits(list){ $('f-fit').replaceChildren($('f-fit-l'), ...list.map((f
 
 // what a board notice asks for: each has its own colour and icon, on the card and in the filter
 // kind of hosting: three kinds, each with its own options. A notice keeps them as "kind: option"; WANTS below names the older values so old notices still show
-const KINDS = {'לארח':['סעודות בבית', 'סעודות ולינה בבית'], 'להתארח':['סעודות בבית', 'סעודות ולינה בבית'], 'התארגנות':['שבת בדירה', 'סעודות']};
+const KINDS = {'לארח':['סעודות בבית', 'סעודות ולינה בבית'], 'להתארח':['סעודות בבית', 'סעודות ולינה בבית']};
 const KIND_LOOK = {'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'התארגנות':['c-join','users']};
 const kindOf = w => /מיוחד/.test(w) ? '' : w.startsWith('להתארח') ? 'להתארח' : w.startsWith('לארח') ? 'לארח' : 'התארגנות'; // an old "סעודה משותפת" or "שבת בטבע" counts as התארגנות
 const WANTS = {'להתארגן ביחד':['c-join','users'], 'עם ילד מיוחד':['c-special','heart'], 'שבת יחד לילדים מיוחדים':['c-insta','users'], 'לארח':['c-homes','house'], 'להתארח':['c-groups','chair'], 'סעודה משותפת':['c-orgs','heart'], 'שבת בטבע':['c-nature','leaf']};
@@ -949,8 +981,9 @@ recall(); renderBoard(); loadBoard(); openForm('board', null, true);
 // ---- the organising space: one live room for each Shabbat, entered with a nickname and no phone (Firestore) ----
 const FB = {apiKey:"AIzaSyC9umASGJx76OZO2sDRfq00yro2MCwA-pc", authDomain:"makom-lashevet.firebaseapp.com", projectId:"makom-lashevet", storageBucket:"makom-lashevet.firebasestorage.app", messagingSenderId:"766084835072", appId:"1:766084835072:web:f1b47b0187d64f211eb5e5"}; // public by design; access is guarded by firestore.rules
 const SP_WANTS = ['סעודה משותפת', 'שבת שלמה יחד', 'שבת בטבע', 'פעילות לילדים', 'אחר'], SP_AREAS = ['צפון', 'מרכז', 'ירושלים', 'דרום'], SP_HIDE = 3; // SP_HIDE: reports from different people that hide a message
-let sp = null, spDate = '', spMe = null, spCount = {}, spMsgs = [], spStop = [], spShown = false, spPick = '', spOff = false, spReply = '', spPms = [], spPm = null, spStick = true;
-const spIn = {nick:'', who:'', area:''}, spNew = {want:'', sector:'', group:''}, spOpened = new Set(); // spOpened: the structured messages I opened
+let sp = null, spDate = '', spMe = null, spCount = {}, spMsgs = [], spStop = [], spShown = false, spPick = '', spOff = false, spReply = '', spPms = [], spPm = null, spStick = true, spInList = [], spG = null, spGn = -1, spPh = {};
+const spIn = {nick:'', who:'', area:'', gender:'', sector:'', age:'', status:''};
+const spBio = m => [m.gender, m.sector, m.age, m.status, m.who, m.area].filter(Boolean).join(' · '), spPhoneOk = v => /^0\d{8,9}$/.test(v.replace(/\D/g, ''));
 const spStore = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)) || {}; localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return {}; } };
 async function spFirebase(){
   const V = 'https://www.gstatic.com/firebasejs/11.0.2/firebase-', [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(V + n + '.js')));
@@ -963,7 +996,13 @@ async function spFirebase(){
       if (taken.exists() && taken.data().uid !== uid) throw new Error('taken');
       if (!taken.exists()) t.set(n, {uid}); t.set(mine, m); if (!had) t.set(room(d), {members: F.increment(1)}, {merge:true}); }),
     watchMsgs: (d, cb) => F.onSnapshot(F.query(col(d, 'msgs'), F.orderBy('at')), x => cb(x.docs.map(m => { const v = m.data({serverTimestamps:'estimate'}); return {...v, id:m.id, at: v.at ? v.at.toDate() : new Date()}; }))),
-    post: (d, m) => { const b = F.writeBatch(db); b.set(F.doc(col(d, 'msgs')), {...m, uid, reports:[], at: F.serverTimestamp()}); b.set(room(d), {msgs: F.increment(1)}, {merge:true}); return b.commit(); },
+    post: (d, m) => { const r = F.doc(col(d, 'msgs')), b = F.writeBatch(db); b.set(r, {...m, uid, reports:[], at: F.serverTimestamp()}); b.set(room(d), {msgs: F.increment(1)}, {merge:true}); return b.commit().then(() => r.id); },
+    // an organising group is a 'card' message; who joined it is public to the room, their phones are hidden until its opener marks it formed
+    watchIn: (d, cb) => F.onSnapshot(col(d, 'in'), x => cb(x.docs.map(m => m.data())), () => { L.joinG = null; cb([]); }), // refused: the rules for groups are not published yet, so groups stay open threads without joining
+    joinG: (d, g, nick, phone) => { const b = F.writeBatch(db), k = g + '_' + uid; b.set(F.doc(col(d, 'in'), k), {g, uid, nick}); b.set(F.doc(col(d, 'ph'), k), {g, uid, phone}); return b.commit(); },
+    leaveG: (d, g) => { const b = F.writeBatch(db), k = g + '_' + uid; b.delete(F.doc(col(d, 'in'), k)); b.delete(F.doc(col(d, 'ph'), k)); return b.commit(); },
+    form: (d, g) => F.updateDoc(F.doc(col(d, 'msgs'), g), {formed: true}),
+    phones: (d, g, uids) => Promise.all(uids.map(u => F.getDoc(F.doc(col(d, 'ph'), g + '_' + u)).then(x => [u, (x.data() || {}).phone || ''], () => [u, '']))),
     del: (d, id) => { const b = F.writeBatch(db); b.delete(F.doc(col(d, 'msgs'), id)); b.set(room(d), {msgs: F.increment(-1)}, {merge:true}); return b.commit(); },
     report: (d, id) => F.updateDoc(F.doc(col(d, 'msgs'), id), {reports: F.arrayUnion(uid)}),
     // after its Shabbat a room is closed to everyone; what I wrote there is erased on my next visit
@@ -971,42 +1010,63 @@ async function spFirebase(){
     watchPm: (d, cb) => { const got = {from:[], to:[]}, stop = ['from', 'to'].map(k => F.onSnapshot(F.query(col(d, 'pm'), F.where(k, '==', uid)), x => { got[k] = x.docs.map(m => { const v = m.data({serverTimestamps:'estimate'}); return {...v, id:m.id, at: v.at ? v.at.toDate() : new Date()}; }); cb([...got.from, ...got.to].sort((a, b) => a.at - b.at)); }, () => { L.pm = null; cb([]); })); // refused: the rules for private messages are not published yet, so the button stays hidden
       return () => stop.forEach(f => f()); },
     pm: (d, m) => F.addDoc(col(d, 'pm'), {...m, from: uid, at: F.serverTimestamp()}),
-    sweep: async d => { for (const [c, k] of [['msgs', 'uid'], ['pm', 'from']]) for (const m of (await F.getDocs(F.query(col(d, c), F.where(k, '==', uid)))).docs) await F.deleteDoc(m.ref); }};
+    sweep: async d => { for (const [c, k] of [['msgs', 'uid'], ['pm', 'from'], ['in', 'uid'], ['ph', 'uid']]) for (const m of (await F.getDocs(F.query(col(d, c), F.where(k, '==', uid)))).docs) await F.deleteDoc(m.ref); }};
   return L;
 }
-function spWatch(){ spStop.forEach(f => f()); spStop = []; spMe = null; spCount = {}; spMsgs = []; spReply = ''; spPms = []; spPm = null; spStick = true; const d = spDate = curDate; if (!sp) return;
+function spWatch(){ spStop.forEach(f => f()); spStop = []; spMe = null; spCount = {}; spMsgs = []; spReply = ''; spPms = []; spPm = null; spStick = true; spInList = []; spG = null; spPh = {}; const d = spDate = curDate; if (!sp) return;
   spStop.push(sp.watchRoom(d, c => { if (d === spDate) { spCount = c; spRender(); } }));
   sp.me(d).then(m => { if (d === spDate && m) spEnter(m); }).catch(() => {}); }
 function spEnter(m){ spMe = m; const d = spDate; spStop.push(sp.watchMsgs(d, list => { if (d !== spDate) return; spMsgs = list; spRender(); }));
-  if (sp.watchPm) spStop.push(sp.watchPm(d, list => { if (d !== spDate) return; spPms = list; spRender(); })); spRender(); }
+  if (sp.watchPm) spStop.push(sp.watchPm(d, list => { if (d !== spDate) return; spPms = list; spRender(); }));
+  if (sp.watchIn) spStop.push(sp.watchIn(d, list => { if (d !== spDate) return; spInList = list; spRender(); })); spRender(); }
 const spSeg = (id, list, obj, key) => $(id).replaceChildren(...list.map(v => el('button', {type:'button', ariaPressed: String(obj[key] === v), textContent: v, onclick(){ obj[key] = obj[key] === v ? '' : v; spRender(); }})));
 const spTime = new Intl.DateTimeFormat('he', {weekday:'long', hour:'2-digit', minute:'2-digit'});
 function spRender(){
   const on = !!(FB || window.SP_LAYER) && !spOff; if (!on) { $('pick').hidden = $('pick-back').hidden = $('space').hidden = true; $('bd-view').hidden = false; return; }
   if (spDate !== curDate) spWatch();
   const shown = spMsgs.filter(m => (m.reports || []).length < SP_HIDE), seen = spStore('mls-sp-seen'), fresh = spMe ? Math.max(0, shown.length - (seen[spDate] || 0)) : 0;
-  $('sp-n').textContent = [(spCount.members || 0) + ' בפנים', fresh ? fresh + ' חדשות' : (spCount.msgs || 0) + ' הודעות', spPmNew() && 'הודעה פרטית חדשה'].filter(Boolean).join(' · '); $('bd-n').textContent = $('b-n').textContent;
-  spShown = spPick === 'sp'; $('pick').hidden = !!spPick; $('pick-back').hidden = !spPick; $('space').hidden = !spShown; $('bd-view').hidden = spPick !== 'bd'; // until someone chooses, only the question shows
-  $('pick-note').textContent = spPick === 'bd' && spPmNew() ? 'באתר מחכה הודעה פרטית חדשה' : ''; if (!spShown) return;
-  $('sp-t').replaceChildren('מרחב ההתארגנות ', el('span', {textContent: 'ל' + dayName(curDate) + ', ' + span(curDate)}));
+  $('sp-n').textContent = [(spCount.members || 0) + ' בפנים', fresh && fresh + ' חדשות', spPmNew() && 'הודעה פרטית חדשה'].filter(Boolean).join(' · '); $('bd-n').textContent = $('b-n').textContent;
+  spShown = spPick === 'sp'; $('pick').hidden = false; $('pick-back').hidden = true; $('tab-sp').ariaPressed = String(spPick === 'sp'); $('tab-bd').ariaPressed = String(spPick === 'bd'); $('space').hidden = !spShown; $('bd-view').hidden = spPick !== 'bd'; // until someone chooses, only the question shows
+  if (!spShown) return;
+  $('sp-t').replaceChildren('מתארגנים ביחד ', el('span', {textContent: 'ל' + dayName(curDate) + ', ' + span(curDate)}));
   $('sp-join').hidden = !!spMe; $('sp-room').hidden = !spMe; $('sp-in').disabled = !sp;
-  if (!spMe) { spSeg('sp-who', ['לבד', 'עם ילדים'], spIn, 'who'); spSeg('sp-area', SP_AREAS, spIn, 'area');
-    $('sp-lock').textContent = (spCount.members || 0) + ' כבר במרחב, ' + (spCount.msgs || 0) + ' הודעות. את ההודעות רואים רק אחרי שנכנסים.'; return; }
+  if (!spMe) { spSeg('sp-who', ['לבד', 'עם ילדים'], spIn, 'who'); spSeg('sp-area', SP_AREAS, spIn, 'area'); spSeg('sp-gender', ['אישה', 'גבר'], spIn, 'gender'); spSeg('sp-sector', SECTORS, spIn, 'sector'); spSeg('sp-age', AGES, spIn, 'age'); spSeg('sp-status', STATUSES, spIn, 'status');
+    $('sp-lock').textContent = (spCount.members || 0) + ' כבר בפנים. את ההתארגנויות ואת ההודעות רואים רק אחרי שנכנסים.'; return; }
   $('sp-me').textContent = (spCount.members || 0) + ' במרחב · אני: ' + spMe.nick;
-  spSeg('sc-want', SP_WANTS, spNew, 'want'); spSeg('sc-sector', SECTORS, spNew, 'sector'); spSeg('sc-group', Object.keys(GROUPS), spNew, 'group');
   const bit = m => (m.text || m.want || '').slice(0, 60), answer = m => { spReply = m.id; spRender(); $('sp-msg').focus(); };
   const jump = id => { const t = document.getElementById('m-' + id); if (!t) return; const d = t.closest('details'); if (d) d.open = true; t.scrollIntoView({block:'center', behavior:'smooth'}); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1500); };
   const quote = m => { if (!m.re) return ''; const t = shown.find(x => x.id === m.re); return t ? el('button', {type:'button', className:'sp-q', onclick(){ jump(t.id); }}, el('bdi', {textContent: t.nick}), ': ' + bit(t)) : el('span', {className:'sp-q', textContent:'הודעה שנמחקה'}); };
-  const act = m => el('div', {className:'sp-act'}, ...[el('button', {type:'button', textContent:'תשובה לכולם', onclick(){ answer(m); }}), m.uid !== sp.uid && sp.pm && el('button', {type:'button', className:'pm-go', textContent:'הודעה פרטית', onclick(){ spPm = {uid: m.uid, nick: m.nick}; spRender(); $('pm-msg').focus(); }}),
+  const act = (m, g) => el('div', {className:'sp-act'}, ...[!g && el('button', {type:'button', textContent:'תשובה לכולם', onclick(){ answer(m); }}), m.uid !== sp.uid && sp.pm && el('button', {type:'button', className:'pm-go', textContent:'הודעה פרטית', onclick(){ spPm = {uid: m.uid, nick: m.nick}; spG = null; spRender(); $('pm-msg').focus(); }}),
     m.uid === sp.uid ? el('button', {type:'button', textContent:'מחיקה', onclick(){ if (confirm('למחוק את ההודעה?')) sp.del(spDate, m.id); }})
       : !(m.reports || []).includes(sp.uid) && el('button', {type:'button', textContent:'דיווח', onclick(){ if (!confirm('לדווח על ההודעה? אחרי ' + SP_HIDE + ' דיווחים היא מוסתרת.')) return; sp.report(spDate, m.id);
           if ((m.reports || []).length === SP_HIDE - 1 && SAVE_URL) fetch(SAVE_URL, {method:'POST', body: JSON.stringify({kind:'', subject:'הודעה במרחב ההתארגנות הוסתרה אחרי דיווחים', name: m.nick, contact:'', area:'', fits:'', text: spDate + ': ' + (m.want || '') + ' ' + m.text, website:''})}).catch(() => {}); }})].filter(Boolean));
-  const chat = m => el('div', {className:'sp-m' + (m.uid === sp.uid ? ' me' : ''), id:'m-' + m.id}, el('b', {}, el('bdi', {textContent: m.nick})), ' ', el('small', {textContent: spTime.format(m.at)}), quote(m), el('p', {textContent: m.text}), act(m)); // a press on the text does nothing: it used to start a public answer, which people took for a private one
+  const chat = (m, g) => el('div', {className:'sp-m' + (m.uid === sp.uid ? ' me' : ''), id:'m-' + m.id}, el('b', {}, el('bdi', {textContent: m.nick}), m.bio ? el('i', {textContent:' · ' + m.bio}) : ''), ' ', el('small', {textContent: spTime.format(m.at)}), quote(m), el('p', {textContent: m.text}), act(m, g)); // a press on the text does nothing: it used to start a public answer, which people took for a private one
   const box = $('sp-list'), at = box.scrollTop; // the messages scroll inside their own window; it stays on the newest unless the reader scrolled up
-  $('sp-list').className = 'sp-list'; $('sp-list').replaceChildren(...shown.filter(m => !m.parent).map(m => m.kind !== 'card' ? chat(m) : el('details', {className:'sp-card' + (m.uid === sp.uid ? ' me' : ''), id:'m-' + m.id, open: spOpened.has(m.id), ontoggle(e){ e.target.open ? spOpened.add(m.id) : spOpened.delete(m.id); }},
-    el('summary', {}, el('b', {}, el('bdi', {textContent: m.nick})), el('span', {className:'sp-want', textContent: m.want}), (n => n ? el('small', {textContent: n === 1 ? 'תשובה אחת' : n + ' תשובות'}) : '')(shown.filter(r => r.parent === m.id).length), el('i', {ariaHidden:'true', textContent:'▾'})),
-    m.text ? el('p', {className:'sp-text', textContent: m.text}) : '', el('span', {className:'sp-tags'}, ...[[m.who, 'k5'], [m.area, 'k7'], [m.sector, 'k1'], [m.group, 'k6']].filter(x => x[0]).map(([t, c]) => el('span', {className:'tag ' + c, textContent: t}))), el('small', {textContent: spTime.format(m.at)}),
-    el('div', {className:'sp-rep'}, ...shown.filter(r => r.parent === m.id).map(chat)), act(m))));
+  $('sp-list').className = 'sp-list'; $('sp-list').replaceChildren(...shown.filter(m => !m.parent && m.kind !== 'card').map(m => chat(m)));
+  // the organising groups: everyone in the room reads any of them; joining takes a phone that stays hidden until the opener marks the group formed
+  const groups = shown.filter(m => m.kind === 'card'), gName = m => m.text || m.want || 'התארגנות', inG = g => spInList.filter(x => x.g === g), amIn = g => !sp.joinG || inG(g).some(x => x.uid === sp.uid);
+  const av = l => l.length ? el('span', {className:'sp-av'}, ...l.slice(0, 4).map(x => el('i', {textContent: x.nick.trim()[0]}))) : '';
+  $('sp-groups').replaceChildren(...groups.map(m => { const l = inG(m.id); return el('button', {type:'button', className:'sp-g', onclick(){ spG = m.id; spGn = -1; spRender(); }}, el('b', {}, el('bdi', {textContent: gName(m)}), m.formed ? el('span', {className:'sp-done', textContent:'התגבשה'}) : ''), el('span', {className:'sp-ar', ariaHidden:'true', textContent:'‹'}),
+    el('small', {}, av(l), l.length ? l.length + ' בפנים: ' + l.slice(0, 4).map(x => x.nick).join(', ') + (l.length > 4 ? ' ועוד ' + (l.length - 4) : '') : 'פתח/ה: ' + m.nick)); }));
+  if (!groups.length) $('sp-groups').append(el('p', {className:'empty', textContent:'עוד אין התארגנויות לשבת הזאת. אפשר לפתוח את הראשונה'}));
+  const mineG = groups.some(m => m.uid === sp.uid); $('sp-new').hidden = mineG; if (mineG) $('sp-card').hidden = true; $('sc-phone-l').hidden = $('sc-hid').hidden = !sp.joinG; // one group a person for each Shabbat
+  const G = spG && groups.find(m => m.id === spG); if (!G) spG = null;
+  if (G) { const l = inG(G.id), mine = G.uid === sp.uid, inside = amIn(G.id), msgs = shown.filter(r => r.parent === G.id), tell = sp.joinG && inside;
+    $('g-t').textContent = gName(G); $('g-meta').replaceChildren(av(l), 'פתח/ה: ', el('bdi', {textContent: G.nick}), l.length ? ' · ' + l.length + ' בפנים: ' + l.map(x => x.nick).join(', ') : '');
+    $('g-list').replaceChildren(...msgs.map(m => chat(m, true))); if (!msgs.length) $('g-list').append(el('p', {className:'empty', textContent:'עוד לא נכתב כאן כלום'}));
+    if (spGn !== msgs.length) { $('g-list').scrollTop = $('g-list').scrollHeight; spGn = msgs.length; }
+    $('g-join').hidden = inside; $('g-form').hidden = !inside; if (!inside && !$('g-phone').value) $('g-phone').value = spStore('mls-sp').phone || '';
+    $('g-won').hidden = !G.formed;
+    if (G.formed) { const key = l.map(x => x.uid).sort().join(), c = spPh[G.id] || (spPh[G.id] = {key:'', map:{}});
+      if (tell && c.key !== key) { c.key = key; sp.phones(spDate, G.id, l.map(x => x.uid)).then(r => { c.map = Object.fromEntries(r); spRender(); }).catch(() => {}); }
+      $('g-won').replaceChildren(el('div', {className:'won'}, el('b', {}, 'הקבוצה ', el('u', {textContent:'התגבשה'})), el('span', {textContent: tell ? 'ממשיכים בוואטסאפ. אלה הטלפונים של מי שבפנים:' : 'ממשיכים בוואטסאפ. מי שמצטרף רואה את הטלפונים של הקבוצה.'})),
+        ...(tell ? l : []).map(x => { const ph = c.map[x.uid] || ''; return el('div', {className:'sp-p'}, el('i', {textContent: x.nick.trim()[0]}), el('div', {}, el('b', {}, el('bdi', {textContent: x.nick})), el('small', {textContent: ph})),
+          ph && x.uid !== sp.uid ? el('a', {href:'https://wa.me/' + ph.replace(/\D/g, '').replace(/^0/, '972'), target:'_blank', rel:'noopener', ariaLabel:'וואטסאפ ל' + x.nick}, icon('wa')) : ''); })); }
+    const others = msgs.some(r => r.uid !== sp.uid) || l.some(x => x.uid !== sp.uid), b = (t, f) => el('button', {type:'button', textContent: t, onclick: f});
+    $('g-act').replaceChildren(...[mine && !G.formed && b('סימון: הקבוצה התגבשה', () => { if (confirm('לסמן שהקבוצה התגבשה? מי שהצטרף יראה את הטלפונים של שאר המצטרפים.')) sp.form(spDate, G.id); }),
+      mine && !others && b('מחיקת ההתארגנות', () => { if (!confirm('למחוק את ההתארגנות?')) return; if (sp.joinG) sp.leaveG(spDate, G.id).catch(() => {}); sp.del(spDate, G.id); }), // once someone else joined or wrote, it stays
+      !mine && tell && b('יציאה מההתארגנות', () => { if (confirm('לצאת מההתארגנות? הטלפון שלך יימחק ממנה.')) sp.leaveG(spDate, G.id); }),
+      !mine && !(G.reports || []).includes(sp.uid) && b('דיווח', () => { if (confirm('לדווח על ההתארגנות? אחרי ' + SP_HIDE + ' דיווחים היא מוסתרת.')) sp.report(spDate, G.id); })].filter(Boolean)); }
   if (!$('sp-list').children.length) $('sp-list').append(el('p', {className:'empty', textContent:'עוד אין הודעות במרחב. אפשר להיות הראשונים'}));
   box.scrollTop = spStick ? box.scrollHeight : at;
   const to = shown.find(m => m.id === spReply); if (!to) spReply = '';
@@ -1021,7 +1081,7 @@ const spPmNew = () => { if (!sp || !spMe) return 0; const seen = spStore('mls-sp
 function spPmRender(){
   const by = spPmBy(), seen = spStore('mls-sp-pmseen'), mine = seen[spDate] || (seen[spDate] = {});
   if (spPm && !by.has(spPm.uid)) by.set(spPm.uid, {nick: spPm.nick, list:[], got:0});
-  $('sp-pub').hidden = !!spPm; $('sp-pmv').hidden = !spPm; $('sp-pmtip').hidden = !!spPm || !sp.pm; $('sp-pms').hidden = !!spPm || !by.size;
+  $('sp-pub').hidden = !!spPm || !!spG; $('sp-gv').hidden = !!spPm || !spG; $('sp-pmv').hidden = !spPm; $('sp-pmtip').hidden = !!spPm || !!spG || !sp.pm; $('sp-pms').hidden = !!spPm || !by.size;
   $('sp-pms').replaceChildren(el('small', {textContent:'השיחות הפרטיות שלי'}), ...[...by].map(([u, c]) => el('button', {type:'button', onclick(){ spPm = {uid:u, nick:c.nick}; spRender(); }}, el('bdi', {textContent: c.nick}), c.got > (mine[u] || 0) ? el('i', {title:'הודעה חדשה'}) : '')));
   if (!spPm) return;
   const c = by.get(spPm.uid); mine[spPm.uid] = c.got; spStore('mls-sp-pmseen', seen);
@@ -1031,7 +1091,7 @@ function spPmRender(){
   if (!c.list.length) $('pm-list').append(el('p', {className:'empty', textContent:'עוד לא נכתב כאן כלום'}));
   $('pm-msg').placeholder = 'כותבים ל' + spPm.nick + '...'; $('pm-list').scrollTop = $('pm-list').scrollHeight;
 }
-$('pm-back').onclick = () => { spPm = null; spRender(); };
+$('pm-back').onclick = () => { spPm = null; spRender(); }; $('g-back').onclick = () => { spG = null; spRender(); };
 $('sp-list').onscroll = e => { const b = e.target; spStick = b.scrollHeight - b.scrollTop - b.clientHeight < 60; };
 $('pm-form').onsubmit = async e => { e.preventDefault(); const text = $('pm-msg').value.trim(); if (!text || !spPm) return; $('pm-msg').value = '';
   try { await sp.pm(spDate, {to: spPm.uid, toNick: spPm.nick, fromNick: spMe.nick, text}); const k = spStore('mls-sp-mine'); k[spDate] = 1; spStore('mls-sp-mine', k); } catch(x) { $('pm-msg').value = text; } };
@@ -1042,22 +1102,28 @@ $('pm-rep').onclick = () => { if (!confirm('לדווח על ' + spPm.nick + ' ו
   if (SAVE_URL) fetch(SAVE_URL, {method:'POST', body: JSON.stringify({kind:'', subject:'דיווח על הודעה פרטית במרחב ההתארגנות', name: spPm.nick, contact:'', area:'', fits:'', text: spDate + ': ' + got, website:''})}).catch(() => {});
   spBlock(); };
 const spChoose = v => { spPick = v; spRender(); }; // not remembered: every visit starts with the question, because someone may want both
-$('tab-sp').onclick = () => spChoose('sp'); $('tab-bd').onclick = () => spChoose('bd'); $('pick-back').onclick = () => spChoose('');
-$('sp-new').onclick = () => { $('sp-card').hidden = !$('sp-card').hidden; $('sp-new').setAttribute('aria-expanded', !$('sp-card').hidden); };
+$('tab-sp').onclick = () => spChoose('sp'); $('tab-bd').onclick = () => spChoose('bd');
+$('sp-new').onclick = () => { $('sp-card').hidden = !$('sp-card').hidden; $('sp-new').setAttribute('aria-expanded', !$('sp-card').hidden); if (!$('sc-phone').value) $('sc-phone').value = spStore('mls-sp').phone || ''; };
 $('sp-join').onsubmit = async e => { e.preventDefault(); const nick = $('sp-nick').value.trim().replace(/[\/.]/g, ' '), err = t => { $('sp-err').textContent = t; };
   if (nick.length < 2) return err('כותבים שם, לפחות שתי אותיות'); if (!spIn.who) return err('מסמנים: לבד או עם ילדים');
-  const m = {nick, who: spIn.who, area: spIn.area}; $('sp-in').disabled = true; err('');
+  const m = {...spIn, nick}; $('sp-in').disabled = true; err('');
   try { await sp.join(spDate, m); spStore('mls-sp', m); spEnter(m); } catch(x) { err(x.message === 'taken' ? 'כבר יש כאן מישהו בשם הזה. הוסיפו עוד מילה, למשל שם משפחה' : 'לא הצליח. נסו שוב בעוד רגע'); }
   $('sp-in').disabled = false; };
-const spPost = m => (spStick = !m.parent || spStick, sp.post(spDate, {nick: spMe.nick, who: spMe.who, area: spMe.area, ...m}).then(() => { const k = spStore('mls-sp-mine'); k[spDate] = 1; spStore('mls-sp-mine', k); }));
-$('sp-card').onsubmit = async e => { e.preventDefault(); if (!spNew.want) { $('sc-err').textContent = 'מסמנים מה אני מחפש/ת'; return; } $('sc-err').textContent = '';
-  try { await spPost({kind:'card', parent:'', want: spNew.want, sector: spNew.sector, group: spNew.group, text: $('sc-text').value.trim()}); $('sc-text').value = ''; spNew.want = spNew.sector = spNew.group = ''; $('sp-new').click(); spRender(); }
-  catch(x) { $('sc-err').textContent = 'לא נשלח. נסו שוב בעוד רגע'; } };
+const spPost = m => (spStick = !m.parent || spStick, sp.post(spDate, {nick: spMe.nick, who: spMe.who, area: spMe.area, bio: spBio(spMe), ...m}).then(id => { const k = spStore('mls-sp-mine'); k[spDate] = 1; spStore('mls-sp-mine', k); return id; }));
+const spKeepPhone = ph => spStore('mls-sp', {...spStore('mls-sp'), phone: ph}); // on this device only, to fill the next group's phone box
+$('sp-card').onsubmit = async e => { e.preventDefault(); const name = $('sc-name').value.trim(), ph = $('sc-phone').value.trim(), err = t => { $('sc-err').textContent = t; };
+  if (name.length < 3) return err('כותבים שם להתארגנות, בשורה אחת'); if (sp.joinG && !spPhoneOk(ph)) return err('כותבים מספר טלפון תקין. הוא מוסתר עד שהקבוצה מתגבשת'); err('');
+  try { const id = await spPost({kind:'card', parent:'', text: name}); if (sp.joinG && id) { await sp.joinG(spDate, id, spMe.nick, ph); spKeepPhone(ph); } $('sc-name').value = ''; $('sp-card').hidden = true; spG = id || null; spGn = -1; spRender(); }
+  catch(x) { err('לא נשלח. נסו שוב בעוד רגע'); } };
+$('g-join').onsubmit = async e => { e.preventDefault(); const ph = $('g-phone').value.trim(), err = t => { $('g-err').textContent = t; }; if (!spPhoneOk(ph)) return err('כותבים מספר טלפון תקין'); err('');
+  try { await sp.joinG(spDate, spG, spMe.nick, ph); spKeepPhone(ph); } catch(x) { err('לא הצליח. נסו שוב בעוד רגע'); } };
+$('g-form').onsubmit = async e => { e.preventDefault(); const text = $('g-msg').value.trim(); if (!text || !spG) return; $('g-msg').value = '';
+  try { await spPost({kind:'chat', parent: spG, re:'', text}); } catch(x) { $('g-msg').value = text; } };
 $('sp-chat').onsubmit = async e => { e.preventDefault(); const text = $('sp-msg').value.trim(); if (!text) return; $('sp-msg').value = '';
   const to = spMsgs.find(m => m.id === spReply); // an answer stays inside the structured message it belongs to, and quotes the message it answers
   try { await spPost({kind:'chat', parent: to ? (to.kind === 'card' ? to.id : to.parent || '') : '', re: to && to.kind !== 'card' ? to.id : '', text}); spReply = ''; spRender(); } catch(x) { $('sp-msg').value = text; } };
 window.spReady = true; spRender(); // the tabs show at once, so the page does not switch under someone's hands when the database connects
-if (FB || window.SP_LAYER) (window.SP_LAYER ? Promise.resolve(window.SP_LAYER) : spFirebase()).then(l => { sp = l; const me = spStore('mls-sp'); $('sp-nick').value = me.nick || ''; spIn.who = me.who || ''; spIn.area = me.area || '';
+if (FB || window.SP_LAYER) (window.SP_LAYER ? Promise.resolve(window.SP_LAYER) : spFirebase()).then(l => { sp = l; const me = spStore('mls-sp'); $('sp-nick').value = me.nick || ''; for (const k of Object.keys(spIn)) if (k !== 'nick') spIn[k] = me[k] || '';
   const mine = spStore('mls-sp-mine'); for (const d of Object.keys(mine)) if (!dates.includes(d)) sp.sweep(d).then(() => { delete mine[d]; spStore('mls-sp-mine', mine); }).catch(() => {});
   spWatch(); spRender(); }).catch(() => { spOff = true; spRender(); });
 
