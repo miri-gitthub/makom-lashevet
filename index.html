@@ -340,8 +340,8 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #sp-list,#pm-list{max-height:55vh;max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#sp-list>*,#pm-list>*{flex-shrink:0}
 /* the guiding question at the entrance */
 #pick{margin-top:10px;padding:16px 14px;border:1.5px solid var(--line,#e4dfd5);border-radius:16px;background:#fdfbf7}#pick h3{margin:0 0 2px}#pick .note{margin:0 0 4px}
-#pick button{display:block;width:100%;margin-top:10px;padding:15px 16px;border:0;border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);text-align:start;font:inherit;color:var(--text);cursor:pointer}
-#pick button b{display:block;font:600 19px var(--ui)}#pick button b::after{content:' ›'}#pick button span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--sec)}#pick button small{display:block;margin-top:6px;font-size:13px;color:#8a3d1f}
+#pick button{display:block;width:100%;margin-top:9px;padding:10px 14px;border:0;border-radius:14px;background:#fff0c2;box-shadow:0 1px 0 #e0b95a,0 2px 6px rgba(138,82,0,.22);text-align:start;font:inherit;color:var(--text);cursor:pointer}
+#pick button b{display:block;font:700 17.5px var(--ui)}#pick button b::after{content:' ›'}#pick button span{display:block;margin-top:1px;font-size:13.5px;line-height:1.4;color:#4a4438}#pick button small:empty{display:none}#pick button small{display:block;margin-top:3px;font-size:13px;color:#8a3d1f}
 #pick-back{margin-top:10px;padding:9px 15px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);font:600 14.5px var(--ui);color:var(--text);cursor:pointer}#pick-note:empty{display:none}#pick-note{margin-inline-start:10px;font-size:13.5px;color:#8a3d1f}
 </style>
 </head>
@@ -394,12 +394,12 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     <div class="dates" id="p-dates" hidden></div>
     <button type="button" id="pick-back" hidden>→ חזרה לבחירה</button><small id="pick-note"></small>
     <div id="pick" hidden><h3 class="step"><span>איפה יותר מתאים לך <span>להתארגן?</span></span></h3><p class="note">בוחרים אחד. אפשר לחזור ולשנות בכל רגע.</p>
-      <button type="button" id="tab-sp"><b id="tab-sp-t">כותבים כאן באתר</b><span>בלי טלפון. מי שרוצה נותן טלפון בהודעה פרטית.</span><small id="sp-n"></small></button>
+      <button type="button" id="tab-sp"><b id="tab-sp-t">כותבים כאן באתר</b><span>מי שרוצה נותן את הטלפון שלו בהודעה פרטית.</span><small id="sp-n"></small></button>
       <button type="button" id="tab-bd"><b>ישר בוואטסאפ</b><span>מפרסמים שם וטלפון בלוח האישי, לארח או להתארח או שניהם, ופונים זה לזה ישירות.</span><small id="bd-n"></small></button></div>
     <section id="space" hidden>
       <h3 class="step"><span id="sp-t"></span></h3>
       <form id="sp-join" hidden>
-        <p class="note">מקום לדבר ולהתארגן יחד לשבת הזו. נכנסים עם שם, בלי טלפון.</p>
+        <p class="note">מקום לדבר ולהתארגן יחד לשבת הזו. נכנסים עם שם.</p>
         <label for="sp-nick">השם שלי<input class="field" id="sp-nick" maxlength="20" autocomplete="off" placeholder="למשל: אמא של נועם"></label>
         <small>אני מגיע/ה</small><div class="seg" id="sp-who" role="group" aria-label="אני מגיע/ה"></div>
         <small>אזור</small><div class="seg" id="sp-area" role="group" aria-label="אזור"></div>
