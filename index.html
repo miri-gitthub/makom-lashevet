@@ -393,7 +393,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
     <div class="pick"><button type="button" id="p-date" aria-expanded="false" aria-controls="p-dates"><small>תאריך</small><b id="p-date-v"></b></button></div>
     <div class="dates" id="p-dates" hidden></div>
     <button type="button" id="pick-back" hidden>→ חזרה לבחירה</button><small id="pick-note"></small>
-    <div id="pick" hidden><h3 class="step"><span>איפה יותר נוח <span>להתארגן?</span></span></h3><p class="note">בוחרים אחד. אפשר לחזור ולשנות בכל רגע.</p>
+    <div id="pick" hidden><h3 class="step"><span>איפה יותר מתאים לך <span>להתארגן?</span></span></h3><p class="note">בוחרים אחד. אפשר לחזור ולשנות בכל רגע.</p>
       <button type="button" id="tab-sp"><b id="tab-sp-t">כאן באתר</b><span>מדברים כאן, בלי טלפון. מי שרוצה נותן טלפון בהודעה פרטית.</span><small id="sp-n"></small></button>
       <button type="button" id="tab-bd"><b>ישר בוואטסאפ</b><span>מפרסמים שם וטלפון בלוח האישי, לארח או להתארח או שניהם, ופונים זה לזה ישירות.</span><small id="bd-n"></small></button></div>
     <section id="space" hidden>
@@ -1040,7 +1040,7 @@ $('pm-rep').onclick = () => { if (!confirm('לדווח על ' + spPm.nick + ' ו
   const got = (spPmBy().get(spPm.uid) || {list:[]}).list.filter(p => p.from !== sp.uid).slice(-5).map(p => p.text).join(' | ');
   if (SAVE_URL) fetch(SAVE_URL, {method:'POST', body: JSON.stringify({kind:'', subject:'דיווח על הודעה פרטית במרחב ההתארגנות', name: spPm.nick, contact:'', area:'', fits:'', text: spDate + ': ' + got, website:''})}).catch(() => {});
   spBlock(); };
-const spChoose = v => { spPick = v; spStore('mls-pick', {v}); spRender(); }; // the choice is remembered, and "back to the choice" is always on top
+const spChoose = v => { spPick = v; spRender(); }; // not remembered: every visit starts with the question, because someone may want both
 $('tab-sp').onclick = () => spChoose('sp'); $('tab-bd').onclick = () => spChoose('bd'); $('pick-back').onclick = () => spChoose('');
 $('sp-new').onclick = () => { $('sp-card').hidden = !$('sp-card').hidden; $('sp-new').setAttribute('aria-expanded', !$('sp-card').hidden); };
 $('sp-join').onsubmit = async e => { e.preventDefault(); const nick = $('sp-nick').value.trim().replace(/[\/.]/g, ' '), err = t => { $('sp-err').textContent = t; };
@@ -1055,7 +1055,7 @@ $('sp-card').onsubmit = async e => { e.preventDefault(); if (!spNew.want) { $('s
 $('sp-chat').onsubmit = async e => { e.preventDefault(); const text = $('sp-msg').value.trim(); if (!text) return; $('sp-msg').value = '';
   const to = spMsgs.find(m => m.id === spReply); // an answer stays inside the structured message it belongs to, and quotes the message it answers
   try { await spPost({kind:'chat', parent: to ? (to.kind === 'card' ? to.id : to.parent || '') : '', re: to && to.kind !== 'card' ? to.id : '', text}); spReply = ''; spRender(); } catch(x) { $('sp-msg').value = text; } };
-window.spReady = true; spPick = spStore('mls-pick').v || ''; spRender(); // the tabs show at once, so the page does not switch under someone's hands when the database connects
+window.spReady = true; spRender(); // the tabs show at once, so the page does not switch under someone's hands when the database connects
 if (FB || window.SP_LAYER) (window.SP_LAYER ? Promise.resolve(window.SP_LAYER) : spFirebase()).then(l => { sp = l; const me = spStore('mls-sp'); $('sp-nick').value = me.nick || ''; spIn.who = me.who || ''; spIn.area = me.area || '';
   const mine = spStore('mls-sp-mine'); for (const d of Object.keys(mine)) if (!dates.includes(d)) sp.sweep(d).then(() => { delete mine[d]; spStore('mls-sp-mine', mine); }).catch(() => {});
   spWatch(); spRender(); }).catch(() => { spOff = true; spRender(); });
