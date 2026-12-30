@@ -447,7 +447,15 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #space #pm-list .sp-m{max-width:86%;border-radius:6px 18px 18px 18px!important;background:var(--card)!important;box-shadow:inset 0 0 0 1.5px var(--lil-line)!important}#space #pm-list .sp-m.me{border-radius:18px 6px 18px 18px!important;background:var(--lil)!important;box-shadow:none!important}
 #space #g-join,#space #g-own{border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--lil-line)}#space #g-own{background:#fdf7e6;box-shadow:inset 0 0 0 1.5px #f0dfb0}
 #sp-join .seg button[aria-pressed="true"]{background:var(--plum);color:#fff;box-shadow:none}#sp-join>small,#sp-join>label{font:700 17px var(--display)}
-#sp-me span,#sp-pms{background:var(--card)}#space #pm-wa-f .field{border:0;border-radius:16px;box-shadow:inset 0 0 0 1.5px #bfe0c8;background:#f6fbf7}#space #sp-card{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--lil-line)}
+#sp-me span,#sp-pms{background:var(--card)}
+/* the join form, compact like the board's form: one card, a row per question, label beside its choices, thin lines between */
+#space #sp-join{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0;box-sizing:border-box;padding:6px 14px 14px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--lil-line)}#space #sp-join>*{grid-column:1/-1}
+#space #sp-join>.note:first-child{margin:8px 0 6px;padding:0;background:none;font-size:14px}#space #sp-join>label{margin:0;padding:10px 0;gap:8px;font:600 15px var(--ui)}#space #sp-join>label .field{height:46px;margin-top:2px}
+#space #sp-join>small{grid-column:1;align-self:stretch;margin:0;padding:10px 0 10px 10px;border-top:1.5px solid var(--lil-line);gap:7px;font:600 14.5px var(--ui);color:#4a4438;white-space:nowrap}#space #sp-join>.seg{grid-column:2;align-self:stretch;align-content:center;padding:8px 0;border-top:1.5px solid var(--lil-line);border-radius:0;gap:6px}
+#space #sp-join .tl{width:26px;height:26px;border-radius:9px}#space #sp-join .tl .ico{width:14px;height:14px}
+#space #sp-join .seg button{height:33px;padding:0 9px;gap:4px;border-radius:9px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--lil-line);font-size:14.5px}#space #sp-join .seg button[aria-pressed="true"]{background:var(--lil);color:#2a2140;box-shadow:inset 0 0 0 2px var(--plum);font-weight:600}
+#space #sp-join .btn{margin-top:10px}#space #sp-join #sp-err:empty,#space #sp-join #sp-lock:empty{display:none}
+#space #pm-wa-f .field{border:0;border-radius:16px;box-shadow:inset 0 0 0 1.5px #bfe0c8;background:#f6fbf7}#space #sp-card{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--lil-line)}
 </style>
 <meta name="robots" content="noindex">
 <style>#nis{position:sticky;top:0;z-index:99;padding:7px 12px;background:#2a2140;color:#fff;font:600 13.5px/1.3 system-ui;text-align:center}</style>
