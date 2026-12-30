@@ -353,8 +353,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #sp-list .sp-m>b i,#g-list .sp-m>b i{font-style:normal;font-weight:400;color:var(--sec)}
 #g-back{display:block;width:100%;margin:0 0 16px;padding:13px 18px;border:0;border-radius:999px;background:#ede4f7;color:#5b3a86;font:600 16.5px var(--ui);text-align:center;box-shadow:0 3px 0 #5b3a86;cursor:pointer}.g-over{display:block;font:600 13.5px var(--ui);color:#5b3a86}#g-t{margin:0 0 2px;font:600 26px/1.2 var(--display)}.g-h{display:block;margin-top:18px}#g-list{margin-top:6px!important}
 #space>.step{margin:0 0 6px;font-size:26px;line-height:1.25}
-#g-mem{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#g-mem:empty{display:none}#g-mem .ico{width:17px;height:17px}
-#g-act button,#g-mem button{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border:1.5px solid #d9cdea;border-radius:999px;background:#fff;font:600 15px var(--ui);color:#5b3a86;text-decoration:none}#g-act .ico{width:17px;height:17px}#space .btn .ico{width:19px;height:19px}
+#g-act button{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border:1.5px solid #d9cdea;border-radius:999px;background:#fff;font:600 15px var(--ui);color:#5b3a86;text-decoration:none}#g-act .ico{width:17px;height:17px}#space .btn .ico{width:19px;height:19px}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110vw 55vh at 90% 0,#f8dfae 0,transparent 70%),radial-gradient(170vw 110vh at 0 100%,#d9c2f0 0,transparent 75%),#f1e9f6}
 .sp-g{margin-bottom:12px;padding:14px 16px;border:1.5px solid #d9cdea;border-radius:20px 20px 20px 6px;background:#fff;box-shadow:0 2px 0 #d9cdea}
 .sp-m.tap{cursor:pointer}
@@ -441,7 +440,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <div id="sp-room" hidden>
         <p class="note" id="sp-me"></p>
         <div id="sp-pms" hidden></div>
-        <p class="note" id="sp-pmtip">להודעה פרטית: לוחצים על "הודעה פרטית" מתחת להודעה של מישהו אחר, או בתוך התארגנות ליד השם שלו. רק שניכם רואים אותה.</p>
+        <p class="note" id="sp-pmtip">להודעה פרטית: לוחצים על הודעה של מישהו אחר. רק שניכם רואים אותה.</p>
         <div id="sp-pub">
         <h4 class="sp-h">ההתארגנויות של השבת הזאת</h4>
         <div id="sp-groups"></div>
@@ -460,7 +459,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         </div>
         <div id="sp-gv" hidden>
           <button type="button" id="g-back">→ חזרה לכל ההתארגנויות</button>
-          <small class="g-over">התארגנות</small><h4 id="g-t"></h4><p class="note" id="g-meta"></p><div id="g-mem"></div>
+          <small class="g-over">התארגנות</small><h4 id="g-t"></h4><p class="note" id="g-meta"></p>
           <div id="g-won" hidden></div>
           <p class="g-tip">כשהקבוצה מוכנה, פותחים קבוצת וואטסאפ וממשיכים שם.</p>
           <small class="sp-h g-h">מה כותבים בהתארגנות הזאת</small>
@@ -1065,7 +1064,6 @@ function spRender(){
   const mineG = groups.some(m => m.uid === sp.uid); $('sp-new').hidden = mineG; if (mineG) $('sp-card').hidden = true; $('sc-phone-l').hidden = $('sc-hid').hidden = !sp.joinG; // one group a person for each Shabbat
   const G = spG && groups.find(m => m.id === spG); if (!G) spG = null;
   if (G) { const l = inG(G.id), mine = G.uid === sp.uid, inside = amIn(G.id), msgs = shown.filter(r => r.parent === G.id), tell = sp.joinG && inside;
-    $('g-mem').replaceChildren(...(sp.pm ? l.filter(x => x.uid !== sp.uid) : []).map(x => el('button', {type:'button', onclick(){ spPm = {uid: x.uid, nick: x.nick}; spG = null; spRender(); $('pm-msg').focus(); }}, icon('wa'), 'הודעה פרטית ל' + x.nick)));
     $('g-t').textContent = gName(G); $('g-meta').replaceChildren(av(l), 'פתח/ה: ', el('bdi', {textContent: G.nick}), G.bio ? ' · ' + G.bio : '', l.length ? ' · ' + l.length + ' בפנים: ' + l.map(x => x.nick).join(', ') : '');
     $('g-list').replaceChildren(...msgs.map(m => chat(m, true))); if (!msgs.length) $('g-list').append(el('p', {className:'empty', textContent:'עוד לא נכתב כאן כלום'}));
     if (spGn !== msgs.length) { $('g-list').scrollTop = $('g-list').scrollHeight; spGn = msgs.length; }
