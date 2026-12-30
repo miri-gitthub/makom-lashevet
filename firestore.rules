@@ -43,6 +43,12 @@ service cloud.firestore {
           && request.resource.data.phone.size() <= 15 && request.resource.data.keys().hasOnly(['from', 'to', 'phone']);
         allow delete: if signed() && resource.data.from == request.auth.uid;
       }
+      // phones of the older group flow: nobody reads another's any more; kept so a page loaded before the change can still join and leave
+      match /ph/{k} {
+        allow read: if signed() && (resource == null || resource.data.uid == request.auth.uid);
+        allow create: if member(d) && open(d) && request.resource.data.uid == request.auth.uid && k == request.resource.data.g + '_' + request.auth.uid && request.resource.data.phone.size() <= 15;
+        allow delete: if signed() && (resource == null || resource.data.uid == request.auth.uid);
+      }
       // a private message: only its two sides read it; the sender must be a member under the nickname it shows, the receiver a member too
       match /pm/{id} {
         allow read: if signed() && (resource.data.from == request.auth.uid || (resource.data.to == request.auth.uid && open(d)));
