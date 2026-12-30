@@ -25,24 +25,23 @@ service cloud.firestore {
         allow update: if member(d) && open(d) && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reports'])
           || (resource.data.uid == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['formed'])));
       }
-      // who joined an organising group (g is the group's message id): the room sees the names.
-      // wa marks someone ready to move to WhatsApp; 'to' lists the people they agreed to show their phone to
+      // who joined an organising group (g is the group's message id): the room sees the names; a group holds no phones
       match /in/{k} {
         allow read: if (member(d) && open(d)) || (signed() && resource.data.uid == request.auth.uid);
         allow create: if member(d) && open(d) && request.resource.data.uid == request.auth.uid && k == request.resource.data.g + '_' + request.auth.uid
           && request.resource.data.nick == get(/databases/$(db)/documents/rooms/$(d)/members/$(request.auth.uid)).data.nick
           && request.resource.data.keys().hasOnly(['g', 'uid', 'nick']);
-        allow update: if member(d) && open(d) && resource.data.uid == request.auth.uid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['wa', 'to']) && request.resource.data.to.size() <= 60;
         allow delete: if signed() && resource.data.uid == request.auth.uid;
       }
-      // a phone, given only when moving to WhatsApp: readable by its owner and by the people the owner listed in 'to'
-      match /ph/{k} {
-        allow get: if signed() && (resource == null || resource.data.uid == request.auth.uid
-          || (open(d) && request.auth.uid in get(/databases/$(db)/documents/rooms/$(d)/in/$(k)).data.to));
-        allow list: if signed() && resource.data.uid == request.auth.uid;
-        allow create, update: if member(d) && open(d) && request.resource.data.uid == request.auth.uid && k == request.resource.data.g + '_' + request.auth.uid && request.resource.data.phone.size() <= 15;
-        allow delete: if signed() && (resource == null || resource.data.uid == request.auth.uid);
+      // moving to WhatsApp, between two people: the phone one side keeps for the other (k is from_to).
+      // The other side reads it only once it has stored its own phone for the first, so nothing shows without both agreeing
+      match /wa/{k} {
+        allow get: if signed() && (resource == null || resource.data.from == request.auth.uid
+          || (open(d) && resource.data.to == request.auth.uid && exists(/databases/$(db)/documents/rooms/$(d)/wa/$(request.auth.uid + '_' + resource.data.from))));
+        allow list: if signed() && resource.data.from == request.auth.uid;
+        allow create, update: if member(d) && open(d) && request.resource.data.from == request.auth.uid && k == request.auth.uid + '_' + request.resource.data.to
+          && request.resource.data.phone.size() <= 15 && request.resource.data.keys().hasOnly(['from', 'to', 'phone']);
+        allow delete: if signed() && resource.data.from == request.auth.uid;
       }
       // a private message: only its two sides read it; the sender must be a member under the nickname it shows, the receiver a member too
       match /pm/{id} {
