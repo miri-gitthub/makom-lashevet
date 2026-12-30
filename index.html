@@ -345,15 +345,16 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #pick-back{margin-top:10px;padding:9px 15px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);font:600 14.5px var(--ui);color:var(--text);cursor:pointer}#pick-note:empty{display:none}#pick-note{margin-inline-start:10px;font-size:13.5px;color:#5b3a86}
 #pick .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}#pick .two button{display:flex;flex-direction:column;justify-content:flex-start;margin:0;padding:42px 10px 14px;text-align:center;background:#fff;box-shadow:0 0 0 1.5px #d9cdea}#pick .two button[aria-pressed="true"]{background:#ede4f7;box-shadow:0 4px 0 #5b3a86}
 #pick .two button b::after{content:none}#pick .two .pi{top:-20px;inset-inline-start:50%;width:52px;height:52px;margin:0;margin-inline-start:-26px;padding:13px;box-shadow:0 0 0 1.5px #d9cdea}#pick .two [aria-pressed="true"] .pi{background:#5b3a86;color:#fff;box-shadow:none}#pick .two button:active{transform:none}
-#space .btn{background:#dccdf3;color:#43306b;font-weight:600}.sp-h{margin:20px 0 2px;font:600 13.5px var(--ui);color:#5b3a86}#sp-pub>.sp-h:first-child{margin-top:6px}
+#space .btn{background:#ece3f9;color:#1f1b16;font-weight:600;border:2.5px solid #000;box-shadow:0 3px 0 #000}.sp-h{margin:20px 0 2px;font:600 13.5px var(--ui);color:#5b3a86}#sp-pub>.sp-h:first-child{margin-top:6px}
 .sp-g{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:var(--text);text-align:start;cursor:pointer}
-.sp-g b{font:600 18px var(--display)}.sp-g small{grid-column:1;font-size:13.5px;color:var(--sec)}.sp-ar{grid-row:1/3;grid-column:2;width:34px;height:34px;border-radius:50%;background:#ede4f7;color:#5b3a86;display:grid;place-items:center;font-size:18px}
+.sp-g b{font:600 18px var(--display)}.sp-g small{grid-column:1;font-size:13.5px;color:var(--sec)}.sp-ar{grid-row:1/4;grid-column:2;padding:8px 14px;border-radius:999px;background:#ece3f9;color:#1f1b16;border:2px solid #000;box-shadow:0 2px 0 #000;font:600 14.5px var(--ui);white-space:nowrap}
 .sp-done{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:20px;background:#dccdf3;color:#43306b;font:600 12.5px var(--ui);vertical-align:3px}
 .sp-av{display:inline-flex;margin-inline-end:6px;vertical-align:middle}.sp-av i{width:24px;height:24px;margin-inline-start:-7px;border:2px solid var(--card);border-radius:50%;background:#ede4f7;color:#5b3a86;font:600 11.5px/20px var(--ui);font-style:normal;text-align:center;box-sizing:border-box}.sp-av i:first-child{margin:0}.sp-av i:nth-child(2n){background:#efe3d3}
 #sp-list .sp-m>b i,#g-list .sp-m>b i{font-style:normal;font-weight:400;color:var(--sec)}
 #g-back{display:block;width:100%;margin:0 0 16px;padding:13px 18px;border:0;border-radius:999px;background:#ede4f7;color:#5b3a86;font:600 16.5px var(--ui);text-align:center;box-shadow:0 3px 0 #5b3a86;cursor:pointer}.g-over{display:block;font:600 13.5px var(--ui);color:#5b3a86}#g-t{margin:0 0 2px;font:600 26px/1.2 var(--display)}.g-h{display:block;margin-top:18px}#g-list{margin-top:6px!important}
 #space>.step{margin:0 0 6px;font-size:26px;line-height:1.25}
-#g-act button{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border:1.5px solid #d9cdea;border-radius:999px;background:#fff;font:600 15px var(--ui);color:#5b3a86;text-decoration:none}#g-act .ico{width:17px;height:17px}#space .btn .ico{width:19px;height:19px}
+#g-mem{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#g-mem:empty{display:none}#g-mem .ico{width:17px;height:17px}
+#g-act button,#g-mem button{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border:1.5px solid #d9cdea;border-radius:999px;background:#fff;font:600 15px var(--ui);color:#5b3a86;text-decoration:none}#g-act .ico{width:17px;height:17px}#space .btn .ico{width:19px;height:19px}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110vw 55vh at 90% 0,#f8dfae 0,transparent 70%),radial-gradient(170vw 110vh at 0 100%,#d9c2f0 0,transparent 75%),#f1e9f6}
 #g-own{margin-top:18px;padding:16px;border:1.5px dashed #cdbde2;border-radius:18px}#g-own b{font:600 18px var(--display)}#g-own p{margin:4px 0 12px;font-size:14px;color:var(--sec)}#g-own .btn{width:100%;height:48px}#g-meta{margin:0}
 .g-tip{margin:10px 0 0;padding-inline-start:12px;border-inline-start:3px solid var(--amber);font-size:14px;color:var(--sec)}
@@ -438,7 +439,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <div id="sp-room" hidden>
         <p class="note" id="sp-me"></p>
         <div id="sp-pms" hidden></div>
-        <p class="note" id="sp-pmtip">להודעה פרטית: לוחצים על "הודעה פרטית" מתחת להודעה של מישהו אחר. רק שניכם רואים אותה.</p>
+        <p class="note" id="sp-pmtip">להודעה פרטית: לוחצים על "הודעה פרטית" מתחת להודעה של מישהו אחר, או בתוך התארגנות ליד השם שלו. רק שניכם רואים אותה.</p>
         <div id="sp-pub">
         <h4 class="sp-h">ההתארגנויות של השבת הזאת</h4>
         <div id="sp-groups"></div>
@@ -457,7 +458,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         </div>
         <div id="sp-gv" hidden>
           <button type="button" id="g-back">→ חזרה לכל ההתארגנויות</button>
-          <small class="g-over">התארגנות</small><h4 id="g-t"></h4><p class="note" id="g-meta"></p>
+          <small class="g-over">התארגנות</small><h4 id="g-t"></h4><p class="note" id="g-meta"></p><div id="g-mem"></div>
           <div id="g-won" hidden></div>
           <p class="g-tip">כשהקבוצה מוכנה, פותחים קבוצת וואטסאפ וממשיכים שם.</p>
           <small class="sp-h g-h">מה כותבים בהתארגנות הזאת</small>
@@ -1055,13 +1056,14 @@ function spRender(){
   // the organising groups: everyone in the room reads any of them; joining takes a phone that stays hidden until the opener marks the group formed
   const groups = shown.filter(m => m.kind === 'card'), gName = m => m.text || m.want || 'התארגנות', inG = g => spInList.filter(x => x.g === g), amIn = g => !sp.joinG || inG(g).some(x => x.uid === sp.uid);
   const av = l => l.length ? el('span', {className:'sp-av'}, ...l.slice(0, 4).map(x => el('i', {textContent: x.nick.trim()[0]}))) : '';
-  $('sp-groups').replaceChildren(...groups.map(m => { const l = inG(m.id); return el('button', {type:'button', className:'sp-g', onclick(){ spG = m.id; spGn = -1; spRender(); }}, el('b', {}, el('bdi', {textContent: gName(m)}), m.formed ? el('span', {className:'sp-done', textContent:'התגבשה'}) : ''), el('span', {className:'sp-ar', ariaHidden:'true', textContent:'‹'}),
-    el('small', {}, av(l), l.length ? l.length + ' בפנים: ' + l.slice(0, 4).map(x => x.nick).join(', ') + (l.length > 4 ? ' ועוד ' + (l.length - 4) : '') : 'פתח/ה: ' + m.nick)); }));
+  $('sp-groups').replaceChildren(...groups.map(m => { const l = inG(m.id); return el('button', {type:'button', className:'sp-g', onclick(){ spG = m.id; spGn = -1; spRender(); }}, el('b', {}, el('bdi', {textContent: gName(m)}), m.formed ? el('span', {className:'sp-done', textContent:'התגבשה'}) : ''), el('span', {className:'sp-ar', textContent:'לכניסה ‹'}),
+    el('small', {textContent: 'פתח/ה: ' + [m.nick, m.bio].filter(Boolean).join(' · ')}), l.length ? el('small', {}, av(l), l.length + ' בפנים: ' + l.slice(0, 4).map(x => x.nick).join(', ') + (l.length > 4 ? ' ועוד ' + (l.length - 4) : '')) : ''); }));
   if (!groups.length) $('sp-groups').append(el('p', {className:'empty', textContent:'עוד אין התארגנויות לשבת הזאת. אפשר לפתוח את הראשונה'}));
   const mineG = groups.some(m => m.uid === sp.uid); $('sp-new').hidden = mineG; if (mineG) $('sp-card').hidden = true; $('sc-phone-l').hidden = $('sc-hid').hidden = !sp.joinG; // one group a person for each Shabbat
   const G = spG && groups.find(m => m.id === spG); if (!G) spG = null;
   if (G) { const l = inG(G.id), mine = G.uid === sp.uid, inside = amIn(G.id), msgs = shown.filter(r => r.parent === G.id), tell = sp.joinG && inside;
-    $('g-t').textContent = gName(G); $('g-meta').replaceChildren(av(l), 'פתח/ה: ', el('bdi', {textContent: G.nick}), l.length ? ' · ' + l.length + ' בפנים: ' + l.map(x => x.nick).join(', ') : '');
+    $('g-mem').replaceChildren(...(sp.pm ? l.filter(x => x.uid !== sp.uid) : []).map(x => el('button', {type:'button', onclick(){ spPm = {uid: x.uid, nick: x.nick}; spG = null; spRender(); $('pm-msg').focus(); }}, icon('wa'), 'הודעה פרטית ל' + x.nick)));
+    $('g-t').textContent = gName(G); $('g-meta').replaceChildren(av(l), 'פתח/ה: ', el('bdi', {textContent: G.nick}), G.bio ? ' · ' + G.bio : '', l.length ? ' · ' + l.length + ' בפנים: ' + l.map(x => x.nick).join(', ') : '');
     $('g-list').replaceChildren(...msgs.map(m => chat(m, true))); if (!msgs.length) $('g-list').append(el('p', {className:'empty', textContent:'עוד לא נכתב כאן כלום'}));
     if (spGn !== msgs.length) { $('g-list').scrollTop = $('g-list').scrollHeight; spGn = msgs.length; }
     $('g-join').hidden = inside; $('g-form').hidden = !inside; if (!inside && !$('g-phone').value) $('g-phone').value = spStore('mls-sp').phone || '';
