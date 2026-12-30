@@ -353,6 +353,7 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
 #sp-list .sp-m>b i,#g-list .sp-m>b i{font-style:normal;font-weight:400;color:var(--sec)}
 #g-back{display:block;width:100%;margin:0 0 16px;padding:13px 18px;border:0;border-radius:999px;background:#fae3d6;color:#8a3d1f;font:600 16.5px var(--ui);text-align:center;box-shadow:0 3px 0 #8a3d1f;cursor:pointer}.g-over{display:block;font:600 13.5px var(--ui);color:#8a3d1f}#g-t{margin:0 0 2px;font:600 26px/1.2 var(--display)}.g-h{display:block;margin-top:18px}#g-list{margin-top:6px!important}
 #space>.step{margin:0 0 6px;font-size:26px;line-height:1.25}
+#g-act button{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border:1.5px solid #e0cfc2;border-radius:999px;background:#fff;font:600 15px var(--ui);color:#8a3d1f;text-decoration:none}#g-act .ico{width:17px;height:17px}#space .btn .ico{width:19px;height:19px}
 #g-own{margin-top:18px;padding:16px;border:1.5px dashed #c9a892;border-radius:18px}#g-own b{font:600 18px var(--display)}#g-own p{margin:4px 0 12px;font-size:14px;color:var(--sec)}#g-own .btn{width:100%;height:48px}#g-meta{margin:0}
 .g-tip{margin:10px 0 0;padding-inline-start:12px;border-inline-start:3px solid var(--amber);font-size:14px;color:var(--sec)}
 #g-list{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding:10px 8px;border-radius:14px;background:#efeae2;max-height:50vh;max-height:50dvh;overflow-y:auto;overscroll-behavior:contain}#g-list>*{flex-shrink:0}#g-list .empty{margin:6px auto}
@@ -379,6 +380,9 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
   <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
   <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h12l-2 4 2 4H5"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 </svg>
 
@@ -457,9 +461,9 @@ textarea{padding:12px;border-radius:10px;border:1px solid var(--line);background
           <p class="g-tip">כשהקבוצה מוכנה, פותחים קבוצת וואטסאפ וממשיכים שם.</p>
           <small class="sp-h g-h">מה כותבים בהתארגנות הזאת</small>
           <div id="g-list" aria-live="polite"></div>
-          <form id="g-join" hidden><b>רוצה להצטרף?</b><input class="field" id="g-phone" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="הטלפון שלי" aria-label="הטלפון שלי"><p>הטלפון מוסתר. הוא יופיע רק למי שהצטרף, ורק אחרי שהקבוצה התגבשה.</p><p class="note" id="g-err" role="status"></p><button class="btn">אני בפנים</button></form>
+          <form id="g-join" hidden><b>רוצה להצטרף?</b><input class="field" id="g-phone" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="הטלפון שלי" aria-label="הטלפון שלי"><p>הטלפון מוסתר. הוא יופיע רק למי שהצטרף, ורק אחרי שהקבוצה התגבשה.</p><p class="note" id="g-err" role="status"></p><button class="btn"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>אני בפנים</button></form>
           <form id="g-form" hidden><div><input class="field" id="g-msg" maxlength="500" autocomplete="off" aria-label="הודעה להתארגנות" placeholder="כותבים להתארגנות..."><button class="btn">שליחה</button></div></form>
-          <div id="g-own" hidden><b>הקבוצה מוכנה?</b><p>מסמנים שהיא התגבשה. מי שהצטרף יראה את הטלפונים של כל המצטרפים, וממשיכים בוואטסאפ.</p><button type="button" class="btn" id="g-mark">הקבוצה התגבשה</button></div>
+          <div id="g-own" hidden><b>הקבוצה מוכנה?</b><p>מסמנים שהיא התגבשה. מי שהצטרף יראה את הטלפונים של כל המצטרפים, וממשיכים בוואטסאפ.</p><button type="button" class="btn" id="g-mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>הקבוצה התגבשה</button></div>
           <div class="sp-act" id="g-act"></div>
         </div>
         <div id="sp-pmv" hidden>
@@ -1066,12 +1070,12 @@ function spRender(){
       $('g-won').replaceChildren(el('div', {className:'won'}, el('b', {}, 'הקבוצה ', el('u', {textContent:'התגבשה'})), el('span', {textContent: tell ? 'ממשיכים בוואטסאפ. אלה הטלפונים של מי שבפנים:' : 'ממשיכים בוואטסאפ. מי שמצטרף רואה את הטלפונים של הקבוצה.'})),
         ...(tell ? l : []).map(x => { const ph = c.map[x.uid] || ''; return el('div', {className:'sp-p'}, el('i', {textContent: x.nick.trim()[0]}), el('div', {}, el('b', {}, el('bdi', {textContent: x.nick})), el('small', {textContent: ph})),
           ph && x.uid !== sp.uid ? el('a', {href:'https://wa.me/' + ph.replace(/\D/g, '').replace(/^0/, '972'), target:'_blank', rel:'noopener', ariaLabel:'וואטסאפ ל' + x.nick}, icon('wa')) : ''); })); }
-    const others = msgs.some(r => r.uid !== sp.uid) || l.some(x => x.uid !== sp.uid), b = (t, f) => el('button', {type:'button', textContent: t, onclick: f});
+    const others = msgs.some(r => r.uid !== sp.uid) || l.some(x => x.uid !== sp.uid), b = (t, f, i) => el('button', {type:'button', onclick: f}, icon(i), t);
     $('g-own').hidden = !(mine && !G.formed); $('g-mark').onclick = () => { if (confirm('לסמן שהקבוצה התגבשה? מי שהצטרף יראה את הטלפונים של שאר המצטרפים.')) sp.form(spDate, G.id); };
     $('g-act').replaceChildren(...[
-      mine && !others && b('מחיקת ההתארגנות', () => { if (!confirm('למחוק את ההתארגנות?')) return; if (sp.joinG) sp.leaveG(spDate, G.id).catch(() => {}); sp.del(spDate, G.id); }), // once someone else joined or wrote, it stays
-      !mine && tell && b('יציאה מההתארגנות', () => { if (confirm('לצאת מההתארגנות? הטלפון שלך יימחק ממנה.')) sp.leaveG(spDate, G.id); }),
-      !mine && !(G.reports || []).includes(sp.uid) && b('דיווח', () => { if (confirm('לדווח על ההתארגנות? אחרי ' + SP_HIDE + ' דיווחים היא מוסתרת.')) sp.report(spDate, G.id); })].filter(Boolean)); }
+      mine && !others && b('מחיקת ההתארגנות', () => { if (!confirm('למחוק את ההתארגנות?')) return; if (sp.joinG) sp.leaveG(spDate, G.id).catch(() => {}); sp.del(spDate, G.id); }, 'trash'), // once someone else joined or wrote, it stays
+      !mine && tell && b('יציאה מההתארגנות', () => { if (confirm('לצאת מההתארגנות? הטלפון שלך יימחק ממנה.')) sp.leaveG(spDate, G.id); }, 'out'),
+      !mine && !(G.reports || []).includes(sp.uid) && b('דיווח', () => { if (confirm('לדווח על ההתארגנות? אחרי ' + SP_HIDE + ' דיווחים היא מוסתרת.')) sp.report(spDate, G.id); }, 'flag')].filter(Boolean)); }
   if (!$('sp-list').children.length) $('sp-list').append(el('p', {className:'empty', textContent:'עוד אין הודעות במרחב. אפשר להיות הראשונים'}));
   box.scrollTop = spStick ? box.scrollHeight : at;
   const to = shown.find(m => m.id === spReply); if (!to) spReply = '';
