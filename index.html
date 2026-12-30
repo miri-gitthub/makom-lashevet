@@ -454,6 +454,17 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 
 #space #pm-wa-f .field{border:0;border-radius:16px;box-shadow:inset 0 0 0 1.5px #bfe0c8;background:#f6fbf7}#space #sp-card{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--lil-line)}
+/* a talk, not a board: bubbles as wide as their text, others on the right with a small round face, mine on the left without one */
+#space #sp-list,#space #g-list,#space #pm-list{background:#f3eee8 linear-gradient(#f6f1fb,#f3eee8)}
+#space #sp-list .sp-m,#space #g-list .sp-m{align-self:flex-start!important;width:fit-content;min-width:150px;max-width:calc(100% - 78px)!important;margin-inline:42px 0!important;padding:8px 12px 6px!important;border-radius:18px 4px 18px 18px!important;box-shadow:0 1px 1px rgba(60,40,90,.14)!important}
+#space #sp-list .sp-m.me,#space #g-list .sp-m.me{align-self:flex-end!important;margin-inline:0!important;border-radius:4px 18px 18px 18px!important;background:#e4d8f5!important;box-shadow:0 1px 1px rgba(60,40,90,.14)!important}#space .sp-m.me .m-av,#space .sp-m.me .m-who{display:none}
+#space .m-av{inset-inline-start:-42px;width:34px;height:34px;border-radius:50%;font-size:14px}
+#space .m-who b{font:700 14.5px/1.25 var(--ui);color:var(--plum)}#space .m-av.gold~.m-who b{color:#9a6200}#space .m-who small{font-size:12px}
+#space .sp-m .pm-go{padding:4px 9px;font-size:12px;background:var(--lil2);box-shadow:inset 0 0 0 1px var(--lil-line)}
+#space .sp-m>p{margin:3px 0 0!important;font-size:16.5px!important;line-height:1.4}#space .m-foot{margin-top:3px;gap:14px}#space .m-foot small{order:2;font-size:11.5px;white-space:nowrap}#space .m-foot .sp-act{gap:10px!important}#space .m-foot .sp-act button{font-size:12px}
+#space #pm-list .sp-m{width:fit-content;max-width:80%;align-self:flex-start!important;border-radius:18px 4px 18px 18px!important;box-shadow:0 1px 1px rgba(60,40,90,.14)!important}#space #pm-list .sp-m.me{align-self:flex-end!important;border-radius:4px 18px 18px 18px!important;background:#e4d8f5!important;box-shadow:0 1px 1px rgba(60,40,90,.14)!important}
+/* the join form like the board's form: one card, a row per question with a line between, each choice box only as wide as its choices */
+#space #sp-join{padding:4px 14px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--card)}#sp-join>.note:first-child{margin:10px 0 4px}#sp-join>small{margin:12px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:400;color:var(--sec)}#sp-join>.seg{display:inline-flex;width:fit-content;max-width:100%}#sp-join>label{color:var(--sec);font-size:14px}
 /* the join form keeps the site's own look for choices; only a small icon is added beside each question */
 #sp-join>small,#sp-join>label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#sp-join>label .field{flex-basis:100%}#sp-join .tl{width:28px;height:28px;border-radius:9px}#sp-join .tl .ico{width:15px;height:15px}
 </style>
