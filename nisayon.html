@@ -463,6 +463,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #space .sp-m .pm-go{padding:4px 9px;font-size:12px;background:var(--lil2);box-shadow:inset 0 0 0 1px var(--lil-line)}
 #space .sp-m>p{margin:3px 0 0!important;font-size:16.5px!important;line-height:1.4}#space .m-foot{margin-top:3px;gap:14px}#space .m-foot small{order:2;font-size:11.5px;white-space:nowrap}#space .m-foot .sp-act{gap:10px!important}#space .m-foot .sp-act button{font-size:12px}
 #space #pm-list .sp-m{width:fit-content;max-width:80%;align-self:flex-start!important;border-radius:18px 4px 18px 18px!important;box-shadow:0 1px 1px rgba(60,40,90,.14)!important}#space #pm-list .sp-m.me{align-self:flex-end!important;border-radius:4px 18px 18px 18px!important;background:#e4d8f5!important;box-shadow:0 1px 1px rgba(60,40,90,.14)!important}
+/* gold line under headings like the rest of the site; a back button one cannot miss; the entrance fades lilac to gold on the phone too */
+#space .hl{display:inline;background:linear-gradient(transparent 62%,var(--amber) 62%)!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#space .v-back{display:inline-block!important;margin:0 0 12px!important;padding:10px 18px!important;border-radius:999px!important;background:var(--lil)!important;box-shadow:inset 0 0 0 2px var(--plum)!important;color:#2a2140!important;font:700 16px var(--ui)!important}
+@media(max-width:700px){.hero .wrap{background:linear-gradient(160deg,#fbe9c4 0,#f1e9f6 45%,#dcc8f1 100%)}}
 /* the join form like the board's form: a card, inside it a box of questions on cream, each question's choices in a dashed frame */
 #space #sp-join{padding:4px 14px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--card)}#sp-join>.note:first-child{margin:10px 0 4px}
 #sp-join>label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--sec);font-size:14px}#sp-join>label .field{flex-basis:100%}
@@ -570,7 +574,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <div id="sp-pms" hidden></div>
         <p class="note" id="sp-pmtip"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>להודעה פרטית: לוחצים על "בפרטי" ליד השם של מי שכתב. רק שניכם רואים אותה.</p>
         <div id="sp-pub">
-        <h4 class="sp-h"><span class="tl t-lil"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>ההתארגנויות של השבת הזאת</h4>
+        <h4 class="sp-h"><span class="tl t-lil"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><span class="hl">ההתארגנויות של השבת הזאת</span></h4>
         <div id="sp-groups"></div>
         <button type="button" id="sp-new" aria-expanded="false" aria-controls="sp-card"><span class="tl">+</span>פתיחת התארגנות</button>
         <form id="sp-card" hidden>
@@ -578,7 +582,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
           <p class="note" id="sc-err" role="status"></p>
           <button class="btn">פתיחה</button>
         </form>
-        <h4 class="sp-h"><span class="tl t-gold"><svg class="ico" aria-hidden="true"><use href="#i-reply"/></svg></span>מדברים עם כולם</h4>
+        <h4 class="sp-h"><span class="tl t-gold"><svg class="ico" aria-hidden="true"><use href="#i-reply"/></svg></span><span class="hl">מדברים עם כולם</span></h4>
         <div id="sp-list" aria-live="polite"></div>
         <form id="sp-chat"><p id="sp-re" hidden></p><div><input class="field" id="sp-msg" maxlength="500" autocomplete="off" aria-label="הודעה"><button class="btn" aria-label="שליחה"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></button></div></form>
         <p class="note">המרחב גלוי לכל מי שהצטרף אליו. מי שכותב כאן טלפון עושה זאת על אחריותו. הכול נעלם אחרי השבת.</p>
@@ -1165,7 +1169,7 @@ function spRender(){
   $('sp-n').textContent = [(spCount.members || 0) + ' בפנים', fresh && fresh + ' חדשות', spPmNew() && 'הודעה פרטית חדשה'].filter(Boolean).join(' · '); $('bd-n').textContent = $('b-n').textContent;
   spShown = spPick === 'sp'; $('pick').hidden = false; $('pick-back').hidden = true; $('tab-sp').ariaPressed = String(spPick === 'sp'); $('tab-bd').ariaPressed = String(spPick === 'bd'); $('space').hidden = !spShown; $('bd-view').hidden = spPick !== 'bd'; // until someone chooses, only the question shows
   if (!spShown) return;
-  $('sp-t').replaceChildren('מתארגנים ביחד', el('small', {textContent: dayName(curDate) + ' · ' + span(curDate)}));
+  $('sp-t').replaceChildren(el('span', {className:'hl', textContent:'מתארגנים ביחד'}), el('small', {textContent: dayName(curDate) + ' · ' + span(curDate)}));
   $('sp-join').hidden = !!spMe; $('sp-room').hidden = !spMe; $('sp-in').disabled = !sp;
   if (!spMe) { spSeg('sp-who', ['לבד', 'עם ילדים'], spIn, 'who'); spSeg('sp-area', SP_AREAS, spIn, 'area'); spSeg('sp-gender', ['אישה', 'גבר'], spIn, 'gender'); spSeg('sp-sector', SECTORS, spIn, 'sector'); spSeg('sp-age', AGES, spIn, 'age'); spSeg('sp-status', STATUSES, spIn, 'status');
     $('sp-lock').textContent = (spCount.members || 0) + ' כבר בפנים. את ההתארגנויות ואת ההודעות רואים רק אחרי שנכנסים.'; return; }
@@ -1193,7 +1197,7 @@ function spRender(){
   const mineG = groups.some(m => m.uid === sp.uid); $('sp-new').hidden = mineG; if (mineG) $('sp-card').hidden = true; // one group a person for each Shabbat
   const G = spG && groups.find(m => m.id === spG); if (!G) spG = null;
   if (G) { const l = inG(G.id), mine = G.uid === sp.uid, inside = amIn(G.id), msgs = shown.filter(r => r.parent === G.id), tell = sp.joinG && inside;
-    $('g-t').textContent = gName(G); $('g-meta').replaceChildren(av(l), 'פתח/ה: ', el('bdi', {textContent: G.nick}), G.bio ? ' · ' + G.bio : '', l.length ? ' · ' + l.length + ' בפנים: ' + l.map(x => x.nick).join(', ') : '');
+    $('g-t').replaceChildren(el('span', {className:'hl', textContent: gName(G)})); $('g-meta').replaceChildren(av(l), 'פתח/ה: ', el('bdi', {textContent: G.nick}), G.bio ? ' · ' + G.bio : '', l.length ? ' · ' + l.length + ' בפנים: ' + l.map(x => x.nick).join(', ') : '');
     $('g-list').replaceChildren(...msgs.map(m => chat(m, true))); if (!msgs.length) $('g-list').append(el('p', {className:'empty', textContent:'עוד לא נכתב כאן כלום'}));
     if (spGn !== msgs.length) { $('g-list').scrollTop = $('g-list').scrollHeight; spGn = msgs.length; }
     $('g-join').hidden = inside; $('g-form').hidden = !inside;
@@ -1222,7 +1226,7 @@ function spPmRender(){
   $('sp-pms').replaceChildren(el('small', {}, icon('lock'), 'השיחות הפרטיות שלי'), ...[...by].map(([u, c]) => el('button', {type:'button', onclick(){ spPm = {uid:u, nick:c.nick}; spRender(); }}, el('bdi', {textContent: c.nick}), c.got > (mine[u] || 0) ? el('i', {title:'הודעה חדשה'}) : '')));
   if (!spPm) return;
   const c = by.get(spPm.uid); mine[spPm.uid] = c.got; spStore('mls-sp-pmseen', seen);
-  $('pm-t').replaceChildren(el('bdi', {textContent: spPm.nick})); $('pm-av').textContent = spPm.nick.trim()[0];
+  $('pm-t').replaceChildren(el('bdi', {className:'hl', textContent: spPm.nick})); $('pm-av').textContent = spPm.nick.trim()[0];
   $('pm-lock').replaceChildren('רק שניכם רואים את השיחה הזאת. טלפון שנכתב כאן נראה רק ל', el('bdi', {textContent: spPm.nick}), '. כותבים על אחריותכם.');
   // moving to WhatsApp: one asks, with a phone that stays hidden; if the other agrees with theirs, both show, to the two of them only
   const st = spWaSt(spPm.uid), nm = spPm.nick; $('pm-wa').hidden = !sp.waSet || !(spWaOpen || st.i || st.they); $('pm-wa-row').replaceChildren(); $('pm-wa-go').hidden = !sp.waSet; delete $('pm-wa-go').dataset.href;
