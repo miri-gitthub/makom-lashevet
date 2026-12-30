@@ -379,7 +379,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #space{--ink:#1f1b16;--plum:#4a2a75;--lil:#ece3f9;--lil2:#f7f2fd;--lil-line:#e0d3f3;--gold:#f3c969;--gold2:#fdf1d3;--cream:#fffdf8;--wa:#1c9a55;--r:22px;--sh:0 10px 24px -14px rgba(74,42,117,.45);--gap:14px}
 #space .tl{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:13px;font:700 20px var(--ui);color:var(--ink)}#space .tl .ico{width:19px;height:19px;stroke-width:1.8}#space .t-lil{background:var(--lil)}#space .t-gold{background:var(--gold2)}#space .t-ink{background:var(--ink);color:#fff;border-radius:50%}
 /* hero: the Shabbat, with two quiet shapes */
-#space>.step{position:relative;overflow:hidden;margin:0 0 10px;padding:18px 18px 16px;border-radius:var(--r) var(--r) var(--r) 8px;background:linear-gradient(135deg,var(--lil),var(--gold2));font-size:23px!important;line-height:1.25}#space>.step::before{content:'';position:absolute;inset-inline-end:-18px;top:-18px;width:64px;height:64px;border-radius:14px;background:rgba(255,255,255,.55);transform:rotate(45deg)}#space>.step::after{content:'';position:absolute;inset-inline-end:34px;bottom:-22px;width:44px;height:44px;border-radius:50%;background:var(--gold);opacity:.45}#space>.step{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;font:500 15px var(--ui)!important;color:var(--plum)}#space>.step>.tl{grid-row:1/span 2;width:50px;height:50px;border-radius:16px;background:#fff;box-shadow:0 3px 0 var(--ink),inset 0 0 0 2px var(--ink)}#space>.step>.tl .ico{width:26px;height:26px}#space>.step span#sp-t{position:relative;display:block;background:none!important;font:700 21px/1.25 var(--display);color:var(--ink)}#sp-join>small,#sp-join>label{display:flex!important;align-items:center;gap:9px}#sp-join>label{flex-wrap:wrap;font:600 15px var(--ui);color:var(--ink)}#sp-join>label .field{flex-basis:100%}#sp-join .tl{width:30px;height:30px;border-radius:10px}#sp-join .tl .ico{width:16px;height:16px}
+#space>.step{position:relative;overflow:hidden;margin:0 0 10px;padding:18px 18px 16px;border-radius:var(--r) var(--r) var(--r) 8px;background:linear-gradient(135deg,var(--lil),var(--gold2));font-size:23px!important;line-height:1.25}#space>.step::before{content:'';position:absolute;inset-inline-end:-18px;top:-18px;width:64px;height:64px;border-radius:14px;background:rgba(255,255,255,.55);transform:rotate(45deg)}#space>.step::after{content:'';position:absolute;inset-inline-end:34px;bottom:-22px;width:44px;height:44px;border-radius:50%;background:var(--gold);opacity:.45}#space>.step{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;font:500 15px var(--ui)!important;color:var(--plum)}#space>.step>.tl{grid-row:1/span 2;width:50px;height:50px;border-radius:16px;background:#fff;box-shadow:0 3px 0 var(--ink),inset 0 0 0 2px var(--ink)}#space>.step>.tl .ico{width:26px;height:26px}#space>.step span#sp-t{position:relative;display:block;background:none!important;font:700 21px/1.25 var(--display);color:var(--ink)}
 #sp-me{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--gap)!important}#sp-me span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--lil-line);font-size:14px;color:var(--ink)}#sp-me .ico{width:15px;height:15px;color:var(--plum)}#sp-me i{display:grid;place-items:center;width:22px;height:22px;margin-inline-start:-6px;border-radius:50%;background:var(--gold2);font:600 12px var(--ui);font-style:normal}
 #sp-pmtip{display:flex;gap:8px;align-items:flex-start;margin:0 0 var(--gap)!important;padding:10px 12px;border-radius:14px;background:var(--lil2);font-size:13.5px;line-height:1.45;color:#4a4438}#sp-pmtip .ico{flex:none;width:16px;height:16px;margin-top:2px;color:var(--plum)}
 #space .sp-h{display:flex!important;align-items:center;gap:10px;margin:22px 0 12px!important;background:none!important;font:700 20px var(--display)!important}
@@ -412,10 +412,9 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #space #g-join,#space #g-own{margin:12px 0 0;padding:14px!important;border-radius:var(--r) var(--r) var(--r) 8px;background:var(--lil2);box-shadow:inset 0 0 0 1.5px var(--lil-line)}#space #g-own{background:var(--gold2);box-shadow:none}
 #g-act{margin-top:14px!important;justify-content:flex-end;flex-wrap:wrap;gap:8px!important}#g-act button{padding:8px 13px!important;font-size:13.5px!important}
 #sp-t small{display:block;font:500 14px var(--ui);color:var(--plum)}#space .note{line-height:1.5}
-/* the join form: one card, choices as capsules */
-#space #g-list:has(~ #g-form[hidden]){border-radius:var(--r)}#sp-join>.note:first-child{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--lil2);font-size:14px}
-#sp-join>small{display:block;margin:18px 0 10px;padding-top:18px;border-top:2px solid var(--lil-line);font:600 15px var(--ui);color:var(--ink)}#sp-join .seg{gap:8px;padding:0;border:0;background:none}#sp-join .seg button{height:40px;padding:0 15px;border:0;border-radius:999px;background:var(--lil2);box-shadow:inset 0 0 0 1.5px var(--lil-line);color:var(--ink);font-size:15px}#sp-join .seg button[aria-pressed="true"]{background:var(--lil);box-shadow:inset 0 0 0 2px var(--ink);font-weight:600}
-#sp-join .field{border-radius:14px}#sp-join .btn{width:100%;margin-top:16px}
+#space #g-list:has(~ #g-form[hidden]){border-radius:var(--r)}
+
+
 #space [hidden]{display:none!important}
 #space #pm-list .sp-m{min-height:0!important;margin-inline:0!important;padding:8px 13px 7px}
 
@@ -446,16 +445,17 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #space .pm-lock{border-radius:16px;background:#fdf7e6;box-shadow:inset 0 0 0 1.5px #f0dfb0}
 #space #pm-list .sp-m{max-width:86%;border-radius:6px 18px 18px 18px!important;background:var(--card)!important;box-shadow:inset 0 0 0 1.5px var(--lil-line)!important}#space #pm-list .sp-m.me{border-radius:18px 6px 18px 18px!important;background:var(--lil)!important;box-shadow:none!important}
 #space #g-join,#space #g-own{border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--lil-line)}#space #g-own{background:#fdf7e6;box-shadow:inset 0 0 0 1.5px #f0dfb0}
-#sp-join .seg button[aria-pressed="true"]{background:var(--plum);color:#fff;box-shadow:none}#sp-join>small,#sp-join>label{font:700 17px var(--display)}
+
 #sp-me span,#sp-pms{background:var(--card)}
-/* the join form, compact like the board's form: one card, a row per question, label beside its choices, thin lines between */
-#space #sp-join{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0;box-sizing:border-box;padding:6px 14px 14px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--lil-line)}#space #sp-join>*{grid-column:1/-1}
-#space #sp-join>.note:first-child{margin:8px 0 6px;padding:0;background:none;font-size:14px}#space #sp-join>label{margin:0;padding:10px 0;gap:8px;font:600 15px var(--ui)}#space #sp-join>label .field{height:46px;margin-top:2px}
-#space #sp-join>small{grid-column:1;align-self:stretch;margin:0;padding:10px 0 10px 10px;border-top:1.5px solid var(--lil-line);gap:7px;font:600 14.5px var(--ui);color:#4a4438;white-space:nowrap}#space #sp-join>.seg{grid-column:2;align-self:stretch;align-content:center;padding:8px 0;border-top:1.5px solid var(--lil-line);border-radius:0;gap:6px}
-#space #sp-join .tl{width:26px;height:26px;border-radius:9px}#space #sp-join .tl .ico{width:14px;height:14px}
-#space #sp-join .seg button{height:33px;padding:0 9px;gap:4px;border-radius:9px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--lil-line);font-size:14.5px}#space #sp-join .seg button[aria-pressed="true"]{background:var(--lil);color:#2a2140;box-shadow:inset 0 0 0 2px var(--plum);font-weight:600}
-#space #sp-join .btn{margin-top:10px}#space #sp-join #sp-err:empty,#space #sp-join #sp-lock:empty{display:none}
+
+
+
+
+
+
 #space #pm-wa-f .field{border:0;border-radius:16px;box-shadow:inset 0 0 0 1.5px #bfe0c8;background:#f6fbf7}#space #sp-card{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--lil-line)}
+/* the join form keeps the site's own look for choices; only a small icon is added beside each question */
+#sp-join>small,#sp-join>label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#sp-join>label .field{flex-basis:100%}#sp-join .tl{width:28px;height:28px;border-radius:9px}#sp-join .tl .ico{width:15px;height:15px}
 </style>
 </head>
 <body>
