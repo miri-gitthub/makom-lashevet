@@ -1001,6 +1001,7 @@ $('f-send').onclick = async () => {
     board && !own.age && 'גיל',
     board && !own.status && 'סטטוס',
     board && !own.gender && 'אישה או גבר',
+    board && !sGroups.size && 'קבוצה שמתאימה לי: נשים, גברים או מעורב',
     pubCat === '' && link && !link.startsWith('https://') && 'קישור שמתחיל ב-https',
     shown && !$('f-consent').checked && 'סימון ההסכמה לפרסום'].filter(Boolean);
   st.className = 'note' + (miss.length ? ' err' : '');
