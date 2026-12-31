@@ -511,6 +511,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #board .card details .wants{margin:0 14px 8px!important}#board .card details .acts-cell:empty{display:none}.facts{grid-template-columns:repeat(3,1fr)!important;gap:0 10px!important}.facts div{padding:4px 0!important}.facts dd{font-size:14.5px!important}#board .card .acts-cell{justify-content:flex-end}#b-mine .upd{align-self:flex-start}
 /* my private chats alone: the room's talk and groups stay out */
 #space.pmonly #sp-pub,#space.pmonly #sp-gv,#space.pmonly #sp-pmtip{display:none!important}#pick #bd-pm{margin-top:8px;padding:14px;border:0!important;border-radius:14px!important;background:linear-gradient(100deg,#f7d58f 0,#f1e4f3 100%)!important;justify-content:center!important;text-align:center;color:#1d1a17!important;font:800 17px var(--ui)!important;box-shadow:inset 0 0 0 1.5px #d9c7ee!important}#pick #bd-pm[aria-pressed=true]{box-shadow:0 0 0 3px var(--text)!important}
+#sel section{scroll-margin-top:90px}
 /* the join form as tight as it goes */
 #space #sp-join{padding:2px 10px 10px;gap:4px}#sp-join>.note:first-child{margin:6px 0 0!important;font-size:13px!important;line-height:1.35}#sp-join>label{gap:6px}#sp-join>label .field{height:42px;margin:0}#sp-join .sel{margin:4px 0 0!important}#sp-join .sel .body{gap:0;padding:0 10px 6px}#sp-join .duo{gap:2px;padding:5px 0 6px}#sp-join .seg{gap:5px;padding:4px}#sp-join .seg button{height:30px}#space #sp-join .btn{margin-top:6px}#sp-join #sp-lock{margin:4px 0 0}
 </style>
@@ -1009,7 +1010,7 @@ $('f-send').onclick = async () => {
   try {
     // text/plain keeps this a simple request, which is what an Apps Script web app accepts from a browser
     const body = (board
-      ? {kind:'board', key: myKey, name:$('f-name').value.trim(), phone, area: areaOut(), prefs: canPref ? [...DIMS.map(d => [...pref[d]].join(',')), sMain.has('לארח') ? cap : '', [...prefWho].join(',')].join('|') : '', group:[bGroup === 'הכול' ? 'מעורב' : bGroup /* the group comes from the row marked above; no mark means a mixed group */, own.sector, own.age, own.status, ...(sWho.has('kids') ? [nKids + ' ילדים'] : [])].join(' · ') /* shortcut: sector, age, status and the number of children ride in the group field (script keeps 60 chars), so the sheet needs no new columns; split them out if the sheet is ever used for sorting */, date: curDate, want: (sWho.has('kids') && sWhich.has('sp') ? 'עם ילד מיוחד, ' : '') + selWants().join(', '), kids:[own.gender, !sWho.has('kids') ? 'בלי ילדים' : sWho.has('alone') ? 'גם וגם' : sWhich.has('reg') ? 'עם ילדים' : 'עם ילד מיוחד'].join(' · '), text, website:$('f-web').value}
+      ? {kind:'board', key: myKey, name:$('f-name').value.trim(), phone, area: areaOut(), prefs: canPref ? [...DIMS.map(d => [...pref[d]].join(',')), sMain.has('לארח') ? cap : '', [...prefWho].join(',')].join('|') : '', group:[[...sGroups].join(', ') /* the groups marked above; no mark means any group */, own.sector, own.age, own.status, ...(sWho.has('kids') ? [nKids + ' ילדים'] : [])].join(' · ') /* shortcut: sector, age, status and the number of children ride in the group field (script keeps 60 chars), so the sheet needs no new columns; split them out if the sheet is ever used for sorting */, date: curDate, want: (sWho.has('kids') && sWhich.has('sp') ? 'עם ילד מיוחד, ' : '') + selWants().join(', '), kids:[own.gender, !sWho.has('kids') ? 'בלי ילדים' : sWho.has('alone') ? 'גם וגם' : sWhich.has('reg') ? 'עם ילדים' : 'עם ילד מיוחד'].join(' · '), text, website:$('f-web').value}
       // subject, name and contact ride along so a script that does not know listings yet still keeps it as a private request
       : {kind: pubCat != null ? 'listing' : '', cat: pubCat === '' ? $('f-acat').value : pubCat, title, link: pubCat === '' ? link : '', phone: pubCat ? phone : $('f-contact').value.trim(),
         desc: [fits, text].filter(Boolean).join('. '),
@@ -1040,30 +1041,34 @@ const SP = w => /מיוחד/.test(w);
 // a random key kept in this browser marks the notices posted from it, so their owner can delete them
 if (!AbortSignal.timeout) AbortSignal.timeout = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; }; // older Safari has neither this nor randomUUID
 let myKey = ''; try { myKey = localStorage.getItem('mls-key') || (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); localStorage.setItem('mls-key', myKey); } catch(e){}
-let notices = [], bGroup = 'הכול';
+let notices = []; const sGroups = new Set(); // the kinds of group I am ready for; none marked means any
 // what is marked on the page. The same marks filter the board and go into the notice when the person adds themself, so nothing is asked twice
 const sMain = new Set(), sSub = new Set(), sWho = new Set(), sWhich = new Set(), sAreas = new Set(); let nKids = '', cap = '', canPref = false, member = true; /* member: this browser has a notice of its own, so it sees the notices of others */ // cap: how many people a host can take; canPref: the script keeps the preferences (v 3)
 // own: what I am, one value each. pref: whom I am ready to meet, several each, empty = everyone. A notice shows only when each side fits what the other marked
 const DIMS = ['sector', 'age', 'status'], own = {sector:'', age:'', status:'', gender:''}, pref = {sector:new Set(), age:new Set(), status:new Set()}, prefWho = new Set(); // prefWho: alone | kids, who I am ready to meet
 const comes = n => n.who === 'alone' ? ['alone'] : /גם וגם/.test(n.kids) ? ['alone', 'kids'] : ['kids'];
 // my details and marks are kept on this device, so the next visit or another date starts filled in
-const SETS = () => ({main:sMain, sub:sSub, who:sWho, which:sWhich, areas:sAreas, prefWho, pSector:pref.sector, pAge:pref.age, pStatus:pref.status});
-function keep(){ try { localStorage.setItem('mls-me', JSON.stringify({name:$('f-name').value, phone:$('f-contact').value, nKids, cap, bGroup, own, sets:Object.fromEntries(Object.entries(SETS()).map(([k, v]) => [k, [...v]]))})); } catch(e){} }
-function recall(){ try { const m = JSON.parse(localStorage.getItem('mls-me')); if (!m) return; $('f-name').value = m.name || ''; $('f-contact').value = m.phone || ''; nKids = m.nKids || ''; cap = m.cap || ''; bGroup = m.bGroup || 'הכול'; Object.assign(own, m.own);
+const SETS = () => ({group:sGroups, main:sMain, sub:sSub, who:sWho, which:sWhich, areas:sAreas, prefWho, pSector:pref.sector, pAge:pref.age, pStatus:pref.status});
+function keep(){ try { localStorage.setItem('mls-me', JSON.stringify({name:$('f-name').value, phone:$('f-contact').value, nKids, cap, own, sets:Object.fromEntries(Object.entries(SETS()).map(([k, v]) => [k, [...v]]))})); } catch(e){} }
+function recall(){ try { const m = JSON.parse(localStorage.getItem('mls-me')); if (!m) return; $('f-name').value = m.name || ''; $('f-contact').value = m.phone || ''; nKids = m.nKids || ''; cap = m.cap || ''; Object.assign(own, m.own);
   for (const [k, v] of Object.entries(SETS())) { v.clear(); for (const x of m.sets[k] || []) v.add(x); } openRow = ''; } catch(e){} }
 // nothing remembered on this device yet, but my notice is on the board (added before the memory existed, or the memory was wiped): fill my details from it
 function fromNotice(){ const n = notices.find(n => n.mine && n.date === curDate) || notices.find(n => n.mine); try { if (!n || localStorage.getItem('mls-me')) return; } catch(e){ return; }
-  $('f-name').value = n.name; $('f-contact').value = n.phone; Object.assign(own, {gender:n.gender || '', sector:n.sector, age:n.age, status:n.status}); bGroup = GROUPS[n.group] ? n.group : 'הכול';
+  $('f-name').value = n.name; $('f-contact').value = n.phone; Object.assign(own, {gender:n.gender || '', sector:n.sector, age:n.age, status:n.status}); for (const g of n.group.split(', ')) if (GROUPS[g]) sGroups.add(g);
   for (const w of String(n.want).split(', ')) { const m = w.split(': ')[0]; if (KINDS[m]) { sMain.add(m); if (w !== m) sSub.add(w); } }
   if (n.who === 'alone' || /גם וגם/.test(n.kids)) sWho.add('alone'); if (n.who !== 'alone') { sWho.add('kids'); if (n.who !== 'special') sWhich.add('reg'); if (n.who !== 'kids') sWhich.add('sp'); nKids = parseInt(n.count) ? n.count.split(' ')[0] : ''; }
   if (n.area && n.area !== 'כל הארץ') for (const x of n.area.split(', ')) sAreas.add(x);
   DIMS.forEach((d, i) => n.pref[i].forEach(x => pref[d].add(x))); cap = n.pref[3]; n.pref[4].forEach(x => prefWho.add(x)); openRow = ''; keep(); }
+// who sees whom: every part reads the same from both sides, so if I see someone they see me
+const groupOk = n => { const all = Object.keys(GROUPS), mine = sGroups.size ? [...sGroups] : all, t = n.group.split(', ').filter(g => GROUPS[g]), theirs = t.length ? t : all; // a women's group is for two women, a men's group for two men
+  return mine.some(g => theirs.includes(g) && (g === 'מעורב' || !own.gender || !n.gender || (own.gender === n.gender && own.gender === (g === 'נשים' ? 'אישה' : 'גבר')))); };
+const bdMatch = n => { const mineW = selWants(); return groupOk(n) && fits(n) && (!mineW.length || n.want.split(', ').some(w => mineW.some(m => suits(m, w)))) && (!sAreas.size || n.area === 'כל הארץ' || n.area.split(', ').some(a => sAreas.has(a))); };
 const fits = n => n.mine || DIMS.every((d, i) => (!pref[d].size || pref[d].has(n[d])) && (!n.pref[i] || !n.pref[i].length || n.pref[i].includes(own[d])))
   && (!prefWho.size || comes(n).some(w => prefWho.has(w))) && (!n.pref[4].length || !sWho.size || n.pref[4].some(w => sWho.has(w)));
 // sMain: kinds of hosting, sSub: "kind: option", sWho: alone | kids, sWhich: reg | sp
 const selWants = () => [...sMain].flatMap(m => { const subs = KINDS[m].map(v => m + ': ' + v).filter(v => sSub.has(v)); return subs.length ? subs : [m]; }); // a kind with no option marked counts as the whole kind
-// shortcut: the script keeps 40 characters of the area, so marks that do not fit are sent as the whole country; give the areas their own column if that matters
-const areaOut = () => { const a = [...sAreas].join(', '); return a && a.length <= 40 ? a : 'כל הארץ'; };
+// no area marked means the whole country
+const areaOut = () => [...sAreas].join(', ') || 'כל הארץ';
 // who suits me: one who wants to be hosted sees those who host and the other way round; an organizer sees the same kind of organizing
 const FLIP = {'לארח':'להתארח', 'להתארח':'לארח', 'התארגנות':'התארגנות'}, OLD_SUB = {'שבת בטבע':'שבת בטבע', 'סעודה משותפת':'סעודות'};
 const suits = (mine, theirs) => { const [m, sub] = mine.split(': '), ts = theirs.includes(': ') ? theirs.split(': ')[1] : OLD_SUB[theirs]; return kindOf(theirs) === FLIP[m] && (!sub || !ts || sub === ts); };
@@ -1072,17 +1077,17 @@ let openRow = 'wants'; // the row of marks that is open now; a row closes by its
 const whoText = () => [...sWho].map(w => w === 'alone' ? 'לבד' : 'עם ' + (nKids ? nKids + ' ' : '') + 'ילדים').join(' וגם ');
 const ROWS = { // for each row: what its closed line shows, and (for rows that close by themselves) when it is answered
   wants: [() => selWants().join(', ')],
-  me: [() => { const p = [bGroup !== 'הכול' && bGroup, ...[...prefWho].map(w => w === 'alone' ? 'לבד' : 'עם ילדים'), ...DIMS.flatMap(d => [...pref[d]]), cap && 'מקום ל-' + cap].filter(Boolean).join(', '); return [own.gender, whoText(), ...DIMS.map(d => own[d])].filter(Boolean).join(' · ') + (p ? ' | מתאים לי: ' + p : ''); }],
+  me: [() => { const p = [...sGroups, ...[...prefWho].map(w => w === 'alone' ? 'לבד' : 'עם ילדים'), ...DIMS.flatMap(d => [...pref[d]]), cap && 'מקום ל-' + cap].filter(Boolean).join(', '); return [own.gender, whoText(), ...DIMS.map(d => own[d])].filter(Boolean).join(' · ') + (p ? ' | מתאים לי: ' + p : ''); }],
   areas: [() => [...sAreas].join(', ') || 'כל הארץ']};
 const nextRow = () => { const ks = Object.keys(ROWS); openRow = ks[ks.indexOf(openRow) + 1] || ''; };
 $('sel').onclick = e => { const b = e.target.closest('button'), k = b && b.closest('section') ? b.closest('section').dataset.k : openRow; if (!b) return;
   if (b.classList.contains('rowh')) openRow = openRow === k ? '' : k; else if (b.classList.contains('next') || (ROWS[openRow] && ROWS[openRow][1] && ROWS[openRow][1]())) nextRow(); else return;
-  renderBoard(); };
+  renderBoard(); const at = openRow ? $('sel').querySelector('[data-k=' + openRow + ']') : k === 'areas' && $('f-text').parentNode; if (at && at.offsetParent) at.scrollIntoView({block: openRow ? 'start' : 'center'}); };
 function renderBoard(){
   if (window.spReady && sp && spDate !== curDate) spWatch(); member = !!(window.spReady && spMe); // only those who are in the date's room see its notices
   for (const sec of $('sel').children) { const k = sec.dataset.k, h = sec.firstChild, t = ROWS[k][0]();
     h.ariaExpanded = String(k === openRow); h.nextSibling.hidden = k !== openRow; h.lastChild.textContent = t || 'לבחור'; h.classList.toggle('todo', !t); }
-  $('b-groups').replaceChildren(...Object.keys(GROUPS).map(g => el('button', {type:'button', ariaPressed: String(g === bGroup), textContent: g, onclick(){ bGroup = bGroup === g ? 'הכול' : g; renderBoard(); }})));
+  $('b-groups').replaceChildren(...Object.keys(GROUPS).map(g => el('button', {type:'button', ariaPressed: String(sGroups.has(g)), textContent: g, onclick(){ sGroups.has(g) ? sGroups.delete(g) : sGroups.add(g); renderBoard(); }})));
   $('b-gender').replaceChildren(...['אישה', 'גבר'].map(g => el('button', {type:'button', ariaPressed: String(g === own.gender), textContent: g, onclick(){ own.gender = own.gender === g ? '' : g; renderBoard(); }})));
   // a row of marks; several can be on at once
   const marks = (box, list, set, after) => box.replaceChildren(...list.map(([v, t]) => el('button', {type:'button', ariaPressed: String(set.has(v)), textContent: t, onclick(){ set.has(v) ? set.delete(v) : set.add(v); if (after) after(v); renderBoard(); }})));
@@ -1112,15 +1117,13 @@ function renderBoard(){
       ...Array.from({length: days}, (_, i) => { const k = key(i + 1), name = (DATES[k] || '').replace(/^פרשת /, ''), kids = [el('b', {textContent: i + 1}), name ? el('em', {textContent: name}) : ''];
         return open.includes(k) ? el('button', {type:'button', className:'day' + (at(k).getDay() === 6 ? '' : ' chag') + (notices.some(n => n.date === k) ? ' has' : ''), ariaPressed: String(k === curDate), title: dayName(k) + ', ' + greg(k),
           onclick(){ curDate = k; showDates(); renderBoard(); }}, ...kids) : el('span', {className:'off'}, ...kids); })));
-  const whoOk = n => !sWho.size || (sWho.has('alone') && (n.who === 'alone' || /גם וגם/.test(n.kids))) || (sWho.has('kids') && n.who !== 'alone' && (!sWhich.size || n.who === 'both' || sWhich.has(n.who === 'special' ? 'sp' : 'reg')));
-  const day = notices.filter(n => n.date === curDate), mineW = selWants();
-  const shown = day.filter(n => n.mine /* my own notice always shows, whatever is marked */ || (bGroup === 'הכול' || n.group === bGroup) && fits(n) && whoOk(n)
-    && (!mineW.length || n.want.split(', ').some(w => mineW.some(m => suits(m, w)))) && (!sAreas.size || n.area === 'כל הארץ' || n.area.split(', ').some(a => sAreas.has(a))));
+  const day = notices.filter(n => n.date === curDate);
+  const shown = day.filter(n => n.mine /* my own notice always shows, whatever is marked */ || bdMatch(n));
   $('b-list').replaceChildren(...(member && shown.length ? [el('ul', {className:'cards'}, ...shown.map(n => {
     const wants = n.want.split(', ').filter(Boolean).sort((a, b) => SP(b) - SP(a));
     const look = w => WANTS[w] || KIND_LOOK[kindOf(w)];
     const mine = async e => { e.target.disabled = true; try { await sp.del(spDate, n.id); } catch(err){ e.target.disabled = false; e.target.textContent = 'לא הצליח, שוב'; } }; // delete my own notice
-    return el('li', {className:'card ' + (GROUPS[n.group] || '') + (wants.some(SP) ? ' special' : '') + (n.closed ? ' closed' : '') + (n.mine ? ' mine' : '')},
+    return el('li', {className:'card ' + (GROUPS[n.group.split(', ')[0]] || '') + (wants.some(SP) ? ' special' : '') + (n.closed ? ' closed' : '') + (n.mine ? ' mine' : '')},
       el('h4', {}, el('bdi', {textContent: n.name})),
       // the details as one tidy table: a small label and its value, the same look for every notice
       el('dl', {className:'facts'}, ...[['אני', n.gender], ['מגיע/ה', n.who === 'alone' ? 'לבד' : n.count || (n.who === 'special' ? '' : 'עם ילדים')], ['רמה דתית', n.sector], ['גיל', n.age], ['סטטוס', n.status], ['אזור', n.area], ['קבוצה', n.group], ['מקום ל', n.pref[3] && n.pref[3] + ' אנשים'],
@@ -1140,7 +1143,7 @@ function renderBoard(){
   $('b-form').hidden = !isBoard || closed; if (isBoard) $('f-send').textContent = has ? 'עדכון ההודעה שלי' : 'אישור והוספה ללוח';
   const slot = $('f-text').parentNode; if (isBoard) { if ($('sel').nextSibling !== slot) slot.before($('sel')); } else if ($('sel').parentNode !== $('b-form').parentNode) $('b-form').after($('sel')); // the marks sit inside the form, between my name and the notes; when the form is away they stay on the page as a filter // one notice per date: the form gives way once mine is on the board
   const mine = [selWants().join(', '), whoText(), own.sector, own.age, own.status, sAreas.size ? areaOut() : ''].filter(Boolean).join(' · ');
-  $('join-t').textContent = closed ? 'ההודעה שלי בלוח לתאריך הזה. הרשימה למטה מסוננת לפי הפרטים שלי.' : has ? 'משנים מי אני ומי מתאים לי, מסמנים את ההסכמה ולוחצים "עדכון ההודעה שלי". הרשימה למטה מתעדכנת מיד.' : 'ממלאים שם, בלי טלפון, מסמנים מי אני ומי מתאים לי, ומאשרים. אחר כך רואים מי מתאים. הפרטים נשמרים במכשיר הזה לפעם הבאה. בגלישה פרטית הם לא נשמרים.';
+  $('join-t').textContent = closed ? 'ההודעה שלי בלוח לתאריך הזה. הרשימה למטה מסוננת לפי הפרטים שלי.' : has ? 'משנים מי אני ומי מתאים לי, מסמנים את ההסכמה ולוחצים "עדכון ההודעה שלי". הרשימה למטה מתעדכנת מיד.' : 'ממלאים שם, בלי טלפון, מסמנים מי אני ומי מתאים לי, ומאשרים. אחר כך רואים מי מתאים. ההודעה בלוח נשמרת עד אחרי השבת ונמחקת אוטומטית. הסימונים נשארים רק במכשיר הזה, כדי לא למלא שוב.';
   if (!member) $('b-list').append(el('p', {className:'empty', textContent:'כדי לראות מי בלוח לתאריך הזה, הוסיפו את עצמכם בשלב 1'}));
   else if (!others) { const all = day.filter(n => !n.mine).length; $('b-list').append(el('p', {className:'empty', textContent: all ? (all === 1 ? 'יש הודעה אחת לתאריך הזה, והיא' : 'יש ' + all + ' הודעות לתאריך הזה, והן') + ' לא מתאימות לסימונים שלך. על כל הודעה שמתאימה יופיע כפתור "בפרטי". אפשר לפתוח את הפרטים שלי למעלה ולשנות מי מתאים לי' : 'עוד אין הודעות של אחרים לתאריך הזה. כשיהיו, על כל אחת יופיע כפתור "בפרטי"'})); }
   if (window.spReady) spRender(); // the space follows the chosen date
