@@ -500,6 +500,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* the board: my private chats, and the private button on a notice */
 #bd-pm{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0;padding:11px 14px;border:0;border-radius:10px;background:#5f4a82;color:#fff;font:700 15.5px var(--ui);cursor:pointer}#bd-pm[hidden]{display:none}#bd-pm .ico{width:18px;height:18px}
 #b-list button.go,#b-mine button.go{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:0;border-radius:999px;background:#ede4f7;box-shadow:inset 0 0 0 1.5px #5f4a82;color:#2a2140;font:700 15px var(--ui);cursor:pointer}#b-list button.go .ico{width:16px;height:16px}
+/* my notice: one closed row with an arrow */
+#b-mine .card.mine{padding:0!important}#b-mine details>summary{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;list-style:none}#b-mine summary::-webkit-details-marker{display:none}
+#b-mine summary b{font:800 17px var(--ui)}#b-mine summary small{color:var(--sec);font-size:13.5px}#b-mine summary::after{content:'';margin-inline-start:auto;width:9px;height:9px;border:solid var(--text);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}#b-mine details[open]>summary::after{transform:rotate(-135deg)}
+#b-mine details[open]{padding-bottom:12px}#b-mine details>:not(summary){margin-inline:14px}#b-mine h4 bdi{display:none}#b-mine .upd{display:inline-block;margin-top:8px;padding:9px 16px;border:0;border-radius:10px;background:var(--text);color:#fff;font:700 15px var(--ui);cursor:pointer}#b-edit{display:none!important}
 /* the join form as tight as it goes */
 #space #sp-join{padding:2px 10px 10px;gap:4px}#sp-join>.note:first-child{margin:6px 0 0!important;font-size:13px!important;line-height:1.35}#sp-join>label{gap:6px}#sp-join>label .field{height:42px;margin:0}#sp-join .sel{margin:4px 0 0!important}#sp-join .sel .body{gap:0;padding:0 10px 6px}#sp-join .duo{gap:2px;padding:5px 0 6px}#sp-join .seg{gap:5px;padding:4px}#sp-join .seg button{height:30px}#space #sp-join .btn{margin-top:6px}#sp-join #sp-lock{margin:4px 0 0}
 </style>
@@ -1034,7 +1038,7 @@ const areaOut = () => { const a = [...sAreas].join(', '); return a && a.length <
 // who suits me: one who wants to be hosted sees those who host and the other way round; an organizer sees the same kind of organizing
 const FLIP = {'לארח':'להתארח', 'להתארח':'לארח', 'התארגנות':'התארגנות'}, OLD_SUB = {'שבת בטבע':'שבת בטבע', 'סעודה משותפת':'סעודות'};
 const suits = (mine, theirs) => { const [m, sub] = mine.split(': '), ts = theirs.includes(': ') ? theirs.split(': ')[1] : OLD_SUB[theirs]; return kindOf(theirs) === FLIP[m] && (!sub || !ts || sub === ts); };
-let editing = false; // my notice is on the board and I asked to update it
+let mineOpen = false, editing = false; // my notice is on the board and I asked to update it
 let openRow = 'wants'; // the row of marks that is open now; a row closes by itself once it is answered and the next one opens
 const whoText = () => [...sWho].map(w => w === 'alone' ? 'לבד' : 'עם ' + (nKids ? nKids + ' ' : '') + 'ילדים').join(' וגם ');
 const ROWS = { // for each row: what its closed line shows, and (for rows that close by themselves) when it is answered
@@ -1095,7 +1099,9 @@ function renderBoard(){
   }))] : []));
   const has = notices.some(n => n.mine && n.date === curDate); if (!has) editing = false;
   // my own notice sits on top of step 1 with one button; the details open only when I ask to update them
-  const my = has && $('b-list').querySelector('.card.mine'), ul = $('b-list').querySelector('ul'); $('b-mine').replaceChildren(...(my ? [my] : [])); if (ul && !ul.children.length) ul.remove();
+  const my = has && $('b-list').querySelector('.card.mine'), ul = $('b-list').querySelector('ul'); if (my) { const d = el('details', {open: mineOpen, ontoggle(){ mineOpen = d.open; }}, el('summary', {}, el('b', {textContent: my.querySelector('bdi').textContent}), el('small', {textContent:'ההודעה שלי בלוח'}))); // my notice is one closed row; the arrow opens its details
+    d.append(...my.childNodes, el('button', {type:'button', className:'upd', textContent:'עדכון הפרטים שלי', onclick(){ $('b-edit').click(); }})); my.append(d); }
+  $('b-mine').replaceChildren(...(my ? [my] : [])); if (ul && !ul.children.length) ul.remove();
   const others = shown.length - (my ? 1 : 0), closed = !!my && !editing; $('b-mine').hidden = !my; $('b-edit').hidden = !closed; $('sel').hidden = closed;
   $('b-n').textContent = others === 1 ? 'הודעה אחת' : others ? others + ' הודעות' : '';
   $('b-form').hidden = !isBoard || closed; if (isBoard) $('f-send').textContent = has ? 'עדכון ההודעה שלי' : 'אישור והוספה ללוח';
@@ -1103,7 +1109,7 @@ function renderBoard(){
   const mine = [selWants().join(', '), whoText(), own.sector, own.age, own.status, sAreas.size ? areaOut() : ''].filter(Boolean).join(' · ');
   $('join-t').textContent = closed ? 'ההודעה שלי בלוח לתאריך הזה. הרשימה למטה מסוננת לפי הפרטים שלי.' : has ? 'משנים מי אני ומי מתאים לי, מסמנים את ההסכמה ולוחצים "עדכון ההודעה שלי". הרשימה למטה מתעדכנת מיד.' : 'ממלאים שם, בלי טלפון, מסמנים מי אני ומי מתאים לי, ומאשרים. אחר כך רואים מי מתאים. הפרטים נשמרים במכשיר הזה לפעם הבאה. בגלישה פרטית הם לא נשמרים.';
   if (!member) $('b-list').append(el('p', {className:'empty', textContent:'כדי לראות מי בלוח לתאריך הזה, הוסיפו את עצמכם בשלב 1'}));
-  else if (!others) $('b-list').append(el('p', {className:'empty', textContent: day.length ? 'אין הודעות שמתאימות לסימון הזה' : 'עוד אין הודעות לתאריך הזה. אפשר להיות הראשונים'}));
+  else if (!others) { const all = day.filter(n => !n.mine).length; $('b-list').append(el('p', {className:'empty', textContent: all ? (all === 1 ? 'יש הודעה אחת לתאריך הזה, והיא' : 'יש ' + all + ' הודעות לתאריך הזה, והן') + ' לא מתאימות לסימונים שלך. על כל הודעה שמתאימה יופיע כפתור "בפרטי". אפשר לפתוח את הפרטים שלי למעלה ולשנות מי מתאים לי' : 'עוד אין הודעות של אחרים לתאריך הזה. כשיהיו, על כל אחת יופיע כפתור "בפרטי"'})); }
   if (window.spReady) spRender(); // the space follows the chosen date
 }
 // the date field opens and closes the list of dates
