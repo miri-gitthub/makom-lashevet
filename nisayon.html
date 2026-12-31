@@ -962,7 +962,7 @@ function openForm(kind, about, quiet){
   $('f-send').textContent = isBoard ? 'אישור והוספה ללוח' : pubCat != null ? 'פרסום באתר' : 'שמירה באתר';
   $('f-status').textContent = ''; $('f-status').className = 'note'; $('f-send').disabled = false; $('f-send').hidden = !SAVE_URL;
   $('f-wa').hidden = $('f-copy').hidden = !!SAVE_URL || isBoard; // with saving on, WhatsApp and copy appear only if saving fails
-  if (isBoard) $('f-note').textContent = 'ההודעה מתפרסמת מיד בלוח, עם השם ובלי טלפון, ונמחקת לבד אחרי התאריך שלה. פונים אליך כאן בהודעה פרטית, ולוואטסאפ עוברים רק כששניכם מסכימים. כדאי לחזור לאתר ולבדוק אם כתבו לך.';
+  if (isBoard) $('f-note').textContent = 'ההודעה מתפרסמת מיד בלוח, עם השם ובלי טלפון. הכול נמחק אחרי השבת. פונים אליך כאן בהודעה פרטית, ולוואטסאפ עוברים רק כששניכם מסכימים. כדאי לחזור לאתר ולבדוק אם כתבו לך.';
   else if (pubCat != null) $('f-note').textContent = pubCat ? 'הפרטים מתפרסמים באתר מיד, עם השם והטלפון, לשבת הקרובה בלבד, ונמחקים לבד במוצאי שבת.' : 'המיזם או הקבוצה מתפרסמים באתר מיד, לשבת הקרובה בלבד. הטלפון שלכם לא מתפרסם.';
   else if (SAVE_URL) $('f-note').textContent = 'הפנייה נשמרת אצל מימי בלבד ולא מתפרסמת באתר.';
   compose();
@@ -1150,7 +1150,7 @@ function renderBoard(){
   $('b-form').hidden = !isBoard || closed; if (isBoard) $('f-send').textContent = has ? 'עדכון ההודעה שלי' : 'אישור והוספה ללוח';
   const slot = $('f-text').parentNode; if (isBoard) { if ($('sel').nextSibling !== slot) slot.before($('sel')); } else if ($('sel').parentNode !== $('b-form').parentNode) $('b-form').after($('sel')); // the marks sit inside the form, between my name and the notes; when the form is away they stay on the page as a filter // one notice per date: the form gives way once mine is on the board
   const mine = [selWants().join(', '), whoText(), own.sector, own.age, own.status, sAreas.size ? areaOut() : ''].filter(Boolean).join(' · ');
-  $('join-t').textContent = closed ? 'ההודעה שלי בלוח לתאריך הזה. הרשימה למטה מסוננת לפי הפרטים שלי.' : has ? 'משנים מי אני ומי מתאים לי, מסמנים את ההסכמה ולוחצים "עדכון ההודעה שלי". הרשימה למטה מתעדכנת מיד.' : 'ממלאים שם, בלי טלפון, מסמנים מי אני ומי מתאים לי, ומאשרים. אחר כך רואים מי מתאים. ההודעה בלוח נשמרת עד אחרי השבת ונמחקת אוטומטית. הסימונים נשארים רק במכשיר הזה, כדי לא למלא שוב.';
+  $('join-t').textContent = closed ? 'ההודעה שלי בלוח לתאריך הזה. הרשימה למטה מסוננת לפי הפרטים שלי.' : has ? 'משנים מי אני ומי מתאים לי, מסמנים את ההסכמה ולוחצים "עדכון ההודעה שלי". הרשימה למטה מתעדכנת מיד.' : 'ממלאים שם, בלי טלפון, מסמנים מי אני ומי מתאים לי, ומאשרים. אחר כך רואים מי מתאים. הכול נמחק אחרי השבת.';
   if (!member) $('b-list').append(el('p', {className:'empty', textContent:'כדי לראות מי בלוח לתאריך הזה, הוסיפו את עצמכם בשלב 1'}));
   else if (!others) { const all = day.filter(n => !n.mine).length; $('b-list').append(el('p', {className:'empty', textContent: all ? (all === 1 ? 'יש הודעה אחת לתאריך הזה, והיא' : 'יש ' + all + ' הודעות לתאריך הזה, והן') + ' לא מתאימות לסימונים שלך. על כל הודעה שמתאימה יופיע כפתור "בפרטי". אפשר לפתוח את הפרטים שלי למעלה ולשנות מי מתאים לי' : 'עוד אין הודעות של אחרים לתאריך הזה. כשיהיו, על כל אחת יופיע כפתור "בפרטי"'})); }
   if (window.spReady) spRender(); // the space follows the chosen date
