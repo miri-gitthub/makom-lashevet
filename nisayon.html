@@ -1048,7 +1048,11 @@ let notices = []; const sGroups = new Set(); // the kinds of group I am ready fo
 const sMain = new Set(), sSub = new Set(), sWho = new Set(), sWhich = new Set(), sAreas = new Set(); let nKids = '', cap = '', canPref = true, member = true; /* member: this browser has a notice of its own, so it sees the notices of others */ // cap: how many people a host can take; canPref: the script keeps the preferences (v 3)
 // own: what I am, one value each. pref: whom I am ready to meet, several each, empty = everyone. A notice shows only when each side fits what the other marked
 const DIMS = ['sector', 'age', 'status'], own = {sector:'', age:'', status:'', gender:''}, pref = {sector:new Set(), age:new Set(), status:new Set()}, prefWho = new Set(); // prefWho: alone | kids, who I am ready to meet
-const comes = n => n.who === 'alone' ? ['alone'] : /גם וגם/.test(n.kids) ? ['alone', 'kids'] : ['kids'];
+// how someone comes: alone, with children, or with a special child. A family with a special child shows only to those who marked that it suits them
+const WHO_T = {alone:'לבד', kids:'עם ילדים', special:'עם ילד מיוחד'};
+const comes = n => n.who === 'special' || n.who === 'both' ? ['special'] : n.who === 'alone' ? ['alone'] : /גם וגם/.test(n.kids) ? ['alone', 'kids'] : ['kids'];
+const myComes = () => sWho.has('kids') && sWhich.has('sp') ? ['special'] : [...sWho];
+const whoFits = (pref, types) => types.includes('special') ? pref.includes('special') : !pref.length || !types.length || types.some(t => pref.includes(t));
 // my details and marks are kept on this device, so the next visit or another date starts filled in
 const SETS = () => ({group:sGroups, main:sMain, sub:sSub, who:sWho, which:sWhich, areas:sAreas, prefWho, pSector:pref.sector, pAge:pref.age, pStatus:pref.status});
 function keep(){ try { localStorage.setItem('mls-me', JSON.stringify({name:$('f-name').value, phone:$('f-contact').value, nKids, cap, own, sets:Object.fromEntries(Object.entries(SETS()).map(([k, v]) => [k, [...v]]))})); } catch(e){} }
@@ -1066,7 +1070,7 @@ const groupOk = n => { const all = Object.keys(GROUPS), mine = sGroups.size ? [.
   return mine.some(g => theirs.includes(g) && (g === 'מעורב' || !own.gender || !n.gender || (own.gender === n.gender && own.gender === (g === 'נשים' ? 'אישה' : 'גבר')))); };
 const bdMatch = n => { const mineW = selWants(); return groupOk(n) && fits(n) && (!mineW.length || n.want.split(', ').some(w => mineW.some(m => suits(m, w)))) && (!sAreas.size || n.area === 'כל הארץ' || n.area.split(', ').some(a => sAreas.has(a))); };
 const fits = n => n.mine || DIMS.every((d, i) => (!pref[d].size || pref[d].has(n[d])) && (!n.pref[i] || !n.pref[i].length || n.pref[i].includes(own[d])))
-  && (!prefWho.size || comes(n).some(w => prefWho.has(w))) && (!n.pref[4].length || !sWho.size || n.pref[4].some(w => sWho.has(w)));
+  && whoFits([...prefWho], comes(n)) && whoFits(n.pref[4], myComes());
 // sMain: kinds of hosting, sSub: "kind: option", sWho: alone | kids, sWhich: reg | sp
 const selWants = () => [...sMain].flatMap(m => { const subs = KINDS[m].map(v => m + ': ' + v).filter(v => sSub.has(v)); return subs.length ? subs : [m]; }); // a kind with no option marked counts as the whole kind
 // no area marked means the whole country
@@ -1079,7 +1083,7 @@ let openRow = 'wants'; // the row of marks that is open now; a row closes by its
 const whoText = () => [...sWho].map(w => w === 'alone' ? 'לבד' : 'עם ' + (nKids ? nKids + ' ' : '') + 'ילדים').join(' וגם ');
 const ROWS = { // for each row: what its closed line shows, and (for rows that close by themselves) when it is answered
   wants: [() => selWants().join(', ')],
-  me: [() => { const p = [...sGroups, ...[...prefWho].map(w => w === 'alone' ? 'לבד' : 'עם ילדים'), ...DIMS.flatMap(d => [...pref[d]]), cap && 'מקום ל-' + cap].filter(Boolean).join(', '); return [own.gender, whoText(), ...DIMS.map(d => own[d])].filter(Boolean).join(' · ') + (p ? ' | מתאים לי: ' + p : ''); }],
+  me: [() => { const p = [...sGroups, ...[...prefWho].map(w => WHO_T[w]), ...DIMS.flatMap(d => [...pref[d]]), cap && 'מקום ל-' + cap].filter(Boolean).join(', '); return [own.gender, whoText(), ...DIMS.map(d => own[d])].filter(Boolean).join(' · ') + (p ? ' | מתאים לי: ' + p : ''); }],
   areas: [() => [...sAreas].join(', ') || 'כל הארץ']};
 const nextRow = () => { const ks = Object.keys(ROWS); openRow = ks[ks.indexOf(openRow) + 1] || ''; };
 $('sel').onclick = e => { const b = e.target.closest('button'), k = b && b.closest('section') ? b.closest('section').dataset.k : openRow; if (!b) return;
@@ -1098,7 +1102,7 @@ function renderBoard(){
   $('b-subs').replaceChildren(...[...sMain].map(k => { const row = el('div', {className:'seg'}); marks(row, KINDS[k].map(v => [k + ': ' + v, v]), sSub); return el('div', {className:'sub'}, el('small', {textContent: k + ':'}), row); }));
   marks($('b-who'), [['alone', 'לבד'], ['kids', 'עם ילדים']], sWho, () => { if (!sWho.has('kids')) { sWhich.clear(); nKids = ''; } });
   $('b-which-t').hidden = !sWho.has('kids'); // which children and how many open only under "with children"
-  marks($('b-which'), [['reg', 'ילדים'], ['sp', 'ילד מיוחד']], sWhich); marks($('p-who'), [['alone', 'לבד'], ['kids', 'עם ילדים']], prefWho);
+  marks($('b-which'), [['reg', 'ילדים'], ['sp', 'ילד מיוחד']], sWhich); marks($('p-who'), Object.entries(WHO_T), prefWho);
   $('b-count').replaceChildren(...['1', '2', '3', '4', '5+'].map(c => el('button', {type:'button', ariaPressed: String(c === nKids), textContent: c, onclick(){ nKids = nKids === c ? '' : c; renderBoard(); }})));
   for (const [d, list] of [['sector', SECTORS], ['age', AGES], ['status', STATUSES]]) { // what I am, and under it whom I am ready to meet
     $('b-' + d).replaceChildren(...list.map(c => el('button', {type:'button', ariaPressed: String(c === own[d]), textContent: c, onclick(){ own[d] = own[d] === c ? '' : c; renderBoard(); }})));
@@ -1130,7 +1134,7 @@ function renderBoard(){
       el('h4', {}, el('bdi', {textContent: n.name})),
       // the details as one tidy table: a small label and its value, the same look for every notice
       el('dl', {className:'facts'}, ...[['אני', n.gender], ['מגיע/ה', n.who === 'alone' ? 'לבד' : n.count || (n.who === 'special' ? '' : 'עם ילדים')], ['רמה דתית', n.sector], ['גיל', n.age], ['סטטוס', n.status], ['אזור', n.area], ['קבוצה', n.group], ['מקום ל', n.pref[3] && n.pref[3] + ' אנשים'],
-        ['מתאים לי', n.mine && [...n.pref[4].map(w => w === 'alone' ? 'לבד' : 'עם ילדים'), ...n.pref.slice(0, 3).flat()].join(', ')]].filter(x => x[1]).map(([l, v]) => el('div', {}, el('dt', {textContent: l}), el('dd', {textContent: v})))),
+        ['מתאים לי', n.mine && [...n.pref[4].map(w => WHO_T[w]), ...n.pref.slice(0, 3).flat()].join(', ')]].filter(x => x[1]).map(([l, v]) => el('div', {}, el('dt', {textContent: l}), el('dd', {textContent: v})))),
       wants.length ? el('p', {className:'wants'}, ...wants.map(w => el('span', {className:(SP(w) ? 'spec ' : 'tag ') + look(w)[0]}, icon(look(w)[1]), w))) : '', n.text ? el('p', {textContent: n.text}) : '',
       el('div', {className:'acts-cell'}, ...(n.mine ? [] : [el('button', {type:'button', className:'go', ariaLabel:'הודעה פרטית ל' + n.name, onclick(){ bdPm(n); }}, icon('lock'), 'בפרטי')]),
       n.mine ? el('button', {type:'button', className:'del', textContent:'מחק', title:'מחיקת ההודעה שלי', onclick(e){ if (confirm('למחוק את ההודעה שלך מהלוח?')) mine(e); }}) : ''));
