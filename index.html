@@ -501,9 +501,16 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #bd-pm{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0;padding:11px 14px;border:0;border-radius:10px;background:#5f4a82;color:#fff;font:700 15.5px var(--ui);cursor:pointer}#bd-pm[hidden]{display:none}#bd-pm .ico{width:18px;height:18px}
 #b-list button.go,#b-mine button.go{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:0;border-radius:999px;background:#ede4f7;box-shadow:inset 0 0 0 1.5px #5f4a82;color:#2a2140;font:700 15px var(--ui);cursor:pointer}#b-list button.go .ico{width:16px;height:16px}
 /* my notice: one closed row with an arrow */
-#b-mine .card.mine{padding:0!important}#b-mine details>summary{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;list-style:none}#b-mine summary::-webkit-details-marker{display:none}
-#b-mine summary b{font:800 17px var(--ui)}#b-mine summary small{color:var(--sec);font-size:13.5px}#b-mine summary::after{content:'';margin-inline-start:auto;width:9px;height:9px;border:solid var(--text);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}#b-mine details[open]>summary::after{transform:rotate(-135deg)}
-#b-mine details[open]{padding-bottom:12px}#b-mine details>:not(summary){margin-inline:14px}#b-mine h4 bdi{display:none}#b-mine .upd{display:inline-block;margin-top:8px;padding:9px 16px;border:0;border-radius:10px;background:var(--text);color:#fff;font:700 15px var(--ui);cursor:pointer}#b-edit{display:none!important}
+#board .card{padding:0!important}#board .card details>summary{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;list-style:none}#board .card summary::-webkit-details-marker{display:none}
+#board .card summary b{font:800 17px var(--ui)}#board .card summary small{flex:1;min-width:0;color:var(--sec);font-size:13.5px}#board .card summary::after{content:'';flex:none;margin-inline:4px;width:9px;height:9px;border:solid var(--text);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}#board .card details[open]>summary::after{transform:rotate(-135deg)}
+#board .card details[open]{padding-bottom:12px}#board .card details>:not(summary){margin-inline:14px}#b-mine .upd{display:inline-block;margin-top:8px;padding:9px 16px;border:0;border-radius:10px;background:var(--text);color:#fff;font:700 15px var(--ui);cursor:pointer}#b-edit{display:none!important}
+/* a notice: name, what is wanted, then a tidy table of details */
+#board .card{display:block!important}#board .card h4{display:none}#board .card .wants{margin:0 0 8px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin:0;border-top:1px solid var(--line)}.facts div{display:flex;flex-direction:column;padding:6px 0;border-bottom:1px solid var(--line);min-width:0}.facts dt{font:500 12.5px var(--ui);color:var(--sec)}.facts dd{margin:0;font:700 15px var(--ui);color:var(--text)}
+#board .card>p:not(.wants){margin:8px 0 0}#board .card .acts-cell{margin-top:10px;display:flex;gap:8px;align-items:center}#board .card .del{padding:8px 14px;border:0;border-radius:999px;background:#eee9e2;color:var(--text);font:600 14px var(--ui);cursor:pointer}
+#board .card details .wants{margin:0 14px 8px!important}#board .card details .acts-cell:empty{display:none}.facts{grid-template-columns:repeat(3,1fr)!important;gap:0 10px!important}.facts div{padding:4px 0!important}.facts dd{font-size:14.5px!important}#board .card .acts-cell{justify-content:flex-end}#b-mine .upd{align-self:flex-start}
+/* my private chats alone: the room's talk and groups stay out */
+#space.pmonly #sp-pub,#space.pmonly #sp-gv,#space.pmonly #sp-pmtip{display:none!important}#bd-pm[aria-pressed=true]{box-shadow:0 0 0 3px var(--amber)}
 /* the join form as tight as it goes */
 #space #sp-join{padding:2px 10px 10px;gap:4px}#sp-join>.note:first-child{margin:6px 0 0!important;font-size:13px!important;line-height:1.35}#sp-join>label{gap:6px}#sp-join>label .field{height:42px;margin:0}#sp-join .sel{margin:4px 0 0!important}#sp-join .sel .body{gap:0;padding:0 10px 6px}#sp-join .duo{gap:2px;padding:5px 0 6px}#sp-join .seg{gap:5px;padding:4px}#sp-join .seg button{height:30px}#space #sp-join .btn{margin-top:6px}#sp-join #sp-lock{margin:4px 0 0}
 </style>
@@ -1038,7 +1045,7 @@ const areaOut = () => { const a = [...sAreas].join(', '); return a && a.length <
 // who suits me: one who wants to be hosted sees those who host and the other way round; an organizer sees the same kind of organizing
 const FLIP = {'לארח':'להתארח', 'להתארח':'לארח', 'התארגנות':'התארגנות'}, OLD_SUB = {'שבת בטבע':'שבת בטבע', 'סעודה משותפת':'סעודות'};
 const suits = (mine, theirs) => { const [m, sub] = mine.split(': '), ts = theirs.includes(': ') ? theirs.split(': ')[1] : OLD_SUB[theirs]; return kindOf(theirs) === FLIP[m] && (!sub || !ts || sub === ts); };
-let mineOpen = false, editing = false; // my notice is on the board and I asked to update it
+const bdOpen = new Set(); let editing = false; // my notice is on the board and I asked to update it
 let openRow = 'wants'; // the row of marks that is open now; a row closes by itself once it is answered and the next one opens
 const whoText = () => [...sWho].map(w => w === 'alone' ? 'לבד' : 'עם ' + (nKids ? nKids + ' ' : '') + 'ילדים').join(' וגם ');
 const ROWS = { // for each row: what its closed line shows, and (for rows that close by themselves) when it is answered
@@ -1092,15 +1099,19 @@ function renderBoard(){
     const look = w => WANTS[w] || KIND_LOOK[kindOf(w)];
     const mine = async e => { e.target.disabled = true; try { await sp.del(spDate, n.id); } catch(err){ e.target.disabled = false; e.target.textContent = 'לא הצליח, שוב'; } }; // delete my own notice
     return el('li', {className:'card ' + (GROUPS[n.group] || '') + (wants.some(SP) ? ' special' : '') + (n.closed ? ' closed' : '') + (n.mine ? ' mine' : '')},
-      el('h4', {}, el('bdi', {textContent: n.name}), ...[n.closed && 'נסגר, לא לפנות', n.sector, n.age && 'גיל ' + n.age, n.status, n.gender, n.who === 'alone' ? 'לבד' : n.count || (n.who === 'special' ? '' : 'עם ילדים'), n.group && 'קבוצה: ' + n.group, n.area, n.pref[3] && 'מקום ל-' + n.pref[3] + ' אנשים', n.mine && [...n.pref.slice(0, 3), n.pref[4]].some(x => x.length) && 'מתאים לי: ' + [...n.pref[4].map(w => w === 'alone' ? 'לבד' : 'עם ילדים'), ...n.pref.slice(0, 3).flat()].join(', ')].map((t, i) => t && el('span', {className:'tag k' + i, textContent: t})).filter(Boolean)), // k1..k9: one colour per kind of detail
+      el('h4', {}, el('bdi', {textContent: n.name})),
+      // the details as one tidy table: a small label and its value, the same look for every notice
+      el('dl', {className:'facts'}, ...[['אני', n.gender], ['מגיע/ה', n.who === 'alone' ? 'לבד' : n.count || (n.who === 'special' ? '' : 'עם ילדים')], ['רמה דתית', n.sector], ['גיל', n.age], ['סטטוס', n.status], ['אזור', n.area], ['קבוצה', n.group], ['מקום ל', n.pref[3] && n.pref[3] + ' אנשים'],
+        ['מתאים לי', n.mine && [...n.pref[4].map(w => w === 'alone' ? 'לבד' : 'עם ילדים'), ...n.pref.slice(0, 3).flat()].join(', ')]].filter(x => x[1]).map(([l, v]) => el('div', {}, el('dt', {textContent: l}), el('dd', {textContent: v})))),
       wants.length ? el('p', {className:'wants'}, ...wants.map(w => el('span', {className:(SP(w) ? 'spec ' : 'tag ') + look(w)[0]}, icon(look(w)[1]), w))) : '', n.text ? el('p', {textContent: n.text}) : '',
       el('div', {className:'acts-cell'}, ...(n.mine ? [] : [el('button', {type:'button', className:'go', ariaLabel:'הודעה פרטית ל' + n.name, onclick(){ bdPm(n); }}, icon('lock'), 'בפרטי')]),
       n.mine ? el('button', {type:'button', className:'del', textContent:'מחק', title:'מחיקת ההודעה שלי', onclick(e){ if (confirm('למחוק את ההודעה שלך מהלוח?')) mine(e); }}) : ''));
   }))] : []));
   const has = notices.some(n => n.mine && n.date === curDate); if (!has) editing = false;
   // my own notice sits on top of step 1 with one button; the details open only when I ask to update them
-  const my = has && $('b-list').querySelector('.card.mine'), ul = $('b-list').querySelector('ul'); if (my) { const d = el('details', {open: mineOpen, ontoggle(){ mineOpen = d.open; }}, el('summary', {}, el('b', {textContent: my.querySelector('bdi').textContent}), el('small', {textContent:'ההודעה שלי בלוח'}))); // my notice is one closed row; the arrow opens its details
-    d.append(...my.childNodes, el('button', {type:'button', className:'upd', textContent:'עדכון הפרטים שלי', onclick(){ $('b-edit').click(); }})); my.append(d); }
+  const my = has && $('b-list').querySelector('.card.mine'), ul = $('b-list').querySelector('ul'); for (const c of $('b-list').querySelectorAll('.card')) { const name = c.querySelector('bdi').textContent, isMine = c.classList.contains('mine'), go = c.querySelector('button.go'), w = c.querySelector('.wants'); // a notice is one closed row; the private button is on it, the arrow opens the details
+    const d = el('details', {open: bdOpen.has(name), ontoggle(){ d.open ? bdOpen.add(name) : bdOpen.delete(name); }}, el('summary', {}, el('b', {textContent: name}), el('small', {textContent: isMine ? 'ההודעה שלי בלוח' : w ? [...w.children].map(x => x.textContent).join(', ') : ''}), ...(go ? [go] : [])));
+    d.append(...c.childNodes); if (isMine) d.append(el('button', {type:'button', className:'upd', textContent:'עדכון הפרטים שלי', onclick(){ $('b-edit').click(); }})); if (w) d.querySelector('.facts').before(w); c.append(d); }
   $('b-mine').replaceChildren(...(my ? [my] : [])); if (ul && !ul.children.length) ul.remove();
   const others = shown.length - (my ? 1 : 0), closed = !!my && !editing; $('b-mine').hidden = !my; $('b-edit').hidden = !closed; $('sel').hidden = closed;
   $('b-n').textContent = others === 1 ? 'הודעה אחת' : others ? others + ' הודעות' : '';
@@ -1122,7 +1133,7 @@ async function bdPost(nm, b){ if (!sp) throw 0; if (spDate !== curDate) spWatch(
   if (!spMe) { const m = {nick: nm.replace(/[\/.]/g, ' '), who: sWho.has('kids') ? 'עם ילדים' : 'לבד', area: [...sAreas].join(', '), gender: own.gender, sector: own.sector, age: own.age, status: own.status}; await sp.join(curDate, m); spEnter(m); }
   for (const n of notices) if (n.mine && n.date === curDate) await sp.del(curDate, n.id); // a new notice replaces mine
   await sp.post(curDate, {kind:'bd', parent:'', nick: spMe.nick, text: b.text.slice(0, 500), bd: {area: b.area, prefs: b.prefs, group: b.group, want: b.want, kids: b.kids.split(' · ')[1], gender: own.gender}}); return {ok:true}; }
-function bdPm(n){ spPm = {uid: n.uid, nick: n.name, bd: true}; spG = null; spReply = ''; spWaOpen = false; $('pm-back').textContent = 'חזרה ללוח ←'; spChoose('sp'); $('space').scrollIntoView({block:'start'}); }
+function bdPm(n){ spPm = {uid: n.uid, nick: n.name, back:'bd'}; spG = null; spReply = ''; spWaOpen = false; spChoose('pm'); $('space').scrollIntoView({block:'start'}); }
 function loadBoard(focus){ // focus: the title of a listing that was just published; the page closes the form and goes to it
   if (SAVE_URL) fetch(SAVE_URL + '?key=' + myKey, {signal: AbortSignal.timeout(12000)}).then(r => r.json()).then(d => { if (d.ok && Array.isArray(d.rows)) { multi = d.v >= 2; canPref = d.v >= 3; if (!dates.includes(curDate)) curDate = dates[0];
       renderBoard(); // the notices themselves come from the date's room, see bdSync
@@ -1190,10 +1201,10 @@ function spRender(){
   if (spDate !== curDate) spWatch();
   const shown = spMsgs.filter(m => (m.reports || []).length < SP_HIDE), seen = spStore('mls-sp-seen'), fresh = spMe ? Math.max(0, shown.length - (seen[spDate] || 0)) : 0;
   $('sp-n').textContent = [(spCount.members || 0) + ' בפנים', fresh && fresh + ' חדשות', spPmNew() && 'הודעה פרטית חדשה'].filter(Boolean).join(' · '); $('bd-n').textContent = $('b-n').textContent;
-  const nPm = spMe ? spPmBy().size : 0; $('bd-pm').hidden = !nPm; $('bd-pm').replaceChildren(icon('lock'), 'השיחות הפרטיות שלי' + (spPmNew() ? ' · הודעה חדשה' : '')); // on the board too, one sees that someone wrote
-  spShown = spPick === 'sp'; $('pick').hidden = false; $('pick-back').hidden = true; $('tab-sp').ariaPressed = String(spPick === 'sp'); $('tab-bd').ariaPressed = String(spPick === 'bd'); $('space').hidden = !spShown; $('bd-view').hidden = spPick !== 'bd'; // until someone chooses, only the question shows
+  $('bd-pm').hidden = !spMe; $('bd-pm').replaceChildren(icon('lock'), 'השיחות הפרטיות שלי' + (spPmNew() ? ' · הודעה חדשה' : '')); // on the board too, one sees that someone wrote
+  spShown = spPick === 'sp' || spPick === 'pm'; $('space').classList.toggle('pmonly', spPick === 'pm'); $('bd-pm').ariaPressed = String(spPick === 'pm'); $('pick').hidden = false; $('pick-back').hidden = true; $('tab-sp').ariaPressed = String(spPick === 'sp'); $('tab-bd').ariaPressed = String(spPick === 'bd'); $('space').hidden = !spShown; $('bd-view').hidden = spPick !== 'bd'; // until someone chooses, only the question shows
   if (!spShown) return;
-  $('sp-t').replaceChildren(el('span', {className:'hl', textContent:'מתארגנים ביחד'}), el('small', {textContent: dayName(curDate) + ' · ' + span(curDate)}));
+  $('sp-t').replaceChildren(el('span', {className:'hl', textContent: spPick === 'pm' ? 'השיחות הפרטיות שלי' : 'מתארגנים ביחד'}), el('small', {textContent: dayName(curDate) + ' · ' + span(curDate)}));
   $('sp-join').hidden = !!spMe; $('sp-room').hidden = !spMe; $('sp-in').disabled = !sp;
   if (!spMe) { spSeg('sp-who', ['לבד', 'עם ילדים'], spIn, 'who'); spSeg('sp-area', SP_AREAS, spIn, 'area', true); spSeg('sp-gender', ['אישה', 'גבר'], spIn, 'gender'); spSeg('sp-sector', SECTORS, spIn, 'sector'); spSeg('sp-age', AGES, spIn, 'age'); spSeg('sp-status', STATUSES, spIn, 'status');
     spMark(); $('sp-lock').textContent = (spCount.members || 0) + ' כבר בפנים. את ההתארגנויות ואת ההודעות רואים רק אחרי שנכנסים.'; return; }
@@ -1247,8 +1258,8 @@ const spPmNew = () => { if (!sp || !spMe) return 0; const seen = spStore('mls-sp
 function spPmRender(){
   const by = spPmBy(), seen = spStore('mls-sp-pmseen'), mine = seen[spDate] || (seen[spDate] = {});
   if (spPm && !by.has(spPm.uid)) by.set(spPm.uid, {nick: spPm.nick, list:[], got:0});
-  $('sp-pub').hidden = !!spPm || !!spG; $('sp-gv').hidden = !!spPm || !spG; $('sp-pmv').hidden = !spPm; $('sp-pmtip').hidden = !!spPm || !!spG || !sp.pm; $('sp-pms').hidden = !!spPm || !by.size;
-  $('sp-pms').replaceChildren(el('small', {}, icon('lock'), 'השיחות הפרטיות שלי'), ...[...by].map(([u, c]) => el('button', {type:'button', onclick(){ spPm = {uid:u, nick:c.nick}; spRender(); }}, el('bdi', {textContent: c.nick}), c.got > (mine[u] || 0) ? el('i', {title:'הודעה חדשה'}) : '')));
+  $('sp-pub').hidden = !!spPm || !!spG; $('sp-gv').hidden = !!spPm || !spG; $('sp-pmv').hidden = !spPm; $('sp-pmtip').hidden = !!spPm || !!spG || !sp.pm; $('sp-pms').hidden = !!spPm || (!by.size && spPick !== 'pm'); if (spPm) $('pm-back').textContent = spPm.back ? 'חזרה ללוח ←' : spPick === 'pm' ? 'חזרה לשיחות הפרטיות שלי ←' : 'חזרה למרחב ←';
+  $('sp-pms').replaceChildren(el('small', {}, icon('lock'), 'השיחות הפרטיות שלי'), ...[...by].map(([u, c]) => el('button', {type:'button', onclick(){ spPm = {uid:u, nick:c.nick}; spRender(); }}, el('bdi', {textContent: c.nick}), c.got > (mine[u] || 0) ? el('i', {title:'הודעה חדשה'}) : '')), ...(by.size ? [] : [el('p', {className:'note', textContent:'עוד אין שיחות פרטיות. פותחים שיחה בכפתור "בפרטי" שעל מודעה בלוח, או על הודעה בהתארגנויות.'})]));
   if (!spPm) return;
   const c = by.get(spPm.uid); mine[spPm.uid] = c.got; spStore('mls-sp-pmseen', seen);
   $('pm-t').replaceChildren(el('bdi', {className:'hl', textContent: spPm.nick})); $('pm-av').textContent = spPm.nick.trim()[0];
@@ -1266,7 +1277,7 @@ function spPmRender(){
   if (!c.list.length) $('pm-list').append(el('p', {className:'empty', textContent:'עוד לא נכתב כאן כלום'}));
   $('pm-msg').placeholder = 'כותבים ל' + spPm.nick + '...'; $('pm-list').scrollTop = $('pm-list').scrollHeight;
 }
-$('pm-back').onclick = () => { const bd = spPm && spPm.bd; spPm = null; spWaOpen = false; if (bd) return spChoose('bd'); spRender(); }; // a chat opened from the board goes back to the board
+$('pm-back').onclick = () => { const back = spPm && spPm.back; spPm = null; spWaOpen = false; if (back) return spChoose(back); spRender(); }; // a chat opened from the board goes back to the board
 const spWaSt = u => { const l = spPms.filter(p => p.wa && (p.from === u || p.to === u)), gave = w => l.some(p => p.from === w && p.wa !== 'no'), last = l[l.length - 1]; return {i: gave(sp.uid), they: gave(u), no: !!last && last.wa === 'no'}; };
 const spWaPm = (text, wa) => sp.pm(spDate, {to: spPm.uid, toNick: spPm.nick, fromNick: spMe.nick, text, wa});
 $('pm-wa-go').onclick = e => { const h = e.currentTarget.dataset.href; if (h) return void window.open(h, '_blank', 'noopener'); spWaOpen = true; spRender(); if (!$('pm-wa-f').hidden) $('pm-wa-ph').focus(); }; $('pm-wa-no').onclick = () => spWaPm('לא עכשיו', 'no'); // one green button: asks for the exchange, and once both agreed opens the chat
@@ -1281,7 +1292,8 @@ $('pm-rep').onclick = () => { if (!confirm('לדווח על ' + spPm.nick + ' ו
   const got = (spPmBy().get(spPm.uid) || {list:[]}).list.filter(p => p.from !== sp.uid).slice(-5).map(p => p.text).join(' | ');
   if (SAVE_URL) fetch(SAVE_URL, {method:'POST', body: JSON.stringify({kind:'', subject:'דיווח על הודעה פרטית במרחב ההתארגנות', name: spPm.nick, contact:'', area:'', fits:'', text: spDate + ': ' + got, website:''})}).catch(() => {});
   spBlock(); };
-$('bd-pm').onclick = () => { spPm = null; spChoose('sp'); $('space').scrollIntoView({block:'start'}); };
+document.querySelector('#pick .two').after($('bd-pm')); // my private chats sit with the two choices, tied to neither
+$('bd-pm').onclick = () => { spPm = null; spG = null; spChoose('pm'); $('space').scrollIntoView({block:'start'}); };
 const spChoose = v => { spPick = v; spRender(); }; // not remembered: every visit starts with the question, because someone may want both
 $('tab-sp').onclick = () => spChoose('sp'); $('tab-bd').onclick = () => spChoose('bd');
 $('sp-nick').oninput = () => { if (spTried) spMark(); };
