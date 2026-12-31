@@ -494,6 +494,9 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:700px){.join{margin:4px 0 8px!important;padding:10px!important}.join #join-t{margin-top:4px!important;font-size:14px;line-height:1.4}#b-form{margin-top:4px!important}#form.sheet{gap:6px!important}#form .sel{margin-bottom:0!important}#form .consent{padding:8px 10px!important}#f-note{margin-top:2px!important}#sp-join .sel{margin:0!important}#space #sp-join{gap:2px!important}#sp-join>label{gap:4px!important}#space #sp-card{margin-top:4px!important;padding:10px!important}#space #sp-card .field{margin-top:4px!important}#space #pm-wa{margin:0 0 4px!important;padding:10px!important}#space #pm-wa-f{gap:4px!important}#space .pm-lock,#space .pm-tools{margin:0 0 4px!important}#space #g-meta{margin:0 0 4px!important}}
 /* a roomier box to write in */
 #space #sp-msg,#space #g-msg,#space #pm-msg{height:60px!important;font-size:17px!important}#space #sp-chat .btn,#space #g-form .btn,#space #pm-form .btn{align-self:stretch;height:auto!important}
+/* what is still empty in the join form shows in red */
+#sp-join .duo>b small{font-weight:400;font-size:13px;color:var(--sec)}
+#sp-join #sp-err:not(:empty){margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#fdecea;box-shadow:inset 0 0 0 1.5px #c0392b;color:#a32117;font:700 14.5px var(--ui)}#sp-join .miss>b,#sp-join label.miss{color:#a32117!important}#sp-join .miss .seg,#sp-join label.miss .field{border-color:#c0392b!important;box-shadow:0 0 0 1.5px #c0392b!important}
 /* the join form as tight as it goes */
 #space #sp-join{padding:2px 10px 10px;gap:4px}#sp-join>.note:first-child{margin:6px 0 0!important;font-size:13px!important;line-height:1.35}#sp-join>label{gap:6px}#sp-join>label .field{height:42px;margin:0}#sp-join .sel{margin:4px 0 0!important}#sp-join .sel .body{gap:0;padding:0 10px 6px}#sp-join .duo{gap:2px;padding:5px 0 6px}#sp-join .seg{gap:5px;padding:4px}#sp-join .seg button{height:30px}#space #sp-join .btn{margin-top:6px}#sp-join #sp-lock{margin:4px 0 0}
 </style>
@@ -587,7 +590,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <h3 class="step"><span class="tl t-w"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><span id="sp-t"></span></h3>
       <form id="sp-join" hidden>
         <p class="note">נכנסים עם שם בלבד, בלי טלפון. ממלאים את כל הפרטים, כדי שאחרים ידעו מי אני.</p>
-        <label for="sp-nick"><span class="tl t-gold"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span>השם שלי<input class="field" id="sp-nick" maxlength="20" autocomplete="off" placeholder="שם פרטי ומשפחה"></label><div class="sel"><div class="body"><div class="duo"><b>אני מגיע/ה</b><div><div class="seg" id="sp-who" role="group" aria-label="אני מגיע/ה"></div></div></div><div class="duo"><b>אזור</b><div><div class="seg" id="sp-area" role="group" aria-label="אזור"></div></div></div><div class="duo"><b>אישה או גבר</b><div><div class="seg" id="sp-gender" role="group" aria-label="אישה או גבר"></div></div></div><div class="duo"><b>רמה דתית</b><div><div class="seg" id="sp-sector" role="group" aria-label="רמה דתית"></div></div></div><div class="duo"><b>גיל</b><div><div class="seg" id="sp-age" role="group" aria-label="גיל"></div></div></div><div class="duo"><b>סטטוס</b><div><div class="seg" id="sp-status" role="group" aria-label="סטטוס"></div></div></div></div></div>
+        <label for="sp-nick"><span class="tl t-gold"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span>השם שלי<input class="field" id="sp-nick" maxlength="20" autocomplete="off" placeholder="שם פרטי ומשפחה"></label><div class="sel"><div class="body"><div class="duo"><b>אני מגיע/ה</b><div><div class="seg" id="sp-who" role="group" aria-label="אני מגיע/ה"></div></div></div><div class="duo"><b>אזור <small>אפשר כמה</small></b><div><div class="seg" id="sp-area" role="group" aria-label="אזור"></div></div></div><div class="duo"><b>אישה או גבר</b><div><div class="seg" id="sp-gender" role="group" aria-label="אישה או גבר"></div></div></div><div class="duo"><b>רמה דתית</b><div><div class="seg" id="sp-sector" role="group" aria-label="רמה דתית"></div></div></div><div class="duo"><b>גיל</b><div><div class="seg" id="sp-age" role="group" aria-label="גיל"></div></div></div><div class="duo"><b>סטטוס</b><div><div class="seg" id="sp-status" role="group" aria-label="סטטוס"></div></div></div></div></div>
         <p class="note" id="sp-err" role="status"></p>
         <button class="btn" id="sp-in">כניסה להתארגנויות</button>
         <p class="note" id="sp-lock"></p>
@@ -1183,7 +1186,12 @@ function spWatch(){ spStop.forEach(f => f()); spStop = []; spMe = null; spCount 
 function spEnter(m){ spMe = m; const d = spDate; spStop.push(sp.watchMsgs(d, list => { if (d !== spDate) return; spMsgs = list; spRender(); }));
   if (sp.watchPm) spStop.push(sp.watchPm(d, list => { if (d !== spDate) return; spPms = list; spRender(); }));
   if (sp.watchIn) spStop.push(sp.watchIn(d, list => { if (d !== spDate) return; spInList = list; spRender(); })); spRender(); }
-const spSeg = (id, list, obj, key) => $(id).replaceChildren(...list.map(v => el('button', {type:'button', ariaPressed: String(obj[key] === v), textContent: v, onclick(){ obj[key] = obj[key] === v ? '' : v; spRender(); }})));
+const spSeg = (id, list, obj, key, many) => $(id).replaceChildren(...list.map(v => { const on = many ? obj[key].split(', ').includes(v) : obj[key] === v; // many: several may be picked, kept as one text in the list's order
+  return el('button', {type:'button', ariaPressed: String(on), textContent: v, onclick(){ obj[key] = many ? list.filter(x => x === v ? !on : obj[key].split(', ').includes(x)).join(', ') : on ? '' : v; spRender(); }}); }));
+let spTried = false; // after a first try to enter, what is still empty is marked in red and named
+const spMark = () => { const miss = [['nick', 'השם שלי'], ['who', 'אני מגיע/ה (לבד או עם ילדים)'], ['area', 'אזור'], ['gender', 'אישה או גבר'], ['sector', 'רמה דתית'], ['age', 'גיל'], ['status', 'סטטוס']].filter(([k]) => { const bad = spTried && (k === 'nick' ? $('sp-nick').value.trim().length < 2 : !spIn[k]);
+    (k === 'nick' ? $('sp-nick').parentNode : $('sp-' + k).closest('.duo')).classList.toggle('miss', bad); return bad; }).map(x => x[1]);
+  if (spTried) $('sp-err').textContent = miss.length ? 'עוד לא מילאת: ' + miss.join(', ') : ''; return miss.length; };
 const spTime = new Intl.DateTimeFormat('he', {weekday:'long', hour:'2-digit', minute:'2-digit'});
 function spRender(){
   const on = !!(FB || window.SP_LAYER) && !spOff; if (!on) { $('pick').hidden = $('pick-back').hidden = $('space').hidden = true; $('bd-view').hidden = false; return; }
@@ -1194,8 +1202,8 @@ function spRender(){
   if (!spShown) return;
   $('sp-t').replaceChildren(el('span', {className:'hl', textContent:'מתארגנים ביחד'}), el('small', {textContent: dayName(curDate) + ' · ' + span(curDate)}));
   $('sp-join').hidden = !!spMe; $('sp-room').hidden = !spMe; $('sp-in').disabled = !sp;
-  if (!spMe) { spSeg('sp-who', ['לבד', 'עם ילדים'], spIn, 'who'); spSeg('sp-area', SP_AREAS, spIn, 'area'); spSeg('sp-gender', ['אישה', 'גבר'], spIn, 'gender'); spSeg('sp-sector', SECTORS, spIn, 'sector'); spSeg('sp-age', AGES, spIn, 'age'); spSeg('sp-status', STATUSES, spIn, 'status');
-    $('sp-lock').textContent = (spCount.members || 0) + ' כבר בפנים. את ההתארגנויות ואת ההודעות רואים רק אחרי שנכנסים.'; return; }
+  if (!spMe) { spSeg('sp-who', ['לבד', 'עם ילדים'], spIn, 'who'); spSeg('sp-area', SP_AREAS, spIn, 'area', true); spSeg('sp-gender', ['אישה', 'גבר'], spIn, 'gender'); spSeg('sp-sector', SECTORS, spIn, 'sector'); spSeg('sp-age', AGES, spIn, 'age'); spSeg('sp-status', STATUSES, spIn, 'status');
+    spMark(); $('sp-lock').textContent = (spCount.members || 0) + ' כבר בפנים. את ההתארגנויות ואת ההודעות רואים רק אחרי שנכנסים.'; return; }
   $('sp-me').replaceChildren(el('span', {}, icon('users'), (spCount.members || 0) + ' במרחב'), el('span', {}, el('i', {textContent: spMe.nick.trim()[0]}), 'אני: ', el('bdi', {textContent: spMe.nick})));
   const bit = m => (m.text || m.want || '').slice(0, 60), answer = m => { spReply = m.id; spRender(); $(m.parent ? 'g-msg' : 'sp-msg').focus(); };
   const jump = id => { const t = document.getElementById('m-' + id); if (!t) return; const d = t.closest('details'); if (d) d.open = true; t.scrollIntoView({block:'center', behavior:'smooth'}); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1500); };
@@ -1282,10 +1290,10 @@ $('pm-rep').onclick = () => { if (!confirm('לדווח על ' + spPm.nick + ' ו
   spBlock(); };
 const spChoose = v => { spPick = v; spRender(); }; // not remembered: every visit starts with the question, because someone may want both
 $('tab-sp').onclick = () => spChoose('sp'); $('tab-bd').onclick = () => spChoose('bd');
+$('sp-nick').oninput = () => { if (spTried) spMark(); };
 $('sp-new').onclick = () => { $('sp-card').hidden = !$('sp-card').hidden; $('sp-new').setAttribute('aria-expanded', !$('sp-card').hidden); };
 $('sp-join').onsubmit = async e => { e.preventDefault(); const nick = $('sp-nick').value.trim().replace(/[\/.]/g, ' '), err = t => { $('sp-err').textContent = t; };
-  if (nick.length < 2) return err('כותבים שם, לפחות שתי אותיות'); if (!spIn.who) return err('מסמנים: לבד או עם ילדים');
-  for (const [k, t] of [['area', 'אזור'], ['gender', 'אישה או גבר'], ['sector', 'רמה דתית'], ['age', 'גיל'], ['status', 'סטטוס']]) if (!spIn[k]) return err('מסמנים: ' + t); // every field is required, so others know who is writing
+  spTried = true; if (spMark()) return; // every field is required, so others know who is writing
   const m = {...spIn, nick}; $('sp-in').disabled = true; err('');
   try { await sp.join(spDate, m); spStore('mls-sp', m); spEnter(m); } catch(x) { err(x.message === 'taken' ? 'כבר יש כאן מישהו בשם הזה. הוסיפו עוד מילה, למשל שם משפחה' : 'לא הצליח. נסו שוב בעוד רגע'); }
   $('sp-in').disabled = false; };
